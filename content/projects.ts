@@ -404,6 +404,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'ledger-kata',
+    row: 63,
+    skill: 'Spring Boot',
+    name: 'Ledger Kata',
+    tagline: 'The same payment request once, twice or thirty times at once moves the money once.',
+    summary: [
+      'A payments ledger in Spring Boot on PostgreSQL. Every transfer carries a key; the ledger claims the key, locks both accounts and writes two entries in one transaction. A repeated request gets the stored answer and moves nothing. An audit compares balances, entries and the money in all accounts.',
+      'Measured with 48 threads: 10,376 requests for 6,000 transfers in 5.4 seconds, and the books agree. The same storm without the key paid 1,864 keys twice. The tests found two bugs in the first version: a deadlock between row locks and foreign-key locks, and an amount of 10.5 that became 10.',
+    ],
+    kinds: ['backend'],
+    stack: ['Spring Boot', 'Java', 'PostgreSQL', 'Maven', 'TestNG', 'Docker Compose'],
+    live: { url: 'https://lukascs.github.io/ledger-kata/', label: 'Watch the recorded run', embed: true },
+    checks: ['987 TestNG test runs against a real PostgreSQL, over HTTP: 16 bad requests from a data provider, and storms of 60, 300 and 600 requests from thread pools.', '31 checks on the laptop and on the GitHub Actions runner: the tests, a proof in both modes, the live page in Chrome with 30 requests at one moment.', 'One copy of the service on one computer; no sign-in; keys are kept for ever. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'ledger-kata-1', alt: 'The live page: the audit tiles, eight accounts, the last transfers and the form with its three buttons that repeat a request.' },
+      { file: 'ledger-kata-2', alt: 'The recording page at the end of a run: 1,503 transfers and the money in all accounts unchanged.' },
+    ],
+  },
+  {
     slug: 'bullet-stream',
     row: 64,
     skill: 'gRPC',

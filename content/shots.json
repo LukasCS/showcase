@@ -115,6 +115,14 @@
     "width": 1280,
     "height": 900
   },
+  "ledger-kata-1": {
+    "width": 1150,
+    "height": 1400
+  },
+  "ledger-kata-2": {
+    "width": 1150,
+    "height": 1300
+  },
   "login-lab-1": {
     "width": 996,
     "height": 920
