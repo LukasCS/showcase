@@ -40,7 +40,7 @@ Decisions:
 - **Plain files, no server.** `output: 'export'` writes 19 HTML files. GitHub Pages serves them under
   `/showcase`, so the base path comes from one environment variable and nothing else knows about it.
 - **Only two components run in the browser**: the filter and the demo box. Everything else is rendered at build
-  time. The HTML file of the first page holds all 22 cards before any script runs; a check reads the raw file
+  time. The HTML file of the first page holds all 23 cards before any script runs; a check reads the raw file
   to prove it.
 - **Responsive pictures without an image server.** A static export has nothing that could resize pictures on
   request. So they are resized before the build, in exactly the widths the configuration allows, and a

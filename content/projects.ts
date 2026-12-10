@@ -59,6 +59,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'boss-bars',
+    row: 7,
+    skill: 'Observability',
+    name: 'Boss Bars',
+    tagline: 'Running services as raid bosses, with health bars made from their traces.',
+    summary: [
+      'Four services send OpenTelemetry spans. A collector counts them, Prometheus rules turn the counts into health every two seconds and raise alerts, Alertmanager reports them to the board, and Grafana graphs the same numbers. Three buttons per boss break it for real: slow, errors, knocked down.',
+      'The board names the source of the trouble and its victims: with oracle down, gate is hurt by forge and forge by oracle. A boss that nobody reaches any more is shown as silent, not blamed. The published page plays a recording of a real run.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['OpenTelemetry', 'Prometheus', 'Alertmanager', 'Grafana', 'Docker Compose', 'Node.js'],
+    live: { url: 'https://lukascs.github.io/boss-bars/', label: 'Watch the recorded raid', embed: true },
+    checks: ['31 checks on the laptop and on the GitHub Actions runner: the stack starts, Chrome hits two bosses, bars, verdicts, alerts and healing are waited for.', '9 tests of the verdict logic; Prometheus reports all 9 rules healthy; all five Grafana panels have data.', 'Traces are counted, not stored: no single call can be opened. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'boss-bars-1', alt: 'Oracle knocked down: oracle is named the source, forge and gate its victims, vault is fine.' },
+      { file: 'boss-bars-2', alt: 'The Grafana dashboard: health, calls, failures and the 95th percentile over time, with the alerts marked.' },
+    ],
+  },
+  {
     slug: 'dungeonmaster-mcp',
     row: 8,
     skill: 'MCP servers',

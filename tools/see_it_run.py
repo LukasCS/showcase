@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "/showcase"
-COUNT = 22
+COUNT = 23
 results = []
 
 

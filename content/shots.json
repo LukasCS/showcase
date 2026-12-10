@@ -39,6 +39,14 @@
     "width": 1100,
     "height": 760
   },
+  "boss-bars-1": {
+    "width": 1100,
+    "height": 1250
+  },
+  "boss-bars-2": {
+    "width": 1400,
+    "height": 900
+  },
   "break-fix-dojo-1": {
     "width": 1100,
     "height": 1000
