@@ -94,6 +94,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'jobsapp-public',
+    row: 28,
+    skill: 'FastAPI',
+    name: 'JobsAPP public edition',
+    tagline: 'A FastAPI server that runs inside your browser tab.',
+    summary: [
+      'A cleaned slice of my own job-hunt app, with an invented person and invented postings. Every posting gets a score from 0 to 100 and a sentence for every point, a tailored resume is made by reordering, and every resume is checked for skills and numbers the master resume does not show.',
+      'The published page loads the real Python application (FastAPI, Pydantic, SQLite) into the tab and shows every request it answers. The same code runs unchanged as a normal server.',
+    ],
+    kinds: ['tool'],
+    stack: ['FastAPI', 'Pydantic', 'Python', 'SQLite', 'Pyodide'],
+    live: { url: 'https://lukascs.github.io/jobsapp-public/', label: 'Use the app', embed: true },
+    checks: ['12 tests with FastAPI\'s test client, one of them through the no-socket bridge the tab uses.', 'The same visit in Chrome twice, inside the tab and against the real server: 41 of 41. 20 of 20 on the published page.', 'A11y Sheriff: 0 offenders on the opening page.'],
+    shots: [
+      { file: 'jobsapp-public-1', alt: 'The job list, best score first, with a panel on the right listing every request the page sent to the API.' },
+      { file: 'jobsapp-public-2', alt: 'The resume check, red: it found Kubernetes and the number 4,000, which the master resume does not show.' },
+    ],
+  },
+  {
     slug: 'a11y-sheriff',
     row: 29,
     skill: 'Playwright',
