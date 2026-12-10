@@ -56,6 +56,25 @@ export const projects: Project[] = [
     shots: [{ file: 'dungeonmaster-mcp-1', alt: 'The players’ screen of a running adventure.' }],
   },
   {
+    slug: 'chilegraph',
+    row: 15,
+    skill: 'GraphQL',
+    name: 'ChileGraph',
+    tagline: 'One GraphQL API over Chile\'s earthquakes, weather and holidays.',
+    summary: [
+      'Three public feeds behind one schema. A single request can ask which quakes were near a city, what the weather is there now and whether the day was a holiday. A subscription replays the last hours and then sends each new quake once.',
+      'Fifteen weather resolvers become one request, a failed feed blanks only its own fields, and a request that could cost too much is refused before anything runs. The engine runs in the browser tab and, unchanged, behind a Node server with server-sent events.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['GraphQL', 'TypeScript', 'Node.js', 'SVG'],
+    live: { url: 'https://lukascs.github.io/chilegraph/', label: 'Ask the graph', embed: true },
+    checks: ['15 tests against answers recorded from the real feeds, also in a Node 24 container.', '41 checks in Chrome: in the tab, against the Node server and on the live feeds. 22 of 22 on the published page.', 'A11y Sheriff: 0 offenders after one fix.'],
+    shots: [
+      { file: 'chilegraph-1', alt: 'A map of Chile with recent earthquakes as circles and fifteen cities with their temperature, next to a box holding a GraphQL request.' },
+      { file: 'chilegraph-2', alt: 'The live feed under the map: two replayed quakes listed with magnitude, place and nearest city.' },
+    ],
+  },
+  {
     slug: 'coin-flip-casino',
     row: 18,
     skill: 'Statistics and A/B testing',
