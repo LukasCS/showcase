@@ -159,6 +159,14 @@
     "width": 1280,
     "height": 1000
   },
+  "taqueria-1": {
+    "width": 1150,
+    "height": 1500
+  },
+  "taqueria-2": {
+    "width": 1150,
+    "height": 1300
+  },
   "webhook-theater-1": {
     "width": 1240,
     "height": 1061

@@ -442,6 +442,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'taqueria',
+    row: 91,
+    skill: 'Microservices',
+    name: 'Taqueria',
+    tagline: 'A taco order through six services: finished or undone, never half done.',
+    summary: [
+      'One service runs each order as a saga of five steps across pantry, payments, kitchen and delivery. Any of them can say no, lose its answer after doing the work, or the service that runs the order can be killed in the middle. Each service has its own database, and an audit compares all of their books.',
+      'Measured with 15 % of answers lost and the orders service killing itself at 1 % of its steps: 1,000 orders, 936 repeated calls, 104 crashes, and the money and the stock agree exactly. The same run without request keys charged 125 orders twice. Its traces show up in Boss Bars.',
+    ],
+    kinds: ['backend'],
+    stack: ['Node.js', 'SQLite', 'Docker Compose', 'OpenTelemetry'],
+    live: { url: 'https://lukascs.github.io/taqueria/', label: 'Watch the recorded run', embed: true },
+    checks: ['34 checks on the laptop and on the GitHub Actions runner: a proof in both modes, the live page in Chrome with a crash and lost answers, and the six services appearing in Boss Bars.', '15 unit tests of the saga and the audit, including a saga stopped and read back after every step.', 'All services run on one computer; payments is a stand-in that writes a row. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'taqueria-1', alt: 'The live page: the audit tiles, the last orders with their five steps, and the dials that break things.' },
+      { file: 'taqueria-2', alt: 'The recording page at the end of a run with two crashes: money and stock agree.' },
+    ],
+  },
+  {
     slug: 'break-fix-dojo',
     row: 94,
     skill: 'Linux administration',
