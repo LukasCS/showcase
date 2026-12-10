@@ -403,6 +403,25 @@ export const projects: Project[] = [
       { file: 'air-drums-2', alt: 'The camera path with two pads struck and the list of the last hits.' },
     ],
   },
+  {
+    slug: 'break-fix-dojo',
+    row: 94,
+    skill: 'Linux administration',
+    name: 'Break-Fix Dojo',
+    tagline: 'Twenty broken Linux machines. You get a root shell and a story.',
+    summary: [
+      'Each puzzle is a container with one thing wrong: a full disk nobody can see, a deleted file that still takes space, a stale pid file, a sudoers typo. The command check tells you when the machine is fixed, and then why it broke.',
+      'Every puzzle is proven by a test: broken at the start, fixed by its solution. Ten also refuse a tempting wrong fix such as chmod 777 or running the service as root. The solutions are not in the image.',
+    ],
+    kinds: ['learning', 'tool'],
+    stack: ['Linux', 'Bash', 'Docker', 'Python'],
+    live: { url: 'https://lukascs.github.io/break-fix-dojo/', label: 'Read the puzzles', embed: true },
+    checks: ['20 of 20 puzzles proven on the laptop and on the GitHub Actions runner; 10 wrong fixes refused.', '18 checks: one puzzle played through the shell, then the catalogue page in Chrome.', 'A container is not a whole machine: no systemd, kernel settings or real disks. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'break-fix-dojo-1', alt: 'The catalogue page with a puzzle, its hints and its proof line.' },
+      { file: 'break-fix-dojo-2', alt: 'Puzzle 07, The database moved, with one hint and the explanation open.' },
+    ],
+  },
 ];
 
 export const bySlug = (slug: string) => projects.find((project) => project.slug === slug);
