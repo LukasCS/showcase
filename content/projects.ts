@@ -219,6 +219,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'login-lab',
+    row: 55,
+    skill: 'OAuth / OIDC',
+    name: 'Login Lab',
+    tagline: 'Watch a sign-in message by message, then break it seven ways.',
+    summary: [
+      'An OpenID Connect provider and an app that trusts it, written from the specifications in TypeScript with no auth library. In the page, both run on a pretend network together with the browser of a victim and an attacker, so every redirect and token can be shown.',
+      'Seven attacks run against nine defence switches as you set them. The same code also runs as two real servers.',
+    ],
+    kinds: ['learning', 'backend'],
+    stack: ['TypeScript', 'Node.js', 'Web Crypto', 'OAuth 2.0', 'OpenID Connect'],
+    live: { url: 'https://lukascs.github.io/login-lab/', label: 'Open the lab', embed: true },
+    checks: ['15 tests: every attack works with the defences off and is stopped by its own defence; the protocol rules; a sign-in over real sockets.', '19 checks in Chrome on the playground and on the real servers; 14 on the published page.', 'A11y Sheriff: 0 offenders on the page as it opens.'],
+    shots: [
+      { file: 'login-lab-1', alt: 'A table of seven attacks against nine defences, with the cells that stop an attack marked.' },
+      { file: 'login-lab-2', alt: 'An attack card: stopped, with the messages of the run listed.' },
+    ],
+  },
+  {
     slug: 'webhook-theater',
     row: 57,
     skill: 'Flask',
