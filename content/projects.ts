@@ -263,6 +263,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'chat-plays',
+    row: 43,
+    skill: 'Kafka',
+    name: 'Chat Plays',
+    tagline: 'A crowd votes a rover across a field, and every vote is counted exactly once.',
+    summary: [
+      'Five thousand simulated viewers vote every two seconds; every vote travels through Kafka. Two counters add them up and write the new counts and their read position in one transaction. They can be crashed in the middle of a write and still count every vote once.',
+      'Measured with the counters killing themselves at random points: 360,757 votes sent, 360,757 counted through 232 crashes. The same test without the transaction counted 51,028 votes twice. The published page plays a recording of a real run.',
+    ],
+    kinds: ['backend', 'game'],
+    stack: ['Kafka', 'Python', 'confluent-kafka', 'Docker Compose'],
+    live: { url: 'https://lukascs.github.io/chat-plays/', label: 'Watch the recorded run', embed: true },
+    checks: ['29 checks on the laptop and on the GitHub Actions runner: a proof in both modes, the live game in Chrome with both counters crashed through the page.', '16 unit tests of the judge, the game rules, the crowd and the board.', 'One broker with replication factor 1: exactly-once across crashes of the counters, not across the loss of the broker. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'chat-plays-1', alt: 'The live game: the field, the votes of the last round, and sent against counted for every round.' },
+      { file: 'chat-plays-2', alt: 'The recording page with its play controls and the measured comparison of both ways of writing.' },
+    ],
+  },
+  {
     slug: 'one-ms-leaderboard',
     row: 44,
     skill: 'Redis',
