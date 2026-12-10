@@ -1,4 +1,4 @@
-// Checks of what the site says, without a browser: node --test test/
+// Checks of what the site says, without a browser: npm test
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
