@@ -346,6 +346,25 @@ export const projects: Project[] = [
       { file: 'pixel-ui-2', alt: 'The same components in the arcade theme.' },
     ],
   },
+  {
+    slug: 'air-drums',
+    row: 89,
+    skill: 'Computer vision',
+    name: 'Air Drums',
+    tagline: 'A drum kit you play in the air in front of your webcam.',
+    summary: [
+      'Six pads hang over the camera picture. The page finds your moving hands, follows up to two of them, and plays a pad when a hand strikes it, louder when faster. The seeing is written from scratch: no vision library and no trained model, and the picture never leaves the page.',
+      'A generated drummer plays a known beat, so tests can count every missed and every extra hit. It also plays for visitors without a camera.',
+    ],
+    kinds: ['game', 'learning'],
+    stack: ['TypeScript', 'Canvas', 'Web Audio', 'getUserMedia'],
+    live: { url: 'https://lukascs.github.io/air-drums/', label: 'Play the drums', embed: false },
+    checks: ['13 tests: 30 beats heard at 20 to 90 frames a second with noise, none missed, none extra.', '15 Chrome checks on the published page; the camera path is fed by a generated clip, not a camera.', 'Not tried with a real camera and real hands yet. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'air-drums-1', alt: 'What the computer sees: changed pixels in yellow, boxes around them, and the two followed hands.' },
+      { file: 'air-drums-2', alt: 'The camera path with two pads struck and the list of the last hits.' },
+    ],
+  },
 ];
 
 export const bySlug = (slug: string) => projects.find((project) => project.slug === slug);
