@@ -1,0 +1,276 @@
+/**
+ * Every finished project of the plan, in the order of its row. One entry here is one card on the home page
+ * and one page under /projects/. A project is added only after it was seen working; `checks` says how.
+ */
+export type Kind = 'game' | 'tool' | 'library' | 'backend' | 'learning';
+
+export interface Project {
+  slug: string; // also the name of the GitHub repository
+  row: number; // its row in the plan of 95
+  skill: string;
+  name: string;
+  tagline: string;
+  summary: string[];
+  kinds: Kind[];
+  stack: string[];
+  live?: { url: string; label: string; embed: boolean };
+  noLive?: string; // why there is no public address
+  checks: string[];
+  shots: { file: string; alt: string }[];
+}
+
+export const PLANNED = 95;
+export const GITHUB = 'https://github.com/LukasCS';
+
+export const projects: Project[] = [
+  {
+    slug: 'one-query-world',
+    row: 4,
+    skill: 'PostgreSQL',
+    name: 'One-Query World',
+    tagline: 'A roguelike whose whole logic is SQL.',
+    summary: [
+      'The client reads a key, sends one query and prints the answer. Everything else happens inside PostgreSQL: the cave is generated, the monsters find their way with a recursive query, the field of view is computed, the screen is drawn, row-level security keeps the other players out, and LISTEN/NOTIFY tells whoever watches.',
+      'Building it found four database bugs worth telling, among them a query plan that never ended and dice that depended on serial ids.',
+    ],
+    kinds: ['game', 'backend'],
+    stack: ['PostgreSQL 17', 'PL/pgSQL', 'Python', 'Docker'],
+    noLive: 'It needs a PostgreSQL server. It starts with one Docker command.',
+    checks: ['A bot plays six whole caves through the three player functions and wins five.', '29 tests against a real PostgreSQL 17, also in GitHub Actions.'],
+    shots: [],
+  },
+  {
+    slug: 'dungeonmaster-mcp',
+    row: 8,
+    skill: 'MCP servers',
+    name: 'DungeonMaster MCP',
+    tagline: 'A text world whose tools let any AI agent run it as game master.',
+    summary: [
+      'A Model Context Protocol server with 18 tools, 4 resources and a prompt. The agent tells the story; the server keeps the facts: who is where, what is in the bag, what the seeded dice said. A tool that cannot do what was asked answers with what would work instead.',
+      'A second screen shows the players the table without the game master’s secrets.',
+    ],
+    kinds: ['game', 'tool'],
+    stack: ['Python', 'MCP SDK 2.3', 'stdio transport'],
+    noLive: 'An MCP server runs next to the agent that uses it, on your own computer.',
+    checks: ['58 tests, most of them against the server as its own process.', 'A real agent session: 17 tool calls, none refused. The transcript is in the repository.', 'The players’ screen opened in Chrome: 6 checks.'],
+    shots: [{ file: 'dungeonmaster-mcp-1', alt: 'The players’ screen of a running adventure.' }],
+  },
+  {
+    slug: 'coin-flip-casino',
+    row: 18,
+    skill: 'Statistics and A/B testing',
+    name: 'Coin Flip Casino',
+    tagline: 'Learn A/B testing by losing at it first.',
+    summary: [
+      'Three small games about the ways an experiment lies: looking at the result too often, running it with too few visitors, and telling a real gap from luck. The games run simulated experiments in the browser while you watch.',
+      'Underneath is a statistics library with no dependency: a z-test, confidence intervals, sample size and power.',
+    ],
+    kinds: ['learning', 'library'],
+    stack: ['JavaScript', 'Node test runner'],
+    live: { url: 'https://lukascs.github.io/coin-flip-casino/', label: 'Play it', embed: true },
+    checks: ['On the published page: peeking gives 25.8 % false winners against 4.5 % with one look; sample size 3,841; power 81 %.', '10 unit tests, also in GitHub Actions.'],
+    shots: [
+      { file: 'coin-flip-casino-1', alt: 'The first game of the casino: the peeking trap.' },
+      { file: 'coin-flip-casino-2', alt: 'The second game of the casino: how many visitors are enough.' },
+    ],
+  },
+  {
+    slug: 'a11y-sheriff',
+    row: 29,
+    skill: 'Playwright',
+    name: 'A11y Sheriff',
+    tagline: 'Rides through a website and writes up what locks people out.',
+    summary: [
+      'A crawler on Playwright that opens every page in a real browser, tests it against accessibility rules (contrast, keyboard traps, target sizes, heading order and more) and writes a report with a picture of every offender, the worst first.',
+      'The other projects on this site were sent through it before they were published. This site as well.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'Playwright', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/a11y-sheriff/', label: 'Read a report', embed: true },
+    checks: ['Against its two published test sites: 19 offenders on the Bad Bakery, 0 on the Good Bakery, 0 on its own report.', '13 tests with a real browser, also in GitHub Actions, which publishes both reports on every push.'],
+    shots: [
+      { file: 'a11y-sheriff-1', alt: 'A report of the sheriff with its ranked offenders.' },
+      { file: 'a11y-sheriff-2', alt: 'One finding as the report shows it: text with too little contrast.' },
+    ],
+  },
+  {
+    slug: 'deadlock-zoo',
+    row: 30,
+    skill: 'MySQL',
+    name: 'Deadlock Zoo',
+    tagline: 'Eight locking and isolation bugs behind glass. Press the button and watch them bite.',
+    summary: [
+      'Each exhibit runs two real transactions against a real MySQL and shows, step by step, where they wait, fail or lose data: a deadlock, a lost update, a dirty read, write skew, a gap lock and three more. A second button runs the same story with the fix. Nothing is recorded or simulated.',
+    ],
+    kinds: ['learning', 'backend'],
+    stack: ['MySQL 8.4', 'Python', 'Docker'],
+    noLive: 'It needs a MySQL server. It starts with one Docker command.',
+    checks: ['All 8 exhibits pressed both ways in Chrome: the problem happens as found, and not with the fix.', '18 tests against a real MySQL 8.4, also in GitHub Actions.'],
+    shots: [
+      { file: 'deadlock-zoo-1', alt: 'The deadlock exhibit of the zoo, with the statements of both sessions.' },
+      { file: 'deadlock-zoo-2', alt: 'The gap lock exhibit of the zoo.' },
+    ],
+  },
+  {
+    slug: 'arena-de-sal',
+    row: 37,
+    skill: 'Rust',
+    name: 'Arena de Sal',
+    tagline: 'A falling-sand world in Rust and WebAssembly.',
+    summary: [
+      'Ten materials, among them salt, water, brine, steam, lava, oil and plants, each with a few small rules per cell. Together they do what happens in the salt flats of the Atacama: brine sinks below fresh water, the sun boils it away, and a crust of salt stays behind. Paint with the pointer and watch.',
+      'About 500 lines of Rust with no dependency; the WebAssembly file is 33 KB.',
+    ],
+    kinds: ['game'],
+    stack: ['Rust', 'WebAssembly', 'Canvas'],
+    live: { url: 'https://lukascs.github.io/arena-de-sal/', label: 'Play it', embed: true },
+    checks: ['On the published page: 120 frames a second, no console errors, painting with the pointer works.', '7 Rust tests, also in GitHub Actions.'],
+    shots: [
+      { file: 'arena-de-sal-1', alt: 'The volcano scene of Arena de Sal.' },
+      { file: 'arena-de-sal-2', alt: 'The salt lake scene of Arena de Sal.' },
+    ],
+  },
+  {
+    slug: 'jam-board',
+    row: 38,
+    skill: 'Django',
+    name: 'Jam Board',
+    tagline: 'Runs game jams, with a ranking that is fair to games with few ratings.',
+    summary: [
+      'A Django site with the four phases of a jam: a secret theme, handing in, a voting week, results. Three friends giving 5 do not beat thirty strangers giving 4.6: each average is pulled towards the jam’s average, strongly with few ratings and hardly with many.',
+      'The rules that must never break are database constraints, and the live demo is a snapshot the site writes of itself.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['Django 6.1', 'Python', 'Tailwind CSS', 'Docker'],
+    live: { url: 'https://lukascs.github.io/jam-board/', label: 'Open the snapshot', embed: true },
+    checks: ['51 tests, one of them a whole journey in a real browser.', 'The Docker image was built and run.', 'A11y Sheriff: 0 offenders on 24 pages.'],
+    shots: [
+      { file: 'jam-board-1', alt: 'The results of a finished jam: places, adjusted scores and the best game per criterion.' },
+      { file: 'jam-board-2', alt: 'Rating a game from 1 to 5 on the criteria of the jam.' },
+    ],
+  },
+  {
+    slug: 'raft-royale',
+    row: 41,
+    skill: 'Distributed systems',
+    name: 'Raft Royale',
+    tagline: 'A Raft cluster you are invited to break.',
+    summary: [
+      'Five nodes agree on a log with an own implementation of the Raft algorithm. Kill the leader, cut the network in two, let a chaos monkey loose: the page shows what every server believes, and a referee checks the four safety rules of the Raft paper on every step.',
+    ],
+    kinds: ['learning', 'game'],
+    stack: ['JavaScript', 'Node test runner'],
+    live: { url: 'https://lukascs.github.io/raft-royale/', label: 'Break it', embed: true },
+    checks: ['On the published page: election, writes, a killed leader, a split with two leaders, healing to five equal logs.', '14 tests, among them 300 random wars with 0 broken rules.', 'Three deliberate breaks of the algorithm were all caught by the tests.'],
+    shots: [
+      { file: 'raft-royale-1', alt: 'A network cut in two: the old leader on the small side, a new leader elected on the large side.' },
+      { file: 'raft-royale-2', alt: 'Raft Royale with the chaos monkey let loose.' },
+    ],
+  },
+  {
+    slug: 'one-ms-leaderboard',
+    row: 44,
+    skill: 'Redis',
+    name: '1 ms Leaderboard',
+    tagline: 'A million players, and your rank in less than a millisecond.',
+    summary: [
+      'The three things almost every online game needs from Redis, built and measured: a leaderboard on a sorted set, a rate limiter that cannot be raced and a matchmaking queue that never gives one player to two matches, the last two as one Lua script each. The page shows the time of every call.',
+    ],
+    kinds: ['backend'],
+    stack: ['Redis 7', 'Lua', 'Node.js', 'Docker'],
+    noLive: 'It needs a Redis server. It starts with one Docker command.',
+    checks: ['Against the running demo with 1,000,000 players: a rank call takes 0.37 ms in the middle; the limiter lets 5 of 20 through; a match is found.', '11 tests against a real Redis, also in GitHub Actions.'],
+    shots: [{ file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' }],
+  },
+  {
+    slug: 'shader-aquarium',
+    row: 51,
+    skill: 'Shaders and rendering',
+    name: 'Shader Aquarium',
+    tagline: 'Twelve shaders written by hand, swimming in your browser.',
+    summary: [
+      'Caustics on water, the camanchaca fog of northern Chile, a toon planet, lava, an aurora and seven more: each one fragment shader, no pictures loaded, no engine. Click one to see it large, next to its code and a note on how it works.',
+    ],
+    kinds: ['game'],
+    stack: ['GLSL', 'WebGL 2', 'JavaScript'],
+    live: { url: 'https://lukascs.github.io/shader-aquarium/', label: 'Look inside', embed: true },
+    checks: ['On the published page: all 12 shaders compile, every tile shows a picture, the large view runs at 120 frames a second.'],
+    shots: [
+      { file: 'shader-aquarium-1', alt: 'The gallery of twelve running shaders.' },
+      { file: 'shader-aquarium-2', alt: 'One shader in the large view.' },
+    ],
+  },
+  {
+    slug: 'beat-grid',
+    row: 54,
+    skill: 'Vue',
+    name: 'Beat Grid',
+    tagline: 'A drum machine whose songs are links.',
+    summary: [
+      'Eight drums by sixteen steps, every sound made by code at the moment it plays. The whole song is stored in the address, so sending a beat to somebody is sending a link. It can also be saved as a WAV file.',
+    ],
+    kinds: ['game', 'tool'],
+    stack: ['Vue 3', 'TypeScript', 'Web Audio', 'Vite'],
+    live: { url: 'https://lukascs.github.io/beat-grid/', label: 'Make a beat', embed: true },
+    checks: ['On the published page, sound muted: click, drag, play head, link, reload from the link, a WAV download that is not silent.', '10 unit tests, also in GitHub Actions.'],
+    shots: [
+      { file: 'beat-grid-1', alt: 'The house pattern on the grid of eight drums and sixteen steps.' },
+      { file: 'beat-grid-2', alt: 'The grid while it plays.' },
+    ],
+  },
+  {
+    slug: 'webhook-theater',
+    row: 57,
+    skill: 'Flask',
+    name: 'Webhook Theater',
+    tagline: 'Catches webhooks and plays them again on a stage.',
+    summary: [
+      'Point a service at it and every webhook appears live on a timeline: headers, body, whether its signature is valid. Any of them can be replayed to your own server, as often as the bug needs.',
+    ],
+    kinds: ['tool', 'backend'],
+    stack: ['Flask', 'Python', 'SQLite', 'Server-sent events', 'Docker'],
+    noLive: 'It has to receive requests, so it needs a host of its own. It runs with Docker.',
+    checks: ['Against the running app in Chrome: four webhooks arrive live, details, signature check, replay to a receiving server.', '24 tests, also in GitHub Actions. The Docker image was built and run.'],
+    shots: [{ file: 'webhook-theater-1', alt: 'A stage of Webhook Theater with caught webhooks on its timeline.' }],
+  },
+  {
+    slug: 'party-finder',
+    row: 58,
+    skill: 'NestJS',
+    name: 'Party Finder',
+    tagline: 'Lobbies with role slots, a ready check, and a list that is always live.',
+    summary: [
+      'A NestJS backend for forming game groups. REST for actions, WebSockets for everything that changes while you look. The rules are in one class without a framework; time is an injected provider, so the tests let 30 seconds pass in one line.',
+    ],
+    kinds: ['backend', 'game'],
+    stack: ['NestJS 12', 'socket.io', 'zod', 'TypeScript', 'Docker'],
+    noLive: 'It keeps connections open, so it needs a host that keeps a process running. It runs with one command.',
+    checks: ['11 tests of the rules and 20 end-to-end tests over real HTTP and real sockets.', 'Three Chrome windows form a party on the built server: 16 checks.', 'The Docker image was built and run. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'party-finder-1', alt: 'Three players in a ready check, with seats, countdown and chat.' },
+      { file: 'party-finder-2', alt: 'The list of lobbies, filtered by game and role.' },
+    ],
+  },
+  {
+    slug: 'pixel-ui',
+    row: 59,
+    skill: 'Tailwind CSS',
+    name: 'Pixel UI',
+    tagline: 'Fifty retro-game components as a Tailwind plugin.',
+    summary: [
+      'Health bars, dialog boxes, inventory slots, menus and buttons, drawn only with CSS: no images. Four themes, each checked for contrast, and one unit that scales the whole look.',
+      'Jam Board on this site is built with it.',
+    ],
+    kinds: ['library'],
+    stack: ['Tailwind CSS 4', 'CSS', 'JavaScript'],
+    live: { url: 'https://lukascs.github.io/pixel-ui/', label: 'See the components', embed: true },
+    checks: ['11 tests on the compiled CSS and 24 browser checks on the published page.', 'Installed from GitHub into an empty project.', 'A11y Sheriff: 0 offenders in all four themes.'],
+    shots: [
+      { file: 'pixel-ui-1', alt: 'The components in the dusk theme.' },
+      { file: 'pixel-ui-2', alt: 'The same components in the arcade theme.' },
+    ],
+  },
+];
+
+export const bySlug = (slug: string) => projects.find((project) => project.slug === slug);
+export const kinds: Kind[] = ['game', 'tool', 'library', 'backend', 'learning'];

@@ -1,0 +1,26 @@
+{
+  "name": "showcase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "pictures": "node tools/pictures.mjs",
+    "prebuild": "npm run pictures",
+    "build": "next build",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sharp": "^0.35.6",
+    "typescript": "^5"
+  },
+  "description": "One page per finished project, each with a live demo where it can run in a browser.",
+  "license": "MIT"
+}

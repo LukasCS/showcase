@@ -1,0 +1,94 @@
+{
+  "a11y-sheriff-1": {
+    "width": 1100,
+    "height": 1010
+  },
+  "a11y-sheriff-2": {
+    "width": 760,
+    "height": 107
+  },
+  "arena-de-sal-1": {
+    "width": 1100,
+    "height": 1000
+  },
+  "arena-de-sal-2": {
+    "width": 1100,
+    "height": 1000
+  },
+  "beat-grid-1": {
+    "width": 1100,
+    "height": 760
+  },
+  "beat-grid-2": {
+    "width": 1100,
+    "height": 760
+  },
+  "coin-flip-casino-1": {
+    "width": 848,
+    "height": 603
+  },
+  "coin-flip-casino-2": {
+    "width": 848,
+    "height": 569
+  },
+  "deadlock-zoo-1": {
+    "width": 1240,
+    "height": 1509
+  },
+  "deadlock-zoo-2": {
+    "width": 1240,
+    "height": 1506
+  },
+  "dungeonmaster-mcp-1": {
+    "width": 1120,
+    "height": 820
+  },
+  "jam-board-1": {
+    "width": 1200,
+    "height": 1163
+  },
+  "jam-board-2": {
+    "width": 1200,
+    "height": 900
+  },
+  "one-ms-leaderboard-1": {
+    "width": 1120,
+    "height": 987
+  },
+  "party-finder-1": {
+    "width": 1180,
+    "height": 820
+  },
+  "party-finder-2": {
+    "width": 1180,
+    "height": 820
+  },
+  "pixel-ui-1": {
+    "width": 1280,
+    "height": 760
+  },
+  "pixel-ui-2": {
+    "width": 1280,
+    "height": 760
+  },
+  "raft-royale-1": {
+    "width": 1280,
+    "height": 900
+  },
+  "raft-royale-2": {
+    "width": 1280,
+    "height": 900
+  },
+  "shader-aquarium-1": {
+    "width": 1280,
+    "height": 1000
+  },
+  "shader-aquarium-2": {
+    "width": 1280,
+    "height": 1000
+  },
+  "webhook-theater-1": {
+    "width": 1240,
+    "height": 1061
+  }
+}
