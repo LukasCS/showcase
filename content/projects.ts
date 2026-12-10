@@ -40,6 +40,25 @@ export const projects: Project[] = [
     shots: [],
   },
   {
+    slug: 'arcade-in-a-box',
+    row: 5,
+    skill: 'Docker',
+    name: 'Arcade in a Box',
+    tagline: 'Five games, eight containers, one command. The smallest image wins.',
+    summary: [
+      'Each game lives in its own container, built a different way: an own web server in C (92 kB image), Rust, Go, nginx and Python (176 MB). A lobby is the only door in; a score service keeps the high scores on a volume; a container that runs once measures the table of image sizes.',
+      'Every container has a read-only file system, no Linux capabilities and no root user, and the games sit on a network without a way out. The page here is a static copy of the same lobby and games.',
+    ],
+    kinds: ['game', 'backend'],
+    stack: ['Docker', 'Docker Compose', 'C', 'Rust', 'Go', 'nginx', 'Node'],
+    live: { url: 'https://lukascs.github.io/arcade-in-a-box/', label: 'Play the static copy', embed: true },
+    checks: ['39 checks: Docker is asked about every container, every game is played to its end in Chrome, scores survive down and up.', 'All seven containers stop in about 1 second; a game container cannot reach the internet or write its files.', 'The same run passes on the GitHub Linux runner. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'arcade-in-a-box-1', alt: 'The lobby: five games with the health of their containers, the table of image sizes and the high scores.' },
+      { file: 'arcade-in-a-box-2', alt: 'The sliding puzzle played inside the lobby, its score saved by the score container.' },
+    ],
+  },
+  {
     slug: 'dungeonmaster-mcp',
     row: 8,
     skill: 'MCP servers',
