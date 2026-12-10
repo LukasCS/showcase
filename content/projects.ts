@@ -366,6 +366,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'bullet-stream',
+    row: 64,
+    skill: 'gRPC',
+    name: 'Bullet Stream',
+    tagline: 'The same game traffic over gRPC, WebSocket and REST, counted on the wire.',
+    summary: [
+      'A game server sends its bullets 30 times a second, four ways: gRPC, WebSocket with protobuf, WebSocket with JSON, and REST with JSON. A relay between client and server counts every byte, headers and framing included.',
+      'The result: the encoding decides, not the transport. JSON needs twice the bytes of protobuf; gRPC and a protobuf WebSocket are within 1 %; REST pays for its headers when messages are small. Started locally, the chart moves live.',
+    ],
+    kinds: ['backend', 'learning'],
+    stack: ['gRPC', 'Protocol Buffers', 'WebSocket', 'TypeScript', 'Node'],
+    live: { url: 'https://lukascs.github.io/bullet-stream/', label: 'See the measurements', embed: true },
+    checks: ['11 tests: every transport delivers the same world tick by tick; the relay counts bytes exactly.', '35 Chrome checks on the live chart and the recorded page; charts and table must agree.', 'One machine over loopback: no real network was measured. A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'bullet-stream-1', alt: 'Four lines of bytes a second, the table of the last second, and bars per transport.' },
+      { file: 'bullet-stream-2', alt: 'The recorded page: bars for both directions, the world, the findings and every measurement.' },
+    ],
+  },
+  {
     slug: 'air-drums',
     row: 89,
     skill: 'Computer vision',
