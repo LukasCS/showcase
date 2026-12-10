@@ -75,6 +75,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'will-it-reject-me',
+    row: 27,
+    skill: 'scikit-learn',
+    name: 'Will It Reject Me?',
+    tagline: 'A classifier on my own job applications, judged honestly.',
+    summary: [
+      'Four scikit-learn models try to say which of my applications will be rejected within five days. On 115 answered applications the best one is not better than luck, and the report shows that instead of hiding it.',
+      'Grouped cross-validation by company, a permutation test that repeats the picking of the best model, a check on invented data where the truth is known, and the number of applications it would take to know more. Only totals are published.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['scikit-learn', 'pandas', 'Python', 'SVG'],
+    live: { url: 'https://lukascs.github.io/will-it-reject-me/', label: 'Read the report', embed: true },
+    checks: ['6 tests, one of them proving that a company never sits on both sides of a split.', '11 checks in Chrome on the built page and on the published page.', 'A11y Sheriff: 0 offenders.'],
+    shots: [
+      { file: 'will-it-reject-me-1', alt: 'The report: the answer, four totals, a chart of four models inside the range of luck, and tables.' },
+      { file: 'will-it-reject-me-2', alt: 'The chart of the four models in dark mode.' },
+    ],
+  },
+  {
     slug: 'a11y-sheriff',
     row: 29,
     skill: 'Playwright',

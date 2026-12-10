@@ -98,5 +98,13 @@
   "webhook-theater-1": {
     "width": 1240,
     "height": 1061
+  },
+  "will-it-reject-me-1": {
+    "width": 1000,
+    "height": 2817
+  },
+  "will-it-reject-me-2": {
+    "width": 820,
+    "height": 478
   }
 }
