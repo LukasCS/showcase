@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "/showcase"
-COUNT = 35
+COUNT = 40
 results = []
 
 
@@ -73,8 +73,15 @@ def visit(url, live):
         expect(page.locator(".filters")).to_be_visible()  # the browser has taken over
         check("the first page lists every project", page.locator(".card").count() == COUNT and page.inner_text(".count") == f"All {COUNT} projects")
         check("the HTML file itself holds every card, before any script", urllib.request.urlopen(url).read().decode().count('class="card"') == COUNT)
-        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        page.wait_for_function("[...document.images].every((i) => i.complete && i.naturalWidth > 0)")
+        # Lazy pictures load as they come into view, so the page is walked down in steps.
+        for y in range(0, page.evaluate("document.body.scrollHeight") + 900, 900):
+            page.evaluate(f"window.scrollTo(0, {y})")
+            page.wait_for_timeout(50)
+        try:
+            page.wait_for_function("[...document.images].every((i) => i.complete && i.naturalWidth > 0)")
+        except Exception:
+            print("     not loaded:", page.evaluate("[...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.currentSrc || i.src)"))
+            raise
         sources = page.evaluate("[...document.images].map((i) => i.currentSrc)")
         check("every picture loads as WebP in a prepared width", len(sources) == COUNT - 1 and all(re.search(r"/shots/[a-z0-9-]+-(240|480|960|1280)\.webp$", s) for s in sources), sources[0][-40:])
         widest = max(int(re.search(r"-(\d+)\.webp$", s).group(1)) for s in sources)

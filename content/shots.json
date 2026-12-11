@@ -1,7 +1,15 @@
 {
+  "10000-cursors-1": {
+    "width": 1000,
+    "height": 700
+  },
   "100k-1": {
     "width": 1300,
     "height": 900
+  },
+  "150-in-150-1": {
+    "width": 1300,
+    "height": 901
   },
   "a11y-sheriff-1": {
     "width": 1100,
@@ -17,6 +25,10 @@
   },
   "air-drums-2": {
     "width": 1280,
+    "height": 900
+  },
+  "ant-colony-1": {
+    "width": 1200,
     "height": 900
   },
   "arcade-in-a-box-1": {
@@ -127,6 +139,14 @@
     "width": 1120,
     "height": 820
   },
+  "gig-board-1": {
+    "width": 1200,
+    "height": 900
+  },
+  "gig-board-2": {
+    "width": 1200,
+    "height": 2264
+  },
   "jam-board-1": {
     "width": 1200,
     "height": 1163
@@ -186,6 +206,14 @@
   "podpets-1": {
     "width": 1100,
     "height": 1300
+  },
+  "proof-of-score-1": {
+    "width": 1200,
+    "height": 900
+  },
+  "proof-of-score-2": {
+    "width": 1200,
+    "height": 900
   },
   "raft-royale-1": {
     "width": 1280,
