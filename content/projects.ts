@@ -126,6 +126,24 @@ export const projects: Project[] = [
     shots: [{ file: 'terraworld-1', alt: 'The viewer drawing three block castles from the Terraform state.' }],
   },
   {
+    slug: 'courtroom',
+    row: 10,
+    skill: 'LangChain and LangGraph',
+    name: 'Courtroom',
+    tagline: 'Three AI agents put a moral dilemma on trial, and you are the jury.',
+    summary: [
+      'A prosecutor and a defense lawyer argue in turns, a judge keeps order and instructs the jury, and the LangGraph graph pauses with interrupt until you give the verdict; then the judge closes the case. The judge also cuts any speech that runs over its word limit.',
+      'The agents run on a free open model on your own computer through Ollama, with no paid API. The public demo replays scripted trials and says so.',
+    ],
+    kinds: ['game', 'learning'],
+    stack: ['LangGraph', 'LangChain', 'Ollama', 'FastAPI', 'Python'],
+    live: { url: 'https://lukascs.github.io/courtroom/', label: 'Watch a scripted trial', embed: true },
+    checks: ['First run with a real model on the laptop: llama3.2:3b, 3.4 s per speech, 68 tokens/s; a whole trial in Chrome, 6 of 6.', '30 tests and 6 page checks in Docker and on GitHub Actions. The 3B model ran over the word limit in every speech.'],
+    shots: [
+      { file: 'courtroom-1', alt: 'A trial written by llama3.2:3b: the prosecutor and the defense argue the case of the self-driving car.' },
+    ],
+  },
+  {
     slug: '100k',
     row: 13,
     skill: 'Go',
@@ -751,6 +769,24 @@ export const projects: Project[] = [
     shots: [
       { file: 'stream-schedule-1', alt: 'The block in the WordPress editor with two streams and its sidebar.' },
       { file: 'stream-schedule-2', alt: 'The published page for a visitor in Manila: Live now, and each stream in Manila time.' },
+    ],
+  },
+  {
+    slug: 'docs-site',
+    row: 86,
+    skill: 'Technical writing',
+    name: 'Docs site',
+    tagline: 'Documentation for 26 of these projects, with a tutorial whose every output is real.',
+    summary: [
+      'A page per project made from its README, a full tutorial that catches a broken model before players see it, and API reference for an HTTP API, a Python API from docstrings and a Kubernetes resource from its CRD.',
+      'Every command in the tutorial and the HTTP reference is run while the site is built and its real output written into the page; a command that fails stops the build. MkDocs in strict mode, nothing loaded from other websites.',
+    ],
+    kinds: ['learning'],
+    stack: ['MkDocs', 'Material for MkDocs', 'mkdocstrings', 'Python'],
+    live: { url: 'https://lukascs.github.io/docs-site/', label: 'Read the docs', embed: true },
+    checks: ['Rebuilt on the laptop from the projects as they are now: check.py 11 of 11, 14 tutorial and 9 HTTP commands run for real.', '5 of 5 in Chrome on the published site: every project listed, the tutorial, search, nothing from other websites.'],
+    shots: [
+      { file: 'docs-site-1', alt: 'The home page of the docs site with its table of projects.' },
     ],
   },
   {

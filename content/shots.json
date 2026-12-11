@@ -127,6 +127,10 @@
     "width": 848,
     "height": 569
   },
+  "courtroom-1": {
+    "width": 1100,
+    "height": 900
+  },
   "damn-vulnerable-guild-1": {
     "width": 1200,
     "height": 1200
@@ -149,6 +153,10 @@
   },
   "death-heatmap-2": {
     "width": 1280,
+    "height": 900
+  },
+  "docs-site-1": {
+    "width": 1300,
     "height": 900
   },
   "dungeonmaster-mcp-1": {
