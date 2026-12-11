@@ -177,6 +177,24 @@ export const projects: Project[] = [
     shots: [{ file: 'zoo-keeper-1', alt: 'Champion accuracy over 12 weeks: the drop in week 7, the drift alarm columns and the rollbacks, with the week-by-week table.' }],
   },
   {
+    slug: 'latam-job-report',
+    row: 17,
+    skill: 'ETL and data pipelines',
+    name: 'LatAm Tech Job Report',
+    tagline: 'Job postings from 9 Latin American countries, cleaned into DuckDB and a weekly report.',
+    summary: [
+      'Extract, load, transform, check, report: each day lands as one file, is loaded in one transaction, and is cleaned with SQL. Country names in three languages, salaries in local money, swapped minimum and maximum and reposts are all put right, and ten data-quality rules stop a bad day with exit code 3.',
+      'The postings are a synthetic sample made to look like a job board, untidy on purpose; the page says so. A real source plugs in as a JSON Lines file.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'DuckDB', 'SQL', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/latam-job-report/', label: 'Open the report', embed: true },
+    checks: ['On the laptop in Docker: every row count of the README again (5,571 raw rows, 5,213 postings), the 84-day backfill in 5.6 s, check.sh 7 of 7.', 'The rebuilt report equals the published one; 7 checks in Chrome. Synthetic data: no real job board is read yet.'],
+    shots: [
+      { file: 'latam-job-report-1', alt: 'The weekly report: postings per week, countries, skills and salaries, under the synthetic-data banner.' },
+    ],
+  },
+  {
     slug: 'coin-flip-casino',
     row: 18,
     skill: 'Statistics and A/B testing',
@@ -284,6 +302,24 @@ export const projects: Project[] = [
     shots: [
       { file: 'deadlock-zoo-1', alt: 'The deadlock exhibit of the zoo, with the statements of both sessions.' },
       { file: 'deadlock-zoo-2', alt: 'The gap lock exhibit of the zoo.' },
+    ],
+  },
+  {
+    slug: 'dbt-job-report',
+    row: 36,
+    skill: 'dbt',
+    name: 'dbt Job Report',
+    tagline: 'The job report pipeline as a dbt project: 11 models, 33 data tests and a docs site.',
+    summary: [
+      'The same cleaning as the LatAm Tech Job Report, written as dbt models on DuckDB: staging, core and four weekly marts, with seeds for the lookup tables, data tests on every rule and two unit tests. A posting dated in the future or a duplicate id stops the build.',
+      'dbt docs generate writes the documentation as one HTML file that opens offline, with the lineage of every model.',
+    ],
+    kinds: ['tool'],
+    stack: ['dbt', 'DuckDB', 'SQL', 'Python'],
+    live: { url: 'https://lukascs.github.io/dbt-job-report/', label: 'Open the docs site', embed: false },
+    checks: ['dbt build PASS=53, no warning or error, 2.9 to 3.0 s on the laptop; check.sh 7 of 7.', 'All 8 tables equal the plain Python and SQL pipeline row for row (EXCEPT ALL both ways); the docs site checked in Chrome.'],
+    shots: [
+      { file: 'dbt-job-report-1', alt: 'The generated dbt docs site on the postings model with its columns.' },
     ],
   },
   {
@@ -646,6 +682,24 @@ export const projects: Project[] = [
     shots: [{ file: '10000-cursors-1', alt: 'Window B showing the cursor of window A on the shared canvas.' }],
   },
   {
+    slug: 'airflow-job-report',
+    row: 68,
+    skill: 'Airflow',
+    name: 'Airflow Job Report',
+    tagline: 'The job report pipeline on Airflow 3: daily runs, retries, backfill and quality gates.',
+    summary: [
+      'One run per day: extract, a volume gate that stops a day with far fewer postings than usual, load, transform, a quality gate with ten data rules, and the weekly report on Sundays. Passing failures are retried; a failed gate stops the day at once, before it reaches the report.',
+      'The checks run Airflow for real: a source that fails twice, one that never answers, a posting dated in the future, a nearly empty Monday, and backfills through the scheduler.',
+    ],
+    kinds: ['tool'],
+    stack: ['Apache Airflow', 'DuckDB', 'Python', 'SQLite'],
+    noLive: 'It is a scheduler that runs on a server; check.sh starts it on a throwaway Airflow home.',
+    checks: ['The whole 84-day backfill on the laptop: 84 of 84 runs, 588 tasks, 0 retries, every table equal to a direct run.', 'Running it found a SQLite "database is locked" race in the backfill order; fixed. check.sh 8 of 8; the UI checked in Chrome.'],
+    shots: [
+      { file: 'airflow-job-report-1', alt: 'The DAG in the Airflow UI after the 84-day backfill: every task green, 0 failed runs.' },
+    ],
+  },
+  {
     slug: 'damn-vulnerable-guild',
     row: 72,
     skill: 'Penetration testing',
@@ -697,6 +751,24 @@ export const projects: Project[] = [
     shots: [
       { file: 'stream-schedule-1', alt: 'The block in the WordPress editor with two streams and its sidebar.' },
       { file: 'stream-schedule-2', alt: 'The published page for a visitor in Manila: Live now, and each stream in Manila time.' },
+    ],
+  },
+  {
+    slug: 'preguntale-al-codigo',
+    row: 88,
+    skill: 'LlamaIndex',
+    name: 'Pregúntale al Código',
+    tagline: "Ask Chile's labour code a question in everyday Spanish; get the article, word for word.",
+    summary: [
+      'The Código del Trabajo is downloaded from LeyChile, split into its 737 articles and indexed with LlamaIndex and BM25 with a Spanish stemmer. A table of about 40 everyday words adds the code\'s own word, so vacaciones also finds feriado.',
+      'The answer is always the law\'s own text with its article number, never a paraphrase, and nothing needs a language model, a GPU or a paid API.',
+    ],
+    kinds: ['tool'],
+    stack: ['LlamaIndex', 'BM25', 'Python'],
+    noLive: 'It is a small Python web server over the downloaded law; it runs with python app.py.',
+    checks: ['On the laptop: the law downloaded that day (737 articles), right article first for 19 of 43 questions, in the first three for 28.', 'Running it found margin notes inside the quoted text; fixed. 9 checks in Chrome: the vacation question gets Art. 67.'],
+    shots: [
+      { file: 'preguntale-al-codigo-1', alt: 'The vacation question answered with Article 67 of the labour code.' },
     ],
   },
   {

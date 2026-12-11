@@ -27,6 +27,10 @@
     "width": 1280,
     "height": 900
   },
+  "airflow-job-report-1": {
+    "width": 1400,
+    "height": 900
+  },
   "ant-colony-1": {
     "width": 1200,
     "height": 900
@@ -127,6 +131,10 @@
     "width": 1200,
     "height": 1200
   },
+  "dbt-job-report-1": {
+    "width": 1300,
+    "height": 900
+  },
   "deadlock-zoo-1": {
     "width": 1240,
     "height": 1509
@@ -169,6 +177,10 @@
   },
   "jobsapp-public-2": {
     "width": 1280,
+    "height": 900
+  },
+  "latam-job-report-1": {
+    "width": 1200,
     "height": 900
   },
   "ledger-kata-1": {
@@ -214,6 +226,10 @@
   "podpets-1": {
     "width": 1100,
     "height": 1300
+  },
+  "preguntale-al-codigo-1": {
+    "width": 1000,
+    "height": 1000
   },
   "proof-of-score-1": {
     "width": 1200,
