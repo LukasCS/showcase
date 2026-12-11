@@ -202,14 +202,14 @@ export const projects: Project[] = [
     tagline: 'Job postings from 9 Latin American countries, cleaned into DuckDB and a weekly report.',
     summary: [
       'Extract, load, transform, check, report: each day lands as one file, is loaded in one transaction, and is cleaned with SQL. Country names in three languages, salaries in local money, swapped minimum and maximum and reposts are all put right, and ten data-quality rules stop a bad day with exit code 3.',
-      'The postings are a synthetic sample made to look like a job board, untidy on purpose; the page says so. A real source plugs in as a JSON Lines file.',
+      'The report runs on real postings from Get on Board, a tech job board for Latin America, read through its public API: 596 open jobs on 2026-12-11, 318 distinct postings in 12 weeks once jobs outside the 9 countries and reposts are set aside. A synthetic sample, untidy on purpose, drives the tests and the timings.',
     ],
     kinds: ['tool'],
     stack: ['Python', 'DuckDB', 'SQL', 'GitHub Actions'],
     live: { url: 'https://lukascs.github.io/latam-job-report/', label: 'Open the report', embed: true },
-    checks: ['On the laptop in Docker: every row count of the README again (5,571 raw rows, 5,213 postings), the 84-day backfill in 5.6 s, check.sh 7 of 7.', 'The rebuilt report equals the published one; 7 checks in Chrome. Synthetic data: no real job board is read yet.'],
+    checks: ['On the laptop in Docker: every sample row count again (5,571 raw rows, 5,213 postings), the 84-day backfill in 5.2 to 5.8 s, check.sh 8 of 8.', 'The real report rebuilt from the committed snapshot equals the published one; 11 checks in Chrome.'],
     shots: [
-      { file: 'latam-job-report-1', alt: 'The weekly report: postings per week, countries, skills and salaries, under the synthetic-data banner.' },
+      { file: 'latam-job-report-1', alt: 'The weekly report on real Get on Board postings: 32 postings in the week of Nov 30, postings per week and countries.' },
     ],
   },
   {
@@ -323,6 +323,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'deckless',
+    row: 34,
+    skill: 'C# and .NET',
+    name: 'Deckless',
+    tagline: 'Switch OBS scenes from inside a game with global hotkeys, no Stream Deck needed.',
+    summary: [
+      'A Windows tray app in C# that registers hotkeys with RegisterHotKey, so they fire while a game has focus, and drives OBS through its WebSocket API: go to a scene, back to the previous one, or on to the next. It speaks the obs-websocket 5 protocol itself, password handshake included, and reconnects when OBS restarts.',
+      'deckless-cli runs the same code from a terminal on Windows, macOS and Linux.',
+    ],
+    kinds: ['tool'],
+    stack: ['C#', '.NET 8', 'WinForms', 'WebSocket'],
+    noLive: 'It is a Windows tray app that talks to OBS on the same PC.',
+    checks: ['Against a real OBS 33 on the laptop: hotkeys pressed while another window had focus switched the scene 40 of 40 times; it reconnected after OBS restarted. 13 of 13.', '40 xUnit tests and 12 command-line checks against a fake OBS server, also in GitHub Actions.'],
+    shots: [],
+  },
+  {
     slug: 'dbt-job-report',
     row: 36,
     skill: 'dbt',
@@ -335,7 +351,7 @@ export const projects: Project[] = [
     kinds: ['tool'],
     stack: ['dbt', 'DuckDB', 'SQL', 'Python'],
     live: { url: 'https://lukascs.github.io/dbt-job-report/', label: 'Open the docs site', embed: false },
-    checks: ['dbt build PASS=53, no warning or error, 2.9 to 3.0 s on the laptop; check.sh 7 of 7.', 'All 8 tables equal the plain Python and SQL pipeline row for row (EXCEPT ALL both ways); the docs site checked in Chrome.'],
+    checks: ['dbt build PASS=53, no warning or error, 2.7 to 3.4 s on the laptop; check.sh 7 of 7.', 'On the sample and on the real Get on Board postings, all 8 tables equal the plain pipeline row for row (EXCEPT ALL both ways); the docs site checked in Chrome.'],
     shots: [
       { file: 'dbt-job-report-1', alt: 'The generated dbt docs site on the postings model with its columns.' },
     ],
@@ -429,6 +445,22 @@ export const projects: Project[] = [
     noLive: 'It needs a Redis server. It starts with one Docker command.',
     checks: ['Against the running demo with 1,000,000 players: a rank call takes 0.37 ms in the middle; the limiter lets 5 of 20 through; a match is found.', '11 tests against a real Redis, also in GitHub Actions.'],
     shots: [{ file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' }],
+  },
+  {
+    slug: 'excel-dungeon',
+    row: 45,
+    skill: 'Excel (advanced)',
+    name: 'Excel Dungeon',
+    tagline: 'A dungeon crawler that runs on spreadsheet formulas, with LAMBDA, Power Query and macros.',
+    summary: [
+      'Type moves into one cell and about 8,700 formulas work out the fights, keys, doors, gold and the fog of war. The same game is also one formula: named LAMBDA functions folded over the moves with REDUCE, the map drawn with MAKEARRAY, and a cell that says whether both engines agree.',
+      'Power Query loads new levels from text files. The macro workbook adds move buttons, arrow keys on the game sheet, Undo and a level loader; the plain workbook has no macros at all.',
+    ],
+    kinds: ['game'],
+    stack: ['Excel', 'LAMBDA', 'Power Query', 'VBA'],
+    noLive: 'It is a workbook: download excel-dungeon.xlsx (or the .xlsm with macros) from the repository.',
+    checks: ['410 test games match a Python copy of the rules in LibreOffice and in real Excel, cell by cell; real Excel found a 255-character CHOOSE limit, fixed with HSTACK.', 'Power Query 5 of 5 and every macro 12 of 12 in a hidden Excel on the laptop.'],
+    shots: [{ file: 'excel-dungeon-1', alt: 'The Dungeon sheet after 40 moves: the fogged map, HP, gold, keys and the last event.' }],
   },
   {
     slug: 'death-heatmap',
