@@ -19,7 +19,8 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "/showcase"
-COUNT = 40
+COUNT = 43
+NO_PICTURES = (ROOT / "content" / "projects.ts").read_text(encoding="utf-8").count("shots: [],")  # cards without a picture
 results = []
 
 
@@ -83,7 +84,7 @@ def visit(url, live):
             print("     not loaded:", page.evaluate("[...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.currentSrc || i.src)"))
             raise
         sources = page.evaluate("[...document.images].map((i) => i.currentSrc)")
-        check("every picture loads as WebP in a prepared width", len(sources) == COUNT - 1 and all(re.search(r"/shots/[a-z0-9-]+-(240|480|960|1280)\.webp$", s) for s in sources), sources[0][-40:])
+        check("every picture loads as WebP in a prepared width", len(sources) == COUNT - NO_PICTURES and all(re.search(r"/shots/[a-z0-9-]+-(240|480|960|1280)\.webp$", s) for s in sources), sources[0][-40:])
         widest = max(int(re.search(r"-(\d+)\.webp$", s).group(1)) for s in sources)
         check("a card does not load the largest file", widest <= 960, f"widest {widest}")
         page.evaluate("window.scrollTo(0, 0)")

@@ -59,6 +59,14 @@
     "width": 1100,
     "height": 760
   },
+  "boleteria-1": {
+    "width": 600,
+    "height": 1000
+  },
+  "boleteria-2": {
+    "width": 1100,
+    "height": 900
+  },
   "boss-bars-1": {
     "width": 1100,
     "height": 1250
@@ -230,6 +238,14 @@
   "shader-aquarium-2": {
     "width": 1280,
     "height": 1000
+  },
+  "stream-schedule-1": {
+    "width": 1400,
+    "height": 1000
+  },
+  "stream-schedule-2": {
+    "width": 900,
+    "height": 900
   },
   "taqueria-1": {
     "width": 1150,
