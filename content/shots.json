@@ -1,4 +1,8 @@
 {
+  "100k-1": {
+    "width": 1300,
+    "height": 900
+  },
   "a11y-sheriff-1": {
     "width": 1100,
     "height": 1010
@@ -30,6 +34,10 @@
   "arena-de-sal-2": {
     "width": 1100,
     "height": 1000
+  },
+  "audit-quest-1": {
+    "width": 1200,
+    "height": 1400
   },
   "beat-grid-1": {
     "width": 1100,
@@ -71,6 +79,14 @@
     "width": 1100,
     "height": 1300
   },
+  "chilean-localization-1": {
+    "width": 760,
+    "height": 600
+  },
+  "chilean-localization-2": {
+    "width": 1300,
+    "height": 1200
+  },
   "chilegraph-1": {
     "width": 1280,
     "height": 1000
@@ -87,6 +103,10 @@
     "width": 848,
     "height": 569
   },
+  "damn-vulnerable-guild-1": {
+    "width": 1200,
+    "height": 1200
+  },
   "deadlock-zoo-1": {
     "width": 1240,
     "height": 1509
@@ -94,6 +114,14 @@
   "deadlock-zoo-2": {
     "width": 1240,
     "height": 1506
+  },
+  "death-heatmap-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "death-heatmap-2": {
+    "width": 1280,
+    "height": 900
   },
   "dungeonmaster-mcp-1": {
     "width": 1120,
@@ -135,6 +163,10 @@
     "width": 1120,
     "height": 987
   },
+  "packet-zoo-1": {
+    "width": 1300,
+    "height": 900
+  },
   "party-finder-1": {
     "width": 1180,
     "height": 820
@@ -150,6 +182,10 @@
   "pixel-ui-2": {
     "width": 1280,
     "height": 760
+  },
+  "podpets-1": {
+    "width": 1100,
+    "height": 1300
   },
   "raft-royale-1": {
     "width": 1280,
@@ -175,6 +211,10 @@
     "width": 1150,
     "height": 1300
   },
+  "terraworld-1": {
+    "width": 1200,
+    "height": 900
+  },
   "webhook-theater-1": {
     "width": 1240,
     "height": 1061
@@ -186,5 +226,9 @@
   "will-it-reject-me-2": {
     "width": 820,
     "height": 478
+  },
+  "zoo-keeper-1": {
+    "width": 1100,
+    "height": 1538
   }
 }
