@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "/showcase"
-COUNT = 51
+COUNT = 61
 NO_PICTURES = (ROOT / "content" / "projects.ts").read_text(encoding="utf-8").count("shots: [],")  # cards without a picture
 results = []
 
@@ -128,7 +128,7 @@ def visit(url, live):
         text = page.inner_text("main")
         check("a project without a public address says why", "No public address." in text and page.locator(".demo").count() == 0 and "Try it here" not in text)
         page.goto(url + "projects/one-query-world/")
-        check("a project without pictures has no empty picture section", page.locator("#pictures").count() == 0 and page.locator(".turn a[rel=prev]").count() == 0)
+        check("a project without pictures has no empty picture section", page.locator("#pictures").count() == 0 and page.locator(".turn a[rel=prev]").count() == 1)
 
         missing = page.goto(url + "projects/nothing-here/")
         check("an unknown address gets the site's own 404 page", missing.status == 404 and "There is no page at this address." in page.inner_text("main"))

@@ -163,6 +163,22 @@
     "width": 1120,
     "height": 820
   },
+  "eval-arena-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "eval-arena-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "eval-arena-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "every-chess-move-1": {
+    "width": 1280,
+    "height": 800
+  },
   "excel-dungeon-1": {
     "width": 931,
     "height": 416
@@ -175,6 +191,26 @@
     "width": 1200,
     "height": 2264
   },
+  "github-archaeology-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "honeypot-chile-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "honeypot-chile-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "iam-escape-room-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "iam-escape-room-2": {
+    "width": 1280,
+    "height": 800
+  },
   "jam-board-1": {
     "width": 1200,
     "height": 1163
@@ -183,6 +219,18 @@
     "width": 1200,
     "height": 900
   },
+  "jobatlas-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "jobatlas-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "jobatlas-3": {
+    "width": 1280,
+    "height": 800
+  },
   "jobsapp-public-1": {
     "width": 1280,
     "height": 900
@@ -190,6 +238,10 @@
   "jobsapp-public-2": {
     "width": 1280,
     "height": 900
+  },
+  "lakehouse-of-loot-1": {
+    "width": 1280,
+    "height": 800
   },
   "latam-job-report-1": {
     "width": 1200,
@@ -226,6 +278,10 @@
   "party-finder-2": {
     "width": 1180,
     "height": 820
+  },
+  "patch-notes-search-1": {
+    "width": 1280,
+    "height": 800
   },
   "pixel-ui-1": {
     "width": 1280,
@@ -286,6 +342,22 @@
   "terraworld-1": {
     "width": 1200,
     "height": 900
+  },
+  "terremoto-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "terremoto-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "tiny-corp-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "tiny-corp-2": {
+    "width": 1280,
+    "height": 800
   },
   "webhook-theater-1": {
     "width": 1240,

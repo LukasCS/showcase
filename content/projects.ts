@@ -24,6 +24,29 @@ export const GITHUB = 'https://github.com/LukasCS';
 
 export const projects: Project[] = [
   {
+    slug: 'terremoto',
+    row: 1,
+    skill: 'AWS serverless',
+    name: 'Terremoto',
+    tagline: 'A serverless alerter for earthquakes in Chile, with a map page.',
+    summary: [
+      'Every few minutes an EventBridge schedule runs a Lambda function that reads the USGS feed, writes an alert with a short Spanish summary for each new quake in Chile and remembers what it already sent. The map page is served from S3 and draws the quakes on a plain SVG outline of Chile, coloured by depth.',
+      'All of it is Terraform and ran on LocalStack in Docker, not on real AWS, on a recorded sample of the USGS feed (30 days, 22 quakes, 12 in Chile). The summary step can use a template or a free local model; Qwen2.5 3B added claims the data does not support to every summary, on a CPU and on the laptop GPU, so the template stays the default.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['AWS Lambda', 'S3', 'EventBridge', 'Terraform', 'Python', 'LocalStack', 'Ollama'],
+    live: { url: 'https://lukascs.github.io/terremoto/', label: 'Open the recorded map', embed: true },
+    checks: [
+      '11 of 11 checks on LocalStack from a clean start, on Linux and on a Windows laptop: apply 14.0 s on Linux (26.1 s on the laptop), 12 alerts for the 12 quakes in Chile, none repeated on the second run, and the schedule rewrote the map data by itself 55 s after it was deleted (40 s on the laptop).',
+      '14 offline tests. Once against the live USGS feed on the laptop: the function read 1 quake in the region, in Argentina, so it wrote 0 alerts, the same as a direct query.',
+      'Qwen2.5 3B on Ollama wrote 12 summaries: 44.1 s each on a cloud CPU, 1.3 s each on the laptop GPU (34 times faster), and 12 of 12 still said there was no damage. Not run against real AWS; Bedrock is written but never called; CloudFront is written but not applied.',
+    ],
+    shots: [
+      { file: 'terremoto-1', alt: 'The map page served by the LocalStack S3 website: quakes in northern and central Chile with their Spanish summaries.' },
+      { file: 'terremoto-2', alt: 'All quakes of the month in the region, including those in Argentina and Bolivia.' },
+    ],
+  },
+  {
     slug: 'one-query-world',
     row: 4,
     skill: 'PostgreSQL',
@@ -144,6 +167,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'jobatlas',
+    row: 12,
+    skill: 'Vector databases',
+    name: 'JobAtlas',
+    tagline: 'Tech job postings as a map you search by meaning.',
+    summary: [
+      'Each of 596 real postings from Get on Board becomes a 256-number vector on the CPU, with a model that ships inside a Python package. The command line tool stores them in Qdrant and searches by meaning with filters for country, remote type, level and salary.',
+      'Ask "protect the company from hackers" and security jobs come first, though none of them says "hackers". On 12 plain-word questions the vector search scores 0.66 precision at 10 and BM25 keyword search 0.34; a multilingual MiniLM model scores 0.76. The static page runs the same search in the browser: a port of the tokenizer and the embedder, checked against Python. The questions were written for this project, not a public benchmark.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'Qdrant', 'WordLlama', 'JavaScript', 'Docker', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/jobatlas/', label: 'Search the map', embed: true },
+    checks: [
+      'see_it_run.py: Qdrant in Docker, filtered searches, the evaluation, and the page in Chromium; 11 of 11 checks. The page and Qdrant gave identical top-10 lists for 8 of 12 questions; the other 4 differ only by swaps of postings whose scores are less than 0.001 apart.',
+      '14 Python tests with Qdrant in local mode; the browser tokenizer matches the Python one on 618 of 618 texts. Qdrant search takes 2.60 ms median on a Linux build machine and 14.71 ms on the Windows laptop. Not run on macOS.',
+    ],
+    shots: [
+      { file: 'jobatlas-1', alt: 'The map of 596 postings in 12 regions, named by their most typical skill tags.' },
+      { file: 'jobatlas-2', alt: 'The search "games plus security": the closest postings are security jobs, numbered on the map.' },
+      { file: 'jobatlas-3', alt: 'The search "build iPhone and Android apps" with remote work only.' },
+    ],
+  },
+  {
     slug: '100k',
     row: 13,
     skill: 'Go',
@@ -232,6 +278,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'eval-arena',
+    row: 20,
+    skill: 'LLM evaluation',
+    name: 'Eval Arena',
+    tagline: 'The same tasks for several models: graded, timed and voted on blind.',
+    summary: [
+      'One small interface sends a task through the Anthropic SDK or the OpenAI SDK and records the answer, its tokens, its time and the time to the first token. Forty tasks written for the project are graded by code: math, labels, JSON fields, Python functions run against tests in a separate process, and format rules.',
+      'The recorded run sent all 40 tasks to four free models in Ollama on a cloud CPU: qwen3-0.6b scored 0.71, smollm2-360m 0.35, with no failed call. The same 40 tasks then ran on the laptop GPU through both SDKs: all 160 answers got the same grade through each, and the median answer took 0.11 to 0.12 s against 0.80 to 2.08 s on the CPU. No paid API was called. The page replays the CPU run as a blind vote between two answers, with the names shown only after the vote and an Elo rating from the votes.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'Anthropic SDK', 'OpenAI SDK', 'Ollama', 'JavaScript', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/eval-arena/', label: 'Vote on the answers', embed: true },
+    checks: [
+      '19 Python tests, including all 40 tasks through both SDKs against a stand-in server with every grade 1.0.',
+      'see_it_run.py in Chromium: 15 of 15 checks on the laptop with the four models live in Ollama; 11 of 11 without Ollama.',
+      'Blind-vote ratings are not run yet: they need a person to vote. Not run: macOS, any paid API.',
+    ],
+    shots: [
+      { file: 'eval-arena-1', alt: 'A blind pair on a code task: two answers side by side with no model names and vote buttons.' },
+      { file: 'eval-arena-3', alt: 'The leaderboard: score by task kind, median time, time to first token, tokens per second and cost for four local models.' },
+      { file: 'eval-arena-4', alt: 'Answers to the merge-ranges code task with their grades and test results.' },
+    ],
+  },
+  {
     slug: 'audit-quest',
     row: 22,
     skill: 'Compliance',
@@ -246,6 +316,50 @@ export const projects: Project[] = [
     live: { url: 'https://lukascs.github.io/audit-quest/', label: 'Read the demo report', embed: true },
     checks: ['9 of 9 on the laptop: the check script in Docker, 32 checks in the evidence, the report filter in Chrome.', 'It scans its own repository in GitHub Actions; that scan made the workflows pin every action.'],
     shots: [{ file: 'audit-quest-1', alt: 'The demo report: summary boxes for SOC 2, ISO 27001 and the 32 checks, then the SOC 2 controls with their failing evidence.' }],
+  },
+  {
+    slug: 'github-archaeology',
+    row: 24,
+    skill: 'BigQuery',
+    name: 'GitHub Archaeology',
+    tagline: 'BigQuery SQL that digs through GitHub events.',
+    summary: [
+      'Seven BigQuery Standard SQL queries over the GH Archive event table: bot activity, when people push code, the most starred repositories, how long merged pull requests waited, repositories that went silent for weeks and came back, commit message words and issue close times.',
+      'The report shows two real days of GH Archive (10 and 11 September 2024, 48 hourly files, 9,925,745 events), not a month. The unchanged BigQuery SQL ran on DuckDB through sqlglot on a laptop, not on BigQuery or its emulator. On two days the "dug up" query has nothing to find.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['BigQuery Standard SQL', 'DuckDB', 'sqlglot', 'Python', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/github-archaeology/', label: 'Open the report (two real days)', embed: true },
+    checks: [
+      '11 of 11 checks on 112,159 invented events: loader columns, all 7 queries translated, results equal to the generator, the report page filled.',
+      '529,139 invented events: 8 of 8 results equal, 12 of 12 planted silent repositories found, all 7 queries 0.77 s together.',
+      'Two real days (5.05 GB gzipped): 6 of 6 result groups equal to a recount without SQL; whole run 460.7 s. Not run on BigQuery or the BigQuery emulator, and no whole month was read.',
+    ],
+    shots: [
+      { file: 'github-archaeology-1', alt: 'The 20 repositories starred most on GitHub on 10 and 11 September 2024, from real GH Archive files.' },
+    ],
+  },
+  {
+    slug: 'every-chess-move',
+    row: 25,
+    skill: 'Apache Spark',
+    name: 'Every Chess Move',
+    tagline: 'Every move of a month of online chess, counted by Spark.',
+    summary: [
+      'Spark reads a monthly games file in the Lichess open-database format, splits it into whole games in parallel, cleans the clock and engine comments away and counts every move: the squares pieces go to, how often the higher-rated player wins against what the Elo formula expects, openings, endings and which piece gives mate.',
+      'The report shows every standard rated game played on lichess.org in January 2013: 121,332 games and 8,155,187 moves, counted by Spark in 11.7 s on 16 cores in a Linux container. All 9 groups of counts were checked against python-chess, which played the games out separately. Only this one month has been run.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Apache Spark 3.5 (PySpark)', 'Python', 'python-chess', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/every-chess-move/', label: 'Open the January 2013 report', embed: true },
+    checks: [
+      '13 of 13 checks on 2,000 made-up games: unpacking, game and move counts, 8 groups of counts equal to python-chess, the report page filled.',
+      '20,000 made-up games: 8 of 8 count groups equal to python-chess. Real January 2013 file: 9 of 9 count groups equal.',
+      'Not run: any month after January 2013, and Spark on native Windows (the laptop runs were in a Linux container).',
+    ],
+    shots: [
+      { file: 'every-chess-move-1', alt: 'Heat map of the destination square of every move played in rated Lichess games in January 2013.' },
+    ],
   },
   {
     slug: 'will-it-reject-me',
@@ -395,6 +509,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'lakehouse-of-loot',
+    row: 39,
+    skill: 'Databricks',
+    name: 'Lakehouse of Loot',
+    tagline: 'Dirty game logs in, clean Delta tables and a bot list out.',
+    summary: [
+      'The invented logs of a small online game (3,204,868 lines, with copies, broken lines, two time formats and late arrivals) go through bronze, silver and gold Delta Lake tables. Silver keeps exactly one row per real event, broken lines are kept aside with a reason, and running the ingest again adds nothing.',
+      'A Spark MLlib model then looks for the 100 planted bots. With only timing features it finds 31 of 34 held-out bots and flags 5 people by mistake, against 18 found for a hand-written rule; the gold the flagged players sent away leads to the 6 planted mule accounts. The model with all 12 features scores perfectly, which only says the invented bots are easy to tell apart. It ran on Delta Lake on local Spark in a Linux container; Databricks itself was not used.',
+    ],
+    kinds: ['backend', 'game'],
+    stack: ['Delta Lake 3.3', 'Apache Spark 3.5 (PySpark, MLlib)', 'Python', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/lakehouse-of-loot/', label: 'Open the run report', embed: true },
+    checks: [
+      '14 of 14 checks: every layer recounted in plain Python from the raw files, rerun adds nothing, time travel, planted mules found. 6 tests.',
+      'Full-size run: 3,204,868 lines in, 3,166,873 unique events out, 6,438 rejects, 76.4 s for the whole pipeline on 16 Spark cores (laptop, Linux container).',
+      'Not run: Databricks, Auto Loader, Unity Catalog, Delta Live Tables, more than one machine or more than 1,000 players.',
+    ],
+    shots: [
+      { file: 'lakehouse-of-loot-1', alt: 'Precision and recall of three ways to find the planted bots: all features, timing features only, and a hand rule.' },
+    ],
+  },
+  {
     slug: 'raft-royale',
     row: 41,
     skill: 'Distributed systems',
@@ -410,6 +546,28 @@ export const projects: Project[] = [
     shots: [
       { file: 'raft-royale-1', alt: 'A network cut in two: the old leader on the small side, a new leader elected on the large side.' },
       { file: 'raft-royale-2', alt: 'Raft Royale with the chaos monkey let loose.' },
+    ],
+  },
+  {
+    slug: 'patch-notes-search',
+    row: 42,
+    skill: 'Elasticsearch',
+    name: 'Patch Notes Search',
+    tagline: 'Twenty-two years of game patch notes, found even when you misspell them.',
+    summary: [
+      'The change logs of five open-source games (OpenTTD, Warzone 2100, FreeOrion, OpenRCT2, OpenLoco), written four different ways, become 16,691 searchable entries from 2004 to 2026. Every word of a search may be one or two letters off; exact words and whole phrases still rank first, and the engine offers "did you mean".',
+      'Results narrow by game, kind of change and year, with counts for each. The same code runs on Elasticsearch 9.5.7 and on OpenSearch 2.19.1 through the REST endpoints they share; the published page plays a recording of real searches made on Elasticsearch.',
+    ],
+    kinds: ['tool', 'backend'],
+    stack: ['Elasticsearch 9.5.7', 'OpenSearch 2.19.1', 'Python', 'Docker Compose', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/patch-notes-search/', label: 'Watch the recorded searches', embed: true },
+    checks: [
+      'see_it_run.py on the laptop: 18 of 18 checks with OpenSearch and 17 of 17 with Elasticsearch. All 16,691 entries are indexed in about 1 s.',
+      'Typo benchmark: the meant word in the top 10 for 23 of 24 misspellings, 1 of 24 without typo tolerance; "did you mean" was right for 21 of 24. Same on all three machine and engine runs.',
+      '13 tests, 7 of them against a real engine. Search took 6 ms median inside OpenSearch on a Linux build machine. Not run: a hosted Elasticsearch or OpenSearch service.',
+    ],
+    shots: [
+      { file: 'patch-notes-search-1', alt: 'A search with the typo "multipalyer desync": twelve entries found and "did you mean multiplayer desync".' },
     ],
   },
   {
@@ -750,6 +908,53 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'honeypot-chile',
+    row: 70,
+    skill: 'Security operations',
+    name: 'Honeypot Chile',
+    tagline: 'An SSH, Telnet and web honeypot with Sigma rules mapped to MITRE ATT&CK.',
+    summary: [
+      'Three doors that only listen: an SSH server with a fake shell, a router Telnet login and a router web login page. Nothing a visitor types is executed, and every attempt is one JSON line.',
+      '18 Sigma rules, 3 of them counting events per address over time, turn those lines into alerts tagged with ATT&CK techniques. A map page plays the recorded run: where each attacker came from, what it typed and which rule fired.',
+      'Every attacker was simulated: nine containers on a network with no route to the internet, with invented places on the map. It has not run on a real server open to the internet.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Python', 'paramiko', 'Sigma', 'pySigma', 'Docker'],
+    live: { url: 'https://lukascs.github.io/honeypot-chile/', label: 'Play the recorded run', embed: true },
+    checks: [
+      '27 of 27 checks in see_it_run.py on Linux and on a Windows laptop: 9 of 9 simulated attackers set off exactly their expected rules, 24 alerts from 16 of 16 alerting rules, 0 alerts from other addresses. 35 unit tests; the page checked in Chromium.',
+      'pySigma 2.4.0 read all 18 rules with 0 errors. The queries it made, run in Elasticsearch 9.5.7 on the 161 recorded events, found the same attacker addresses as the Python evaluator: 16 of 16 ES|QL rules, 13 of 13 single-event Lucene rules.',
+      'Not run: a real server open to the internet, places from the real DB-IP file, the queries in a busy Elasticsearch with other logs.',
+    ],
+    shots: [
+      { file: 'honeypot-chile-1', alt: 'The map a third of the way through the run: arcs from the invented places of attackers to the honeypot, with its alerts and commands listed beside it.' },
+      { file: 'honeypot-chile-2', alt: 'Each simulated attacker with the Sigma rules it set off, and the ATT&CK techniques the rules cover.' },
+    ],
+  },
+  {
+    slug: 'iam-escape-room',
+    row: 71,
+    skill: 'Cloud security (IAM)',
+    name: 'IAM Escape Room',
+    tagline: 'Six AWS IAM levels built broken on purpose: escape each one, then fix it.',
+    summary: [
+      'Each level is one real IAM mistake written in Terraform: an Allow with NotAction, PutUserPolicy on every user, a role that trusts anyone and three more. For each one there is an exploit that reaches a flag it should not, a fix in the same Terraform, and a scanner rule that finds the mistake first.',
+      'It runs on moto with IAM enforcement turned on, not on real AWS; LocalStack community was tried first and does not enforce IAM. The page replays a recorded run level by level.',
+    ],
+    kinds: ['learning', 'tool'],
+    stack: ['Terraform', 'AWS IAM', 'Python', 'boto3', 'moto'],
+    live: { url: 'https://lukascs.github.io/iam-escape-room/', label: 'Watch the recorded escape', embed: true },
+    checks: [
+      '30 of 30 checks in one command on Linux (21.7 s) and on a Windows laptop (25.2 s): 6 of 6 levels escaped while broken, 6 of 6 stopped after the fix, scanner findings 6 then 0.',
+      '8 offline scanner tests. The first Windows run took 506.5 s because clients tried IPv6 localhost first; pointing them at 127.0.0.1 fixed it.',
+      'Not run against real AWS (nothing was created in any account), and not on macOS.',
+    ],
+    shots: [
+      { file: 'iam-escape-room-1', alt: 'Level 1 in the replay: the NotAction grant, the exploit transcript and the flag it read.' },
+      { file: 'iam-escape-room-2', alt: 'Level 4: a role whose trust policy lets anyone assume it.' },
+    ],
+  },
+  {
     slug: 'damn-vulnerable-guild',
     row: 72,
     skill: 'Penetration testing',
@@ -926,6 +1131,30 @@ export const projects: Project[] = [
     shots: [
       { file: 'break-fix-dojo-1', alt: 'The catalogue page with a puzzle, its hints and its proof line.' },
       { file: 'break-fix-dojo-2', alt: 'Puzzle 07, The database moved, with one hint and the explanation open.' },
+    ],
+  },
+  {
+    slug: 'tiny-corp',
+    row: 95,
+    skill: 'Windows Server and Active Directory',
+    name: 'Tiny Corp',
+    tagline: 'A small Active Directory domain in PowerShell, with a four-step attack write-up.',
+    summary: [
+      'PowerShell scripts are written to build an isolated forest: 22 people in five departments, groups wired the AGDLP way, tier 0 kept apart, and every account given a random password. The directory logic is split into a plan layer that runs and is tested without a domain controller.',
+      'Four common mistakes are added on purpose (a Kerberoastable service account, a user without Kerberos pre-authentication, a password in a description, and helpdesk reset rights over the admins). The write-up chains them from an ordinary account to Domain Admin and gives the fix for each.',
+      'The Windows VMs and the domain controller are not built yet, and the attacks were not run; what ran is the plan, its tests and the page.',
+    ],
+    kinds: ['learning', 'tool'],
+    stack: ['PowerShell', 'Active Directory', 'Hyper-V', 'Kerberos', 'MITRE ATT&CK'],
+    live: { url: 'https://lukascs.github.io/tiny-corp/', label: 'See the domain and the attack path', embed: true },
+    checks: [
+      'PowerShell 7: 9 of 9 scripts parse, 14 of 14 plan tests pass (also 14 of 14 under Pester 6.3.0), both deliberately weak secrets fall inside the generated 112-word list. Run on Linux and on a Windows 11 laptop with the same results.',
+      'The static page draws the 22 people, 9 groups, 4 weaknesses and the 4-step attack path, checked 7 of 7 in Chromium.',
+      'Not run: the Hyper-V VMs, the domain controller and the build scripts against a domain, the ActiveDirectory module, and the attacks themselves.',
+    ],
+    shots: [
+      { file: 'tiny-corp-1', alt: 'The domain at a glance: counts of people, admin accounts, groups, OUs, service accounts and wordlist entries.' },
+      { file: 'tiny-corp-2', alt: 'The four deliberate weaknesses, each with its ATT&CK technique and its fix.' },
     ],
   },
 ];
