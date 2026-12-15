@@ -206,6 +206,30 @@ export const projects: Project[] = [
     shots: [{ file: '100k-1', alt: 'The graph page playing back the run: connections climb to 100,000, memory to about 680 MB.' }],
   },
   {
+    slug: 'tinydreamer',
+    row: 14,
+    skill: 'Diffusion models',
+    name: 'TinyDreamer',
+    tagline: 'A diffusion model written from scratch that draws 32x32 pixel monsters.',
+    summary: [
+      'The noise schedule, the U-Net with attention, the training loop, the running average of the weights and the sampler are all written in the project, in PyTorch. It starts from pure noise and removes it step by step until a monster is left.',
+      'The training monsters are drawn by code: four body families, eyes, teeth, horns and wings, always mirror-symmetric. So the data is original, and the rules it follows can be measured on what the model draws.',
+    ],
+    kinds: ['learning'],
+    stack: ['Python', 'PyTorch', 'CUDA', 'NumPy'],
+    live: { url: 'https://lukascs.github.io/tinydreamer/', label: 'Watch a recorded drawing', embed: true },
+    checks: [
+      'A GPU run on an RTX 5090 laptop: 6,472,195 parameters, 60,000 steps of 256 pictures in 5,605 s.',
+      '64 new monsters scored 1.000 on mirror symmetry against 0.006 for noise, 0.974 on a clean background, 7 colours against 6 for code-made monsters, and none was a copy of the 50,000 training monsters.',
+      '15 of 15 checks in tools/see_it_run.py, 11 tests. A CPU run of the small model (628,299 parameters) reached 0.822 on symmetry.',
+    ],
+    shots: [
+      { file: 'tinydreamer-1', alt: '64 monsters drawn by the model from noise, next to monsters made by code.' },
+      { file: 'tinydreamer-2', alt: 'Eight monsters appearing out of noise over 1,000 denoising steps.' },
+      { file: 'tinydreamer-3', alt: 'The training loss falling and the table of measures against code-made monsters and noise.' },
+    ],
+  },
+  {
     slug: 'chilegraph',
     row: 15,
     skill: 'GraphQL',
@@ -451,6 +475,30 @@ export const projects: Project[] = [
     noLive: 'It is a Windows tray app that talks to OBS on the same PC.',
     checks: ['Against a real OBS 33 on the laptop: hotkeys pressed while another window had focus switched the scene 40 of 40 times; it reconnected after OBS restarted. 13 of 13.', '40 xUnit tests and 12 command-line checks against a fake OBS server, also in GitHub Actions.'],
     shots: [],
+  },
+  {
+    slug: 'chileno-lm',
+    row: 35,
+    skill: 'LoRA fine-tuning',
+    name: 'Chileno-LM',
+    tagline: '¿Tienes novio? becomes ¿Tenís pololo? A LoRA adapter for Chilean Spanish.',
+    summary: [
+      'A LoRA adapter trained with PEFT on a frozen Qwen2.5-1.5B-Instruct turns neutral Spanish into informal Chilean Spanish: voseo, po, cachai, pololo, pega, carrete, la micro, una luca.',
+      'The parallel data set was written for the project and is CC0. Sixteen of its seventy sentence templates are held out, and the test scores Chilean words, Chilean grammar and kept names separately, against a word-list baseline that cannot change grammar.',
+    ],
+    kinds: ['learning'],
+    stack: ['Python', 'PyTorch', 'Transformers', 'PEFT', 'CUDA', 'sacrebleu'],
+    live: { url: 'https://lukascs.github.io/chileno-lm/', label: 'Read every test sentence', embed: true },
+    checks: [
+      'On an RTX 5090 laptop GPU the LoRA trains 18,464,768 of 1,543,714,304 parameters in 307.1 s. On 83 held-out sentences chrF goes from 45.1 for the base model alone to 83.7, and exact matches from 0 to 44.6 %.',
+      'The word list scores a little higher on chrF (84.5) but writes no Chilean grammar; the LoRA writes 23 % of it and keeps every name.',
+      '13 of 13 checks in tools/see_it_run.py, 8 tests. Not checked yet by a native Chilean speaker.',
+    ],
+    shots: [
+      { file: 'chileno-lm-1', alt: 'Measures on the held-out test set for the two baselines, the base model alone and the base model with LoRA.' },
+      { file: 'chileno-lm-2', alt: 'Test sentences with their reference and the model output.' },
+      { file: 'chileno-lm-3', alt: 'Training loss of the LoRA on the GPU.' },
+    ],
   },
   {
     slug: 'dbt-job-report',
@@ -1061,6 +1109,31 @@ export const projects: Project[] = [
     shots: [
       { file: 'air-drums-1', alt: 'What the computer sees: changed pixels in yellow, boxes around them, and the two followed hands.' },
       { file: 'air-drums-2', alt: 'The camera path with two pads struck and the list of the last hits.' },
+    ],
+  },
+  {
+    slug: 'galaxy',
+    row: 90,
+    skill: 'CUDA',
+    name: 'Galaxy',
+    tagline: 'Two galaxies collide, every star pulling on every other star.',
+    summary: [
+      'All-pairs gravity with two CUDA kernels written in the project: a naive one and a tiled one that shares 256 stars at a time through shared memory. The same force function runs on the CPU, and every backend must match the single-thread CPU reference within 0.1 %.',
+      'A leapfrog step keeps the energy of the system: a recorded collision of 8,192 stars over 7,000 steps never drifted by more than 0.024 %. The page plays that recording and shows the CPU against GPU timing.',
+    ],
+    kinds: ['tool'],
+    stack: ['C++17', 'CUDA', 'OpenMP', 'CMake', 'Python'],
+    live: { url: 'https://lukascs.github.io/galaxy/', label: 'Play the recorded collision', embed: true },
+    checks: [
+      'On an RTX 5090 laptop GPU the tiled kernel takes 1,218.992 ms for one step of 1,048,576 stars (naive 1,643.200 ms). At 16,384 stars it takes 0.288 ms, against 189.204 ms on one CPU thread and 57.058 ms on 24.',
+      'Both GPU kernels match the CPU reference (worst relative difference 8.121e-06); 13 of 13 checks in tools/see_it_run.py on the laptop.',
+      'No recorded run of 1 million stars yet: the page plays the 8,192-star run.',
+    ],
+    shots: [
+      { file: 'galaxy-1', alt: 'Two disk galaxies before they meet, one blue and one orange.' },
+      { file: 'galaxy-2', alt: 'The first close pass: tidal tails pulled out of both disks.' },
+      { file: 'galaxy-3', alt: 'The merged remnant with stars thrown out around it.' },
+      { file: 'galaxy-5', alt: 'Time per step against the number of stars: one CPU thread, 24 threads, the naive and the tiled GPU kernel.' },
     ],
   },
   {

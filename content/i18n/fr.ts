@@ -1097,6 +1097,64 @@ export const texts: Record<string, Texts> = {
       "tiny-corp-1": "Le domaine d’un coup d’œil : nombres de personnes, de comptes admin, de groupes, d’OU, de comptes de service et d’entrées de la liste de mots.",
       "tiny-corp-2": "Les quatre faiblesses volontaires, chacune avec sa technique ATT&CK et sa correction."
     }
+  },
+  "tinydreamer": {
+    "skill": "Modèles de diffusion",
+    "tagline": "Un modèle de diffusion écrit de zéro qui dessine des monstres de 32x32 pixels.",
+    "summary": [
+      "Le calendrier de bruit, le U-Net avec attention, la boucle d’entraînement, la moyenne glissante des poids et l’échantillonneur sont tous écrits dans le projet, en PyTorch. Il part d’un bruit pur et le retire pas à pas jusqu’à ce qu’il ne reste qu’un monstre.",
+      "Les monstres d’entraînement sont dessinés par du code : quatre familles de corps, des yeux, des dents, des cornes et des ailes, toujours symétriques en miroir. Les données sont donc originales, et les règles qu’elles suivent se mesurent sur ce que dessine le modèle."
+    ],
+    "checks": [
+      "Un entraînement sur le GPU d’un ordinateur portable RTX 5090 : 6 472 195 paramètres, 60 000 pas de 256 images en 5 605 s.",
+      "64 nouveaux monstres obtiennent 1,000 en symétrie miroir contre 0,006 pour le bruit, 0,974 en fond propre, 7 couleurs contre 6 pour les monstres faits par du code, et aucun n’est une copie des 50 000 monstres d’entraînement.",
+      "15 vérifications sur 15 dans tools/see_it_run.py, 11 tests. Un entraînement sur CPU du petit modèle (628 299 paramètres) atteignait 0,822 en symétrie."
+    ],
+    "liveLabel": "Regarder un dessin enregistré",
+    "shots": {
+      "tinydreamer-1": "64 monstres dessinés par le modèle à partir du bruit, à côté de monstres faits par du code.",
+      "tinydreamer-2": "Huit monstres qui sortent du bruit en 1 000 pas de débruitage.",
+      "tinydreamer-3": "La perte d’entraînement qui baisse et le tableau des mesures face aux monstres faits par du code et au bruit."
+    }
+  },
+  "chileno-lm": {
+    "skill": "Fine-tuning LoRA",
+    "tagline": "¿Tienes novio? devient ¿Tenís pololo? Un adaptateur LoRA pour l’espagnol du Chili.",
+    "summary": [
+      "Un adaptateur LoRA entraîné avec PEFT sur un Qwen2.5-1.5B-Instruct gelé transforme l’espagnol neutre en espagnol chilien familier : voseo, po, cachai, pololo, pega, carrete, la micro, una luca.",
+      "Le jeu de données parallèle a été écrit pour le projet et est sous CC0. Seize de ses soixante-dix modèles de phrases sont mis de côté, et le test note séparément les mots chiliens, la grammaire chilienne et les noms conservés, face à une liste de mots qui ne peut pas changer la grammaire."
+    ],
+    "checks": [
+      "Sur le GPU d’un ordinateur portable RTX 5090, la LoRA entraîne 18 464 768 des 1 543 714 304 paramètres en 307,1 s. Sur 83 phrases mises de côté, le chrF passe de 45,1 pour le modèle de base seul à 83,7, et les réponses exactes de 0 à 44,6 %.",
+      "La liste de mots obtient un chrF un peu plus haut (84,5) mais n’écrit aucune grammaire chilienne ; la LoRA en écrit 23 % et garde tous les noms.",
+      "13 vérifications sur 13 dans tools/see_it_run.py, 8 tests. Pas encore relu par un locuteur natif chilien."
+    ],
+    "liveLabel": "Lire chaque phrase de test",
+    "shots": {
+      "chileno-lm-1": "Les mesures sur le jeu de test mis de côté pour les deux références, le modèle de base seul et le modèle de base avec LoRA.",
+      "chileno-lm-2": "Des phrases de test avec leur référence et la sortie du modèle.",
+      "chileno-lm-3": "La perte d’entraînement de la LoRA sur le GPU."
+    }
+  },
+  "galaxy": {
+    "skill": "CUDA",
+    "tagline": "Deux galaxies entrent en collision, chaque étoile attirant toutes les autres.",
+    "summary": [
+      "La gravité de toutes les paires avec deux noyaux CUDA écrits dans le projet : un naïf et un en tuiles qui partage 256 étoiles à la fois par la mémoire partagée. La même fonction de force tourne sur le CPU, et chaque backend doit correspondre à la référence CPU à un seul thread à 0,1 % près.",
+      "Un pas leapfrog conserve l’énergie du système : une collision enregistrée de 8 192 étoiles sur 7 000 pas n’a jamais dérivé de plus de 0,024 %. La page rejoue cet enregistrement et montre les temps CPU contre GPU."
+    ],
+    "checks": [
+      "Sur le GPU d’un ordinateur portable RTX 5090, le noyau en tuiles prend 1 218,992 ms pour un pas de 1 048 576 étoiles (naïf 1 643,200 ms). À 16 384 étoiles il prend 0,288 ms, contre 189,204 ms sur un thread CPU et 57,058 ms sur 24.",
+      "Les deux noyaux GPU correspondent à la référence CPU (pire écart relatif 8.121e-06) ; 13 vérifications sur 13 dans tools/see_it_run.py sur l’ordinateur portable.",
+      "Pas encore d’enregistrement de 1 million d’étoiles : la page rejoue celui de 8 192 étoiles."
+    ],
+    "liveLabel": "Rejouer la collision enregistrée",
+    "shots": {
+      "galaxy-1": "Deux galaxies à disque avant leur rencontre, l’une bleue et l’autre orange.",
+      "galaxy-2": "Le premier passage rapproché : des queues de marée arrachées aux deux disques.",
+      "galaxy-3": "Le reste fusionné, avec des étoiles projetées tout autour.",
+      "galaxy-5": "Le temps par pas selon le nombre d’étoiles : un thread CPU, 24 threads, le noyau GPU naïf et le noyau en tuiles."
+    }
   }
 };
 

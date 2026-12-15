@@ -1097,6 +1097,64 @@ export const texts: Record<string, Texts> = {
       "tiny-corp-1": "O domínio num relance: contagens de pessoas, contas de admin, grupos, OUs, contas de serviço e entradas da lista de palavras.",
       "tiny-corp-2": "As quatro fraquezas propositais, cada uma com sua técnica ATT&CK e sua correção."
     }
+  },
+  "tinydreamer": {
+    "skill": "Modelos de difusão",
+    "tagline": "Um modelo de difusão escrito do zero que desenha monstros de 32x32 pixels.",
+    "summary": [
+      "O cronograma de ruído, a U-Net com atenção, o laço de treino, a média móvel dos pesos e o amostrador são todos escritos no projeto, em PyTorch. Ele parte de ruído puro e o remove passo a passo até sobrar um monstro.",
+      "Os monstros de treino são desenhados por código: quatro famílias de corpo, olhos, dentes, chifres e asas, sempre com simetria de espelho. Assim os dados são originais, e as regras que eles seguem podem ser medidas no que o modelo desenha."
+    ],
+    "checks": [
+      "Um treino na GPU de um notebook RTX 5090: 6.472.195 parâmetros, 60.000 passos de 256 imagens em 5.605 s.",
+      "64 monstros novos tiveram 1,000 de simetria de espelho contra 0,006 do ruído, 0,974 de fundo limpo, 7 cores contra 6 dos monstros feitos por código, e nenhum era cópia dos 50.000 monstros de treino.",
+      "15 de 15 verificações em tools/see_it_run.py, 11 testes. Um treino em CPU do modelo pequeno (628.299 parâmetros) chegou a 0,822 de simetria."
+    ],
+    "liveLabel": "Ver um desenho gravado",
+    "shots": {
+      "tinydreamer-1": "64 monstros desenhados pelo modelo a partir do ruído, ao lado de monstros feitos por código.",
+      "tinydreamer-2": "Oito monstros surgindo do ruído ao longo de 1.000 passos de remoção de ruído.",
+      "tinydreamer-3": "A perda de treino caindo e a tabela de medidas contra monstros feitos por código e ruído."
+    }
+  },
+  "chileno-lm": {
+    "skill": "Fine-tuning com LoRA",
+    "tagline": "¿Tienes novio? vira ¿Tenís pololo? Um adaptador LoRA para o espanhol do Chile.",
+    "summary": [
+      "Um adaptador LoRA treinado com PEFT sobre um Qwen2.5-1.5B-Instruct congelado transforma espanhol neutro em espanhol chileno informal: voseo, po, cachai, pololo, pega, carrete, la micro, una luca.",
+      "O conjunto de dados paralelo foi escrito para o projeto e é CC0. Dezesseis dos seus setenta modelos de frase ficam de fora, e o teste avalia separadamente palavras chilenas, gramática chilena e nomes mantidos, contra uma lista de palavras que não consegue mudar a gramática."
+    ],
+    "checks": [
+      "Na GPU de um notebook RTX 5090 a LoRA treina 18.464.768 dos 1.543.714.304 parâmetros em 307,1 s. Em 83 frases deixadas de fora o chrF vai de 45,1 com o modelo base sozinho para 83,7, e os acertos exatos de 0 para 44,6 %.",
+      "A lista de palavras tem um chrF um pouco maior (84,5), mas não escreve nenhuma gramática chilena; a LoRA escreve 23 % dela e mantém todos os nomes.",
+      "13 de 13 verificações em tools/see_it_run.py, 8 testes. Ainda não revisado por um falante nativo chileno."
+    ],
+    "liveLabel": "Ler cada frase de teste",
+    "shots": {
+      "chileno-lm-1": "Medidas no conjunto de teste deixado de fora para as duas referências, o modelo base sozinho e o modelo base com LoRA.",
+      "chileno-lm-2": "Frases de teste com sua referência e a saída do modelo.",
+      "chileno-lm-3": "A perda de treino da LoRA na GPU."
+    }
+  },
+  "galaxy": {
+    "skill": "CUDA",
+    "tagline": "Duas galáxias colidem, cada estrela puxando todas as outras.",
+    "summary": [
+      "Gravidade entre todos os pares com dois kernels CUDA escritos no projeto: um ingênuo e um em blocos que compartilha 256 estrelas por vez pela memória compartilhada. A mesma função de força roda na CPU, e cada backend tem de coincidir com a referência de CPU de uma thread dentro de 0,1 %.",
+      "Um passo leapfrog conserva a energia do sistema: uma colisão gravada de 8.192 estrelas ao longo de 7.000 passos nunca variou mais de 0,024 %. A página reproduz essa gravação e mostra os tempos de CPU contra GPU."
+    ],
+    "checks": [
+      "Na GPU de um notebook RTX 5090 o kernel em blocos leva 1.218,992 ms por passo com 1.048.576 estrelas (ingênuo 1.643,200 ms). Com 16.384 estrelas leva 0,288 ms, contra 189,204 ms em uma thread de CPU e 57,058 ms em 24.",
+      "Os dois kernels de GPU coincidem com a referência de CPU (pior diferença relativa 8.121e-06); 13 de 13 verificações em tools/see_it_run.py no notebook.",
+      "Ainda não há gravação com 1 milhão de estrelas: a página reproduz a de 8.192 estrelas."
+    ],
+    "liveLabel": "Reproduzir a colisão gravada",
+    "shots": {
+      "galaxy-1": "Duas galáxias de disco antes de se encontrarem, uma azul e outra laranja.",
+      "galaxy-2": "A primeira passagem próxima: caudas de maré puxadas dos dois discos.",
+      "galaxy-3": "O remanescente fundido, com estrelas lançadas ao redor.",
+      "galaxy-5": "Tempo por passo conforme o número de estrelas: uma thread de CPU, 24 threads, o kernel de GPU ingênuo e o em blocos."
+    }
   }
 };
 

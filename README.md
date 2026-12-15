@@ -47,10 +47,10 @@ app/global-not-found.tsx      the 404 page (two root layouts need one of their o
 
 Decisions:
 
-- **Plain files, no server.** `output: 'export'` writes 248 pages: 62 in each of the four languages. GitHub Pages serves them under
+- **Plain files, no server.** `output: 'export'` writes 260 pages: 65 in each of the four languages. GitHub Pages serves them under
   `/showcase`, so the base path comes from one environment variable and nothing else knows about it.
 - **Only three components run in the browser**: the filter, the demo box and the language switch. Everything else is rendered at build
-  time. The HTML file of the first page holds all 61 cards before any script runs; a check reads the raw file
+  time. The HTML file of the first page holds all 64 cards before any script runs; a check reads the raw file
   to prove it.
 - **Responsive pictures without an image server.** A static export has nothing that could resize pictures on
   request. So they are resized before the build, in exactly the widths the configuration allows, and a

@@ -119,6 +119,18 @@
     "width": 380,
     "height": 1234
   },
+  "chileno-lm-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "chileno-lm-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "chileno-lm-3": {
+    "width": 1280,
+    "height": 800
+  },
   "coin-flip-casino-1": {
     "width": 848,
     "height": 603
@@ -182,6 +194,22 @@
   "excel-dungeon-1": {
     "width": 931,
     "height": 416
+  },
+  "galaxy-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "galaxy-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "galaxy-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "galaxy-5": {
+    "width": 1280,
+    "height": 800
   },
   "gig-board-1": {
     "width": 1200,
@@ -356,6 +384,18 @@
     "height": 800
   },
   "tiny-corp-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "tinydreamer-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "tinydreamer-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "tinydreamer-3": {
     "width": 1280,
     "height": 800
   },

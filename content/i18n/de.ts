@@ -1097,6 +1097,64 @@ export const texts: Record<string, Texts> = {
       "tiny-corp-1": "Die Domäne auf einen Blick: Anzahl der Personen, Admin-Konten, Gruppen, OUs, Dienstkonten und Einträge der Wortliste.",
       "tiny-corp-2": "Die vier absichtlichen Schwachstellen, jede mit ihrer ATT&CK-Technik und ihrer Korrektur."
     }
+  },
+  "tinydreamer": {
+    "skill": "Diffusionsmodelle",
+    "tagline": "Ein von Grund auf geschriebenes Diffusionsmodell, das 32x32-Pixel-Monster zeichnet.",
+    "summary": [
+      "Der Rauschplan, das U-Net mit Attention, die Trainingsschleife, der gleitende Mittelwert der Gewichte und der Sampler sind alle im Projekt geschrieben, in PyTorch. Es beginnt mit reinem Rauschen und entfernt es Schritt für Schritt, bis ein Monster übrig bleibt.",
+      "Die Trainingsmonster zeichnet Code: vier Körperfamilien, Augen, Zähne, Hörner und Flügel, immer spiegelsymmetrisch. Die Daten sind also original, und die Regeln, denen sie folgen, lassen sich an dem messen, was das Modell zeichnet."
+    ],
+    "checks": [
+      "Ein Lauf auf der GPU eines RTX-5090-Laptops: 6.472.195 Parameter, 60.000 Schritte zu 256 Bildern in 5.605 s.",
+      "64 neue Monster erreichten 1,000 bei der Spiegelsymmetrie gegen 0,006 für Rauschen, 0,974 bei einem sauberen Hintergrund, 7 Farben gegen 6 bei den Monstern aus Code, und keines war eine Kopie der 50.000 Trainingsmonster.",
+      "15 von 15 Prüfungen in tools/see_it_run.py, 11 Tests. Ein CPU-Lauf des kleinen Modells (628.299 Parameter) erreichte 0,822 bei der Symmetrie."
+    ],
+    "liveLabel": "Eine aufgezeichnete Zeichnung ansehen",
+    "shots": {
+      "tinydreamer-1": "64 Monster, die das Modell aus Rauschen gezeichnet hat, neben Monstern aus Code.",
+      "tinydreamer-2": "Acht Monster, die in 1.000 Entrauschungsschritten aus dem Rauschen auftauchen.",
+      "tinydreamer-3": "Der fallende Trainingsverlust und die Tabelle der Messungen gegen Monster aus Code und Rauschen."
+    }
+  },
+  "chileno-lm": {
+    "skill": "LoRA-Fine-Tuning",
+    "tagline": "¿Tienes novio? wird zu ¿Tenís pololo? Ein LoRA-Adapter für chilenisches Spanisch.",
+    "summary": [
+      "Ein mit PEFT auf einem eingefrorenen Qwen2.5-1.5B-Instruct trainierter LoRA-Adapter macht aus neutralem Spanisch umgangssprachliches chilenisches Spanisch: Voseo, po, cachai, pololo, pega, carrete, la micro, una luca.",
+      "Der parallele Datensatz wurde für das Projekt geschrieben und steht unter CC0. Sechzehn seiner siebzig Satzvorlagen werden zurückgehalten, und der Test bewertet chilenische Wörter, chilenische Grammatik und erhaltene Namen getrennt, gegen eine Wortliste, die die Grammatik nicht ändern kann."
+    ],
+    "checks": [
+      "Auf der GPU eines RTX-5090-Laptops trainiert die LoRA 18.464.768 der 1.543.714.304 Parameter in 307,1 s. Auf 83 zurückgehaltenen Sätzen steigt chrF von 45,1 für das Basismodell allein auf 83,7, und die exakten Treffer von 0 auf 44,6 %.",
+      "Die Wortliste erreicht einen etwas höheren chrF (84,5), schreibt aber keine chilenische Grammatik; die LoRA schreibt 23 % davon und behält jeden Namen.",
+      "13 von 13 Prüfungen in tools/see_it_run.py, 8 Tests. Noch nicht von einem chilenischen Muttersprachler geprüft."
+    ],
+    "liveLabel": "Jeden Testsatz lesen",
+    "shots": {
+      "chileno-lm-1": "Messungen auf dem zurückgehaltenen Testsatz für die zwei Vergleichswerte, das Basismodell allein und das Basismodell mit LoRA.",
+      "chileno-lm-2": "Testsätze mit ihrer Referenz und der Ausgabe des Modells.",
+      "chileno-lm-3": "Der Trainingsverlust der LoRA auf der GPU."
+    }
+  },
+  "galaxy": {
+    "skill": "CUDA",
+    "tagline": "Zwei Galaxien stoßen zusammen, jeder Stern zieht an jedem anderen.",
+    "summary": [
+      "Schwerkraft zwischen allen Paaren mit zwei im Projekt geschriebenen CUDA-Kernels: einem naiven und einem gekachelten, der jeweils 256 Sterne über den Shared Memory teilt. Dieselbe Kraftfunktion läuft auf der CPU, und jedes Backend muss mit der CPU-Referenz mit einem Thread auf 0,1 % übereinstimmen.",
+      "Ein Leapfrog-Schritt erhält die Energie des Systems: Eine aufgezeichnete Kollision von 8.192 Sternen über 7.000 Schritte driftete nie um mehr als 0,024 %. Die Seite spielt diese Aufzeichnung ab und zeigt die Zeiten von CPU gegen GPU."
+    ],
+    "checks": [
+      "Auf der GPU eines RTX-5090-Laptops braucht der gekachelte Kernel 1.218,992 ms für einen Schritt mit 1.048.576 Sternen (naiv 1.643,200 ms). Bei 16.384 Sternen braucht er 0,288 ms, gegen 189,204 ms auf einem CPU-Thread und 57,058 ms auf 24.",
+      "Beide GPU-Kernels stimmen mit der CPU-Referenz überein (größte relative Abweichung 8.121e-06); 13 von 13 Prüfungen in tools/see_it_run.py auf dem Laptop.",
+      "Noch kein aufgezeichneter Lauf mit 1 Million Sternen: Die Seite spielt den Lauf mit 8.192 Sternen ab."
+    ],
+    "liveLabel": "Die aufgezeichnete Kollision abspielen",
+    "shots": {
+      "galaxy-1": "Zwei Scheibengalaxien, bevor sie sich treffen, eine blau und eine orange.",
+      "galaxy-2": "Der erste nahe Vorbeiflug: Gezeitenschweife, aus beiden Scheiben gezogen.",
+      "galaxy-3": "Der verschmolzene Rest mit herausgeschleuderten Sternen ringsum.",
+      "galaxy-5": "Zeit pro Schritt nach Anzahl der Sterne: ein CPU-Thread, 24 Threads, der naive und der gekachelte GPU-Kernel."
+    }
   }
 };
 
