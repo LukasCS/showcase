@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true, // /projects/beat-grid/index.html, which every static host understands
   basePath: base,
   env: { NEXT_PUBLIC_BASE: base },
+  // Two root layouts (English at the old addresses, app/[lang] for the translations) need a 404 page of their own.
+  experimental: { globalNotFound: true },
   images: {
     // Pictures are made in four widths before the build (tools/pictures.mjs); the loader picks among them.
     loader: 'custom',

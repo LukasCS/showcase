@@ -161,7 +161,7 @@ export const projects: Project[] = [
     kinds: ['game', 'learning'],
     stack: ['LangGraph', 'LangChain', 'Ollama', 'FastAPI', 'Python'],
     live: { url: 'https://lukascs.github.io/courtroom/', label: 'Watch a scripted trial', embed: true },
-    checks: ['First run with a real model on the laptop: llama3.2:3b, 3.4 s per speech, 68 tokens/s; a whole trial in Chrome, 6 of 6.', '30 tests and 6 page checks in Docker and on GitHub Actions. The 3B model ran over the word limit in every speech.'],
+    checks: ['First run with a real model on the laptop: llama3.2:3b, median 3.39 s per speech, 68 tokens/s; a whole trial in Chrome, 6 of 6.', '30 tests and 6 page checks in Docker and on GitHub Actions. The 3B model ran over the word limit in every speech.'],
     shots: [
       { file: 'courtroom-1', alt: 'A trial written by llama3.2:3b: the prosecutor and the defense argue the case of the self-driving car.' },
     ],
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     kinds: ['backend', 'tool'],
     stack: ['GraphQL', 'TypeScript', 'Node.js', 'SVG'],
     live: { url: 'https://lukascs.github.io/chilegraph/', label: 'Ask the graph', embed: true },
-    checks: ['15 tests against answers recorded from the real feeds, also in a Node 24 container.', '41 checks in Chrome: in the tab, against the Node server and on the live feeds. 22 of 22 on the published page.', 'A11y Sheriff: 0 offenders after one fix.'],
+    checks: ['15 tests against answers recorded from the real feeds, also in a Node 24 container.', '41 checks in Chrome: in the tab, against the Node server and on the live feeds. The published page is checked with the same script.', 'A11y Sheriff: 0 offenders after one fix.'],
     shots: [
       { file: 'chilegraph-1', alt: 'A map of Chile with recent earthquakes as circles and fifteen cities with their temperature, next to a box holding a GraphQL request.' },
       { file: 'chilegraph-2', alt: 'The live feed under the map: two replayed quakes listed with magnitude, place and nearest city.' },
@@ -271,7 +271,7 @@ export const projects: Project[] = [
     kinds: ['learning', 'library'],
     stack: ['JavaScript', 'Node test runner'],
     live: { url: 'https://lukascs.github.io/coin-flip-casino/', label: 'Play it', embed: true },
-    checks: ['On the published page: peeking gives 25.8 % false winners against 4.5 % with one look; sample size 3,841; power 81 %.', '10 unit tests, also in GitHub Actions.'],
+    checks: ['On the published page: peeking 20 times gives 25.8 % false winners, one look about 5 in 100; sample size 3,841; power 81 %.', '10 unit tests, also in GitHub Actions.'],
     shots: [
       { file: 'coin-flip-casino-1', alt: 'The first game of the casino: the peeking trap.' },
       { file: 'coin-flip-casino-2', alt: 'The second game of the casino: how many visitors are enough.' },
@@ -601,7 +601,7 @@ export const projects: Project[] = [
     kinds: ['backend'],
     stack: ['Redis 7', 'Lua', 'Node.js', 'Docker'],
     noLive: 'It needs a Redis server. It starts with one Docker command.',
-    checks: ['Against the running demo with 1,000,000 players: a rank call takes 0.37 ms in the middle; the limiter lets 5 of 20 through; a match is found.', '11 tests against a real Redis, also in GitHub Actions.'],
+    checks: ['With 1,000,000 players on the board: a rank call takes 0.37 ms in the middle. 200 requests at the same instant against a limit of 10: exactly 10 pass.','11 tests against a real Redis, also in GitHub Actions.'],
     shots: [{ file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' }],
   },
   {
@@ -633,7 +633,7 @@ export const projects: Project[] = [
     kinds: ['game'],
     stack: ['JavaScript', 'Canvas', 'Node.js'],
     live: { url: 'https://lukascs.github.io/death-heatmap/', label: 'Play it', embed: true },
-    checks: ['The seeded playtest run again on the laptop gave all 31 files byte for byte the same; 201 checks.', 'Played in Chrome with real key presses: moving, dying on the first spike, the death saved, the heatmap shown, jumping.'],
+    checks: ['The seeded playtest run again on the laptop gave all 14 telemetry files, the summary, the heatmaps and both results tables byte for byte the same.','Played in Chrome with real key presses: moving, dying on the first spike, the death saved, the heatmap shown, jumping.'],
     shots: [
       { file: 'death-heatmap-1', alt: 'The first level after one death, the heatmap glowing around the first spike.' },
       { file: 'death-heatmap-2', alt: 'The playtest report with completion rates per version and the heatmap of each version.' },
@@ -651,7 +651,7 @@ export const projects: Project[] = [
     kinds: ['game'],
     stack: ['GLSL', 'WebGL 2', 'JavaScript'],
     live: { url: 'https://lukascs.github.io/shader-aquarium/', label: 'Look inside', embed: true },
-    checks: ['On the published page: all 12 shaders compile, every tile shows a picture, the large view runs at 120 frames a second.'],
+    checks: ['In headless Chrome: all 12 shaders compile and every tile shows a picture.'],
     shots: [
       { file: 'shader-aquarium-1', alt: 'The gallery of twelve running shaders.' },
       { file: 'shader-aquarium-2', alt: 'One shader in the large view.' },
@@ -707,7 +707,7 @@ export const projects: Project[] = [
     kinds: ['learning', 'backend'],
     stack: ['TypeScript', 'Node.js', 'Web Crypto', 'OAuth 2.0', 'OpenID Connect'],
     live: { url: 'https://lukascs.github.io/login-lab/', label: 'Open the lab', embed: true },
-    checks: ['15 tests: every attack works with the defences off and is stopped by its own defence; the protocol rules; a sign-in over real sockets.', '19 checks in Chrome on the playground and on the real servers; 14 on the published page.', 'A11y Sheriff: 0 offenders on the page as it opens.'],
+    checks: ['15 tests: every attack works with the defences off and is stopped by its own defence; the protocol rules; a sign-in over real sockets.', '19 checks in Chrome on the playground and on the real servers; the playground checks also run on the published page.', 'A11y Sheriff: 0 offenders on the page as it opens.'],
     shots: [
       { file: 'login-lab-1', alt: 'A table of seven attacks against nine defences, with the cells that stop an attack marked.' },
       { file: 'login-lab-2', alt: 'An attack card: stopped, with the messages of the run listed.' },
@@ -721,7 +721,7 @@ export const projects: Project[] = [
     tagline: 'Bands and venues of northern Chile book each other; the database stops double booking.',
     summary: [
       'Venues post the nights they have free, from Arica to La Serena. Bands ask for a date, venues accept or decline, and venues can also invite a band they like. Twenty people pressing Accept at the same moment still book one show: the rule is in the database, not only in the code.',
-      'Plain Rails 8 with SQLite, server-rendered pages and its own sign-in. The race check sends 20 accepts at once for one date, and 20 for one band on one date, and finds 1 accepted and 19 refused each time.',
+      'Plain Rails 8.1 with SQLite, server-rendered pages and its own sign-in. The race check sends 20 accepts at once for one date, and 20 for one band on one date, and finds 1 accepted and 19 refused each time.',
     ],
     kinds: ['backend'],
     stack: ['Ruby on Rails', 'Ruby', 'SQLite', 'Docker'],
@@ -816,7 +816,7 @@ export const projects: Project[] = [
     kinds: ['backend'],
     stack: ['Spring Boot', 'Java', 'PostgreSQL', 'Maven', 'TestNG', 'Docker Compose'],
     live: { url: 'https://lukascs.github.io/ledger-kata/', label: 'Watch the recorded run', embed: true },
-    checks: ['987 TestNG test runs against a real PostgreSQL, over HTTP: 16 bad requests from a data provider, and storms of 60, 300 and 600 requests from thread pools.', '31 checks on the laptop and on the GitHub Actions runner: the tests, a proof in both modes, the live page in Chrome with 30 requests at one moment.', 'One copy of the service on one computer; no sign-in; keys are kept for ever. A11y Sheriff: 0 offenders.'],
+    checks: ['987 TestNG test runs against a real PostgreSQL, over HTTP: 16 bad requests from a data provider, and storms of 60, 300 and 600 requests from thread pools.', 'On the laptop and on every push in GitHub Actions: the tests, a proof in both modes, the live page in Chrome with 30 requests at one moment (1 carried out, 29 repeats).', 'One copy of the service on one computer; no sign-in; keys are kept for ever. A11y Sheriff: 0 offenders.'],
     shots: [
       { file: 'ledger-kata-1', alt: 'The live page: the audit tiles, eight accounts, the last transfers and the form with its three buttons that repeat a request.' },
       { file: 'ledger-kata-2', alt: 'The recording page at the end of a run: 1,503 transfers and the money in all accounts unchanged.' },
@@ -1111,7 +1111,7 @@ export const projects: Project[] = [
     kinds: ['backend', 'tool'],
     stack: ['Ansible', 'Prometheus', 'restic', 'systemd', 'Docker'],
     noLive: 'It sets up servers, so there is nothing to open in a browser.',
-    checks: ['18 of 18 in 7 runs in a row on the laptop and GitHub Actions; first setup 91 to 104 s, alert in 17 to 19 s.', 'Open: 2 earlier runs stopped when the game did not answer the first request after the second setup; the cause is not found yet.'],
+    checks: ['18 of 18 in the last 6 runs in a row on the laptop; first setup 91 to 104 s, alert in 17 to 19 s.', 'Open: 2 of 9 laptop runs stopped when the game did not answer the first request after the second setup; the cause is not found yet.'],
     shots: [],
   },
   {

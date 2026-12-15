@@ -1,0 +1,46 @@
+import { Suspense } from 'react';
+import { Grid } from '@/components/cards';
+import { ProjectGrid } from '@/components/project-grid';
+import { DICTS, fill, type Lang } from '@/content/i18n';
+import { PLANNED, projects } from '@/content/projects';
+
+/** The first page in one language. */
+export function Home({ lang }: { lang: Lang }) {
+  const { ui, localize } = DICTS[lang];
+  const shown = projects.map(localize);
+  const live = projects.filter((project) => project.live).length;
+  const labels = {
+    heading: ui['grid.heading'],
+    all: ui['grid.all'],
+    filterGroup: ui['grid.filterGroup'],
+    onlyLive: ui['grid.onlyLive'],
+    countAll: ui['grid.countAll'],
+    countSome: ui['grid.countSome'],
+    none: ui['grid.none'],
+    kinds: { game: ui['kind.game'], tool: ui['kind.tool'], library: ui['kind.library'], backend: ui['kind.backend'], learning: ui['kind.learning'] },
+    card: { live: ui['card.live'], noLive: ui['card.noLive'] },
+  };
+  return (
+    <>
+      <section className="hero">
+        <p className="eyebrow">{ui['home.eyebrow']}</p>
+        <h1>{ui['home.title']}</h1>
+        <p className="lead">{fill(ui['home.lead'], { planned: PLANNED, count: projects.length, live })}</p>
+      </section>
+      {/* The grid reads the filter from the address, which exists only in the browser: until then, all cards. */}
+      <Suspense
+        fallback={
+          <section aria-labelledby="projects-title">
+            <h2 id="projects-title" className="sr">
+              {labels.heading}
+            </h2>
+            <p className="count">{fill(labels.countAll, { count: projects.length })}</p>
+            <Grid shown={shown} lang={lang} labels={labels.card} />
+          </section>
+        }
+      >
+        <ProjectGrid lang={lang} all={shown} labels={labels} />
+      </Suspense>
+    </>
+  );
+}

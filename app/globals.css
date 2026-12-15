@@ -36,10 +36,15 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .skip { position: absolute; left: 16px; top: 8px; padding: 10px 16px; background: var(--ink); color: var(--ground); transform: translateY(-200%); z-index: 5; }
 .skip:focus { transform: none; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 22px; padding-block: 18px; }
 .brand { font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; padding: 6px 0; }
 .top nav { display: flex; gap: 22px; }
 .top nav a { color: var(--ink); padding: 6px 0; }
+.top .langs { margin-left: auto; }
+.langs ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.langs a, .langs span[aria-current] { display: inline-block; min-width: 24px; padding: 6px 6px; text-align: center; }
+.langs span[aria-current] { font-weight: 800; border-bottom: 2px solid var(--accent); }
+.translated { margin: 0 0 12px; padding: 6px 12px; border-left: 4px solid var(--line); color: var(--soft); font: 0.85rem/1.5 system-ui, "Segoe UI", sans-serif; }
 .foot { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--soft); font-size: 0.92rem; }
 .foot p { margin: 0 0 6px; }
 .foot a { display: inline-block; padding: 4px 0; }

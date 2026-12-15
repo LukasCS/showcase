@@ -21,6 +21,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "/showcase"
 COUNT = 61
 NO_PICTURES = (ROOT / "content" / "projects.ts").read_text(encoding="utf-8").count("shots: [],")  # cards without a picture
+# The translated languages, each with the note its pages must show and the words of its card counter.
+LANGS = {
+    "fr": ("Traduction assistée par machine.", f"Tous les {COUNT} projets"),
+    "de": ("Maschinell unterstützte Übersetzung.", f"Alle {COUNT} Projekte"),
+    "pt": ("Tradução assistida por máquina.", f"Todos os {COUNT} projetos"),
+}
 results = []
 
 
@@ -68,6 +74,7 @@ def visit(url, live):
         page = context.new_page()
         problems = []
         page.on("pageerror", lambda e: problems.append(str(e)))
+        page.on("console", lambda m: problems.append(f"console: {m.text}") if m.type == "error" and "nothing-here" not in (m.location or {}).get("url", "") and "404" not in m.text else None)
         page.on("response", lambda r: problems.append(f"{r.status} {r.url}") if r.status >= 400 and r.url.startswith(url) and "nothing-here" not in r.url else None)
 
         page.goto(url)
@@ -133,7 +140,34 @@ def visit(url, live):
         missing = page.goto(url + "projects/nothing-here/")
         check("an unknown address gets the site's own 404 page", missing.status == 404 and "There is no page at this address." in page.inner_text("main"))
         sitemap = urllib.request.urlopen(url + "sitemap.xml").read().decode()
-        check("the sitemap lists every page", sitemap.count("<loc>") == COUNT + 1 and "https://lukascs.github.io/showcase/projects/beat-grid/" in sitemap)
+        check("the sitemap lists every page in every language", sitemap.count("<loc>") == 4 * (COUNT + 1) and all(f"https://lukascs.github.io/showcase/{p}projects/beat-grid/" in sitemap for p in ("", "fr/", "de/", "pt/")))
+
+        # The translations: each language at /<lang>/, its own <html lang>, a visible note that the translation is
+        # machine-assisted, a language switch whose links all open, and its project pages.
+        page.goto(url + "projects/beat-grid/")
+        check("an English page has no translation note and links to the three translations", page.locator(".translated").count() == 0 and page.locator("html").get_attribute("lang") == "en" and page.locator(".langs a").count() == 3)
+        for lang, (note, counter) in LANGS.items():
+            page.goto(url + f"{lang}/")
+            expect(page.locator(".filters")).to_be_visible()
+            alternates = page.locator('link[rel="alternate"][hreflang]').count()
+            check(f"/{lang}/: <html lang>, note, all cards, its own words, hreflang links",
+                  page.locator("html").get_attribute("lang") == lang and page.inner_text(".translated") == note
+                  and page.locator(".card").count() == COUNT and page.inner_text(".count") == counter and alternates == 5,
+                  f"{page.inner_text('.count')}, {alternates} hreflang")
+            links = page.locator(".langs a").evaluate_all("(as) => as.map((a) => a.href)")
+            statuses = [page.request.get(link).status for link in links]
+            check(f"/{lang}/: the language switch links resolve", len(links) == 3 and statuses == [200, 200, 200], str(list(zip(links, statuses))))
+            page.evaluate("window.stayed = true")
+            page.get_by_role("link", name="Arena de Sal").click()
+            expect(page.locator("h1")).to_have_text("Arena de Sal")
+            check(f"/{lang}/: a card opens its translated project page in place", page.evaluate("window.stayed === true") and page.url.endswith(f"/{lang}/projects/arena-de-sal/") and page.locator("html").get_attribute("lang") == lang)
+            for slug in ("arena-de-sal", "tiny-corp"):
+                answer = page.goto(url + f"{lang}/projects/{slug}/")
+                links = page.locator(".langs a").evaluate_all("(as) => as.map((a) => a.href)")
+                check(f"/{lang}/projects/{slug}/: builds, says it is translated, switch points at the same project",
+                      answer.status == 200 and page.locator("html").get_attribute("lang") == lang and page.inner_text(".translated") == note
+                      and len(links) == 3 and all(link.endswith(f"/projects/{slug}/") for link in links)
+                      and all(page.request.get(link).status == 200 for link in links))
 
         phone = browser.new_context(viewport={"width": 390, "height": 800}, device_scale_factor=1, color_scheme="dark").new_page()
         phone.goto(url)
@@ -157,6 +191,9 @@ def main():
         if built.returncode != 0:
             print(built.stdout[-1500:], built.stderr[-1500:])
             return 1
+        slugs = re.findall(r"^    slug: '([a-z0-9-]+)',$", (ROOT / "content" / "projects.ts").read_text(encoding="utf-8"), re.M)
+        pages = [ROOT / "out" / lang / "index.html" for lang in ("", "fr", "de", "pt")] + [ROOT / "out" / lang / "projects" / slug / "index.html" for lang in ("", "fr", "de", "pt") for slug in slugs]
+        check("the build wrote every page in every language", len(slugs) == COUNT and all(p.exists() for p in pages), f"{sum(p.exists() for p in pages)} of {len(pages)}")
         (ROOT / "docs").mkdir(exist_ok=True)
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Pages, directory=str(ROOT / "out")))
         threading.Thread(target=server.serve_forever, daemon=True).start()

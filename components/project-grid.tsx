@@ -3,11 +3,22 @@
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Grid } from '@/components/cards';
-import { type Kind, kinds, projects } from '@/content/projects';
-
-const LABELS: Record<Kind, string> = { game: 'Games', tool: 'Tools', library: 'Libraries', backend: 'Backends', learning: 'Learn by playing' };
+import { fill, type Lang } from '@/content/i18n/langs';
+import { type Kind, kinds, type Project } from '@/content/projects';
 
 type Filter = { kind: Kind | null; onlyLive: boolean };
+export type GridLabels = {
+  heading: string;
+  all: string;
+  filterGroup: string;
+  onlyLive: string;
+  countAll: string;
+  countSome: string;
+  none: string;
+  kinds: Record<Kind, string>;
+  card: { live: string; noLive: string };
+};
+
 const base = process.env.NEXT_PUBLIC_BASE ?? '';
 const read = (params: ReadonlyURLSearchParams): Filter => ({
   kind: kinds.find((candidate) => candidate === params.get('kind')) ?? null,
@@ -15,14 +26,14 @@ const read = (params: ReadonlyURLSearchParams): Filter => ({
 });
 
 /** The cards with their filter. The chosen filter is in the address (?kind=game), so it can be linked. */
-export function ProjectGrid() {
+export function ProjectGrid({ lang, all, labels }: { lang: Lang; all: Project[]; labels: GridLabels }) {
   const pathname = usePathname();
   const params = useSearchParams();
   const [filter, setFilter] = useState(() => read(params));
   // The address can change without a click here (a link to ?kind=tool, the back button): follow it.
   useEffect(() => setFilter(read(params)), [params]);
   const { kind, onlyLive } = filter;
-  const shown = projects.filter((project) => (!kind || project.kinds.includes(kind)) && (!onlyLive || project.live));
+  const shown = all.filter((project) => (!kind || project.kinds.includes(kind)) && (!onlyLive || project.live));
 
   // A click shows its result at once; the address is rewritten next to it, without a new history entry.
   const go = (change: Partial<Filter>) => {
@@ -35,26 +46,26 @@ export function ProjectGrid() {
   return (
     <section aria-labelledby="projects-title">
       <h2 id="projects-title" className="sr">
-        Projects
+        {labels.heading}
       </h2>
-      <div className="filters" role="group" aria-label="Filter the projects">
+      <div className="filters" role="group" aria-label={labels.filterGroup}>
         <button type="button" aria-pressed={!kind} onClick={() => go({ kind: null })}>
-          All
+          {labels.all}
         </button>
         {kinds.map((candidate) => (
           <button key={candidate} type="button" aria-pressed={kind === candidate} onClick={() => go({ kind: kind === candidate ? null : candidate })}>
-            {LABELS[candidate]}
+            {labels.kinds[candidate]}
           </button>
         ))}
         <label className="tick">
           <input type="checkbox" checked={onlyLive} onChange={(event) => go({ onlyLive: event.target.checked })} />
-          Only what runs in the browser
+          {labels.onlyLive}
         </label>
       </div>
       <p className="count" role="status">
-        {shown.length === projects.length ? `All ${projects.length} projects` : `${shown.length} of ${projects.length} projects`}
+        {shown.length === all.length ? fill(labels.countAll, { count: all.length }) : fill(labels.countSome, { shown: shown.length, count: all.length })}
       </p>
-      {shown.length ? <Grid shown={shown} /> : <p className="none">Nothing fits both filters. Take one away.</p>}
+      {shown.length ? <Grid shown={shown} lang={lang} labels={labels.card} /> : <p className="none">{labels.none}</p>}
     </section>
   );
 }
