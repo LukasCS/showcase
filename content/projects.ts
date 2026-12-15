@@ -601,7 +601,7 @@ export const projects: Project[] = [
     kinds: ['backend'],
     stack: ['Redis 7', 'Lua', 'Node.js', 'Docker'],
     noLive: 'It needs a Redis server. It starts with one Docker command.',
-    checks: ['With 1,000,000 players on the board: a rank call takes 0.37 ms in the middle. 200 requests at the same instant against a limit of 10: exactly 10 pass.','11 tests against a real Redis, also in GitHub Actions.'],
+    checks: ['With 1,000,000 players on the board: a rank call takes 0.37 ms in the middle. 200 requests at the same instant against a limit of 10: exactly 10 pass.', '11 tests against a real Redis, also in GitHub Actions.'],
     shots: [{ file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' }],
   },
   {
@@ -633,7 +633,7 @@ export const projects: Project[] = [
     kinds: ['game'],
     stack: ['JavaScript', 'Canvas', 'Node.js'],
     live: { url: 'https://lukascs.github.io/death-heatmap/', label: 'Play it', embed: true },
-    checks: ['The seeded playtest run again on the laptop gave all 14 telemetry files, the summary, the heatmaps and both results tables byte for byte the same.','Played in Chrome with real key presses: moving, dying on the first spike, the death saved, the heatmap shown, jumping.'],
+    checks: ['The seeded playtest run again on the laptop gave all 14 telemetry files, the summary, the heatmaps and both results tables byte for byte the same.', 'Played in Chrome with real key presses: moving, dying on the first spike, the death saved, the heatmap shown, jumping.'],
     shots: [
       { file: 'death-heatmap-1', alt: 'The first level after one death, the heatmap glowing around the first spike.' },
       { file: 'death-heatmap-2', alt: 'The playtest report with completion rates per version and the heatmap of each version.' },
