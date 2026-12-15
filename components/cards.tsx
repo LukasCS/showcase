@@ -3,7 +3,7 @@ import { Cover } from '@/components/shot';
 import { type Lang, prefix } from '@/content/i18n/langs';
 import type { Project } from '@/content/projects';
 
-type CardLabels = { live: string; noLive: string };
+type CardLabels = { live: string; recorded: string; noLive: string };
 
 function Card({ project, first, lang, labels }: { project: Project; first: boolean; lang: Lang; labels: CardLabels }) {
   return (
@@ -15,7 +15,7 @@ function Card({ project, first, lang, labels }: { project: Project; first: boole
           <Link href={`${prefix(lang)}/projects/${project.slug}/`}>{project.name}</Link>
         </h2>
         <p>{project.tagline}</p>
-        <p className="where">{project.live ? labels.live : labels.noLive}</p>
+        <p className="where">{project.live ? (project.live.recorded ? labels.recorded : labels.live) : labels.noLive}</p>
       </div>
     </li>
   );

@@ -16,7 +16,7 @@ export type GridLabels = {
   countSome: string;
   none: string;
   kinds: Record<Kind, string>;
-  card: { live: string; noLive: string };
+  card: { live: string; recorded: string; noLive: string };
 };
 
 const base = process.env.NEXT_PUBLIC_BASE ?? '';
@@ -33,7 +33,7 @@ export function ProjectGrid({ lang, all, labels }: { lang: Lang; all: Project[];
   // The address can change without a click here (a link to ?kind=tool, the back button): follow it.
   useEffect(() => setFilter(read(params)), [params]);
   const { kind, onlyLive } = filter;
-  const shown = all.filter((project) => (!kind || project.kinds.includes(kind)) && (!onlyLive || project.live));
+  const shown = all.filter((project) => (!kind || project.kinds.includes(kind)) && (!onlyLive || (project.live && !project.live.recorded)));
 
   // A click shows its result at once; the address is rewritten next to it, without a new history entry.
   const go = (change: Partial<Filter>) => {

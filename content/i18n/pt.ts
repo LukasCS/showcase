@@ -40,6 +40,7 @@ export const ui = {
   "kind.backend": "Backends",
   "kind.learning": "Aprender jogando",
   "card.live": "Roda no navegador",
+  "card.recorded": "Uma execução gravada para assistir",
   "card.noLive": "Roda com um comando",
   "project.eyebrow": "Habilidade {row} do plano: {skill}",
   "project.readCode": "Ler o código",
@@ -86,7 +87,11 @@ export const texts: Record<string, Texts> = {
       "Um bot joga seis cavernas inteiras usando as três funções de jogador e vence cinco.",
       "29 testes contra um PostgreSQL 17 real, também no GitHub Actions."
     ],
-    "noLive": "Precisa de um servidor PostgreSQL. Ele sobe com um comando Docker."
+    "liveLabel": "Jogar no navegador",
+    "shots": {
+      "one-query-world-1": "O bot saiu da caverna 1 no navegador: PostgreSQL 17.5 na aba, profundidade 3/3, 17 abates, turno 238.",
+      "one-query-world-2": "8 formas de trapacear enviadas como a jogadora ana, cada uma recusada pelo banco com permission denied."
+    }
   },
   "arcade-in-a-box": {
     "skill": "Docker",
@@ -152,9 +157,10 @@ export const texts: Record<string, Texts> = {
       "Uma sessão real com agente: 17 chamadas de ferramenta, nenhuma recusada. A transcrição está no repositório.",
       "A tela dos jogadores aberta no Chrome: 6 verificações."
     ],
-    "noLive": "Um servidor MCP roda ao lado do agente que o usa, no seu próprio computador.",
+    "liveLabel": "Chamar as ferramentas no navegador",
     "shots": {
-      "dungeonmaster-mcp-1": "A tela dos jogadores de uma aventura em andamento."
+      "dungeonmaster-mcp-1": "A tela dos jogadores de uma aventura em andamento.",
+      "dungeonmaster-mcp-2": "O servidor e o SDK MCP no navegador: a sessão gravada repetida, 16 de 16 respostas iguais às gravadas."
     }
   },
   "terraworld": {
@@ -351,10 +357,11 @@ export const texts: Record<string, Texts> = {
       "As 8 exposições acionadas dos dois jeitos no Chrome: o problema acontece como descrito, e não acontece com a correção.",
       "18 testes contra um MySQL 8.4 real, também no GitHub Actions."
     ],
-    "noLive": "Precisa de um servidor MySQL. Ele sobe com um comando Docker.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
       "deadlock-zoo-1": "A exposição do deadlock no zoológico, com os comandos das duas sessões.",
-      "deadlock-zoo-2": "A exposição do gap lock no zoológico."
+      "deadlock-zoo-2": "A exposição do gap lock no zoológico.",
+      "deadlock-zoo-3": "A página de reprodução: as 8 exposições executadas das duas formas no MySQL 8.4, com os veredictos."
     }
   },
   "deckless": {
@@ -368,7 +375,11 @@ export const texts: Record<string, Texts> = {
       "Contra um OBS 33 real no notebook: atalhos pressionados com outra janela em foco trocaram a cena 40 de 40 vezes; reconectou depois que o OBS reiniciou. 13 de 13.",
       "40 testes xUnit e 12 verificações de linha de comando contra um servidor OBS falso, também no GitHub Actions."
     ],
-    "noLive": "É um app de bandeja do Windows que se comunica com o OBS no mesmo PC."
+    "liveLabel": "Ver a execução gravada",
+    "shots": {
+      "deckless-1": "A imagem do próprio OBS da saída de programa depois de F22 com o app da bandeja rodando: Starting Soon.",
+      "deckless-2": "A página de reprodução: compilação, 40 testes, deckless-cli e os atalhos contra um OBS 33 real, 13 de 13."
+    }
   },
   "dbt-job-report": {
     "skill": "dbt",
@@ -466,9 +477,11 @@ export const texts: Record<string, Texts> = {
       "Com 1.000.000 de jogadores no placar: uma consulta de posição leva 0,37 ms na mediana. 200 requisições no mesmo instante contra um limite de 10: exatamente 10 passam.",
       "11 testes contra um Redis real, também no GitHub Actions."
     ],
-    "noLive": "Precisa de um servidor Redis. Ele sobe com um comando Docker.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
-      "one-ms-leaderboard-1": "A página do ranking com o tempo de cada chamada ao Redis."
+      "one-ms-leaderboard-1": "A página do ranking com o tempo de cada chamada ao Redis.",
+      "one-ms-leaderboard-2": "20 pedidos de uma vez: o limitador deixa passar exatamente 5, numa execução gravada.",
+      "one-ms-leaderboard-3": "A página de reprodução: um milhão de jogadores no Redis, o registro do servidor e as chamadas de posição medidas."
     }
   },
   "excel-dungeon": {
@@ -482,9 +495,10 @@ export const texts: Record<string, Texts> = {
       "410 partidas de teste batem com uma cópia das regras em Python no LibreOffice e no Excel real, célula por célula; o Excel real revelou um limite de 255 caracteres no CHOOSE, corrigido com HSTACK.",
       "Power Query 5 de 5 e todas as macros 12 de 12 em um Excel oculto no notebook."
     ],
-    "noLive": "É uma pasta de trabalho: baixe excel-dungeon.xlsx (ou o .xlsm com macros) do repositório.",
+    "liveLabel": "Jogar a planilha no navegador",
     "shots": {
-      "excel-dungeon-1": "A planilha Dungeon depois de 40 movimentos: o mapa com névoa, HP, ouro, chaves e o último evento."
+      "excel-dungeon-1": "A planilha Dungeon depois de 40 movimentos: o mapa com névoa, HP, ouro, chaves e o último evento.",
+      "excel-dungeon-2": "As fórmulas da planilha recalculadas no navegador após a solução guardada: You escaped! Score: 80."
     }
   },
   "death-heatmap": {
@@ -581,10 +595,11 @@ export const texts: Record<string, Texts> = {
       "23 testes (74 asserções), a verificação de concorrência e o Brakeman com 0 avisos em Docker; rodá-lo aqui fez a versão fixada do Ruby subir para 3.3.14 por causa de um CVE apontado.",
       "11 verificações no Chrome contra o build de produção: uma banda pede uma data, a casa aceita, a data aparece como reservada. Não hospedado: precisa de um servidor."
     ],
-    "noLive": "É um app Rails com banco de dados e login, então precisa de um servidor; roda com bin/rails server.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
       "gig-board-1": "As datas livres no norte do Chile com o filtro de cidade.",
-      "gig-board-2": "O painel da casa de show depois de aceitar o pedido de uma banda."
+      "gig-board-2": "O painel da casa de show depois de aceitar o pedido de uma banda.",
+      "gig-board-3": "A página de reprodução: os testes, a verificação de concorrência com 20 processos e o app no Chrome, passo a passo."
     }
   },
   "webhook-theater": {
@@ -597,9 +612,11 @@ export const texts: Record<string, Texts> = {
       "Contra o app em execução no Chrome: quatro webhooks chegam ao vivo, detalhes, verificação de assinatura, reenvio a um servidor receptor.",
       "24 testes, também no GitHub Actions. A imagem Docker foi construída e executada."
     ],
-    "noLive": "Ele precisa receber requisições, então precisa de uma hospedagem própria. Roda com Docker.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
-      "webhook-theater-1": "Um palco do Webhook Theater com webhooks capturados na linha do tempo."
+      "webhook-theater-1": "Um palco do Webhook Theater com webhooks capturados na linha do tempo.",
+      "webhook-theater-2": "Quatro webhooks chegaram à linha do tempo ao vivo de um palco, numa execução gravada.",
+      "webhook-theater-3": "A página de reprodução: o registro e as imagens da execução gravada, passo a passo."
     }
   },
   "party-finder": {
@@ -613,10 +630,11 @@ export const texts: Record<string, Texts> = {
       "Três janelas do Chrome formam um grupo no servidor gerado: 16 verificações.",
       "A imagem Docker foi construída e executada. A11y Sheriff: 0 infrações."
     ],
-    "noLive": "Ele mantém conexões abertas, então precisa de uma hospedagem que mantenha um processo rodando. Roda com um comando.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
       "party-finder-1": "Três jogadores em um ready check, com vagas, contagem regressiva e chat.",
-      "party-finder-2": "A lista de lobbies, filtrada por jogo e função."
+      "party-finder-2": "A lista de lobbies, filtrada por jogo e função.",
+      "party-finder-3": "A página de reprodução: o registro do servidor e as 16 verificações de três navegadores formando um grupo."
     }
   },
   "pixel-ui": {
@@ -648,10 +666,11 @@ export const texts: Record<string, Texts> = {
       "20 testes, as duas verificações de concorrência e os QR codes decodificados e lidos via HTTP, em Docker; composer audit limpo.",
       "13 verificações no Chrome: dois ingressos comprados, e a câmera falsa do Chrome mostrando o QR code de um ingresso à página de portaria: Let in, depois Already used. Uma câmera de celular real não foi testada."
     ],
-    "noLive": "É um app Laravel com banco de dados, login da equipe e uma página de câmera, então precisa de um servidor.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
       "boleteria-1": "A página de portaria depois que a câmera leu um ingresso: Let in, e a contagem de pessoas dentro.",
-      "boleteria-2": "A página do ingresso com dois QR codes e o código impresso sob cada um."
+      "boleteria-2": "A página do ingresso com dois QR codes e o código impresso sob cada um.",
+      "boleteria-3": "A página de reprodução: 2 ingressos comprados no Chrome e liberados na entrada pela câmera falsa do Chrome."
     }
   },
   "ledger-kata": {
@@ -733,9 +752,11 @@ export const texts: Record<string, Texts> = {
       "16 testes no OTP 25, 26 e 27; a matriz de testes de carga duas vezes no notebook, até 19.000 cursores, p50 de 66 ms.",
       "8 verificações com duas janelas do Chrome: mover o mouse em uma desenha o cursor na outra. Não hospedado: precisa de um servidor."
     ],
-    "noLive": "Os cursores passam por um servidor Elixir em execução, então uma página estática não pode mostrá-los.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
-      "10000-cursors-1": "A janela B mostrando o cursor da janela A na tela compartilhada."
+      "10000-cursors-1": "A janela B mostrando o cursor da janela A na tela compartilhada.",
+      "10000-cursors-2": "A janela A de uma execução gravada: 2 online e o próprio cursor na tela compartilhada.",
+      "10000-cursors-3": "A página de reprodução: as verificações e duas janelas do Chrome compartilhando cursores, passo a passo."
     }
   },
   "airflow-job-report": {
@@ -749,9 +770,11 @@ export const texts: Record<string, Texts> = {
       "O backfill inteiro de 84 dias no notebook: 84 de 84 execuções, 588 tarefas, 0 retries, cada tabela igual a uma execução direta.",
       "Rodá-lo revelou uma condição de corrida \"database is locked\" do SQLite na ordem do backfill; corrigida. check.sh 8 de 8; a interface verificada no Chrome."
     ],
-    "noLive": "É um scheduler que roda em um servidor; check.sh o inicia em um Airflow home descartável.",
+    "liveLabel": "Ver a execução gravada",
     "shots": {
-      "airflow-job-report-1": "A DAG na interface do Airflow depois do backfill de 84 dias: todas as tarefas verdes, 0 execuções com falha."
+      "airflow-job-report-1": "A DAG na interface do Airflow depois do backfill de 84 dias: todas as tarefas verdes, 0 execuções com falha.",
+      "airflow-job-report-2": "Uma página de relatório semanal escrita pelo DAG numa execução gravada, com as vagas de exemplo: semana de 30 de novembro de 2026.",
+      "airflow-job-report-3": "A página de reprodução: as verificações e os backfills de 88 e 84 dias pelo agendador, passo a passo."
     }
   },
   "damn-vulnerable-guild": {
@@ -798,10 +821,12 @@ export const texts: Record<string, Texts> = {
       "Padrões de código do WordPress, 9 testes em PHP e 8 em JavaScript, a verificação cruzada e 18 verificações dentro do WordPress 7.2, em Docker.",
       "10 verificações no editor real no Chrome: o bloco adicionado pelo inseridor, duas lives digitadas, Visualizar, publicar e um visitante em Manila vendo os horários de Manila."
     ],
-    "noLive": "É um plugin, então roda dentro de um site WordPress.",
+    "liveLabel": "Abrir o WordPress com o bloco",
     "shots": {
       "stream-schedule-1": "O bloco no editor do WordPress com duas lives e sua barra lateral.",
-      "stream-schedule-2": "A página publicada para um visitante em Manila: Live now, e cada live no horário de Manila."
+      "stream-schedule-2": "A página publicada para um visitante em Manila: Live now, e cada live no horário de Manila.",
+      "stream-schedule-3": "O WordPress rodando na aba do navegador com o plugin: a agenda de demonstração diz Live now.",
+      "stream-schedule-4": "A página de demonstração no editor de blocos do WordPress na aba, com as quatro transmissões do bloco."
     }
   },
   "docs-site": {
@@ -831,9 +856,10 @@ export const texts: Record<string, Texts> = {
       "No notebook: a lei baixada naquele dia (737 artigos), o artigo certo em primeiro lugar em 19 de 43 perguntas, entre os três primeiros em 28.",
       "Rodá-lo revelou notas de margem dentro do texto citado; corrigido. 9 verificações no Chrome: a pergunta sobre férias recebe o Art. 67."
     ],
-    "noLive": "É um pequeno servidor web em Python sobre a lei baixada; roda com python app.py.",
+    "liveLabel": "Perguntar no navegador",
     "shots": {
-      "preguntale-al-codigo-1": "A pergunta sobre férias respondida com o Artigo 67 do código do trabalho."
+      "preguntale-al-codigo-1": "A pergunta sobre férias respondida com o Artigo 67 do código do trabalho.",
+      "preguntale-al-codigo-2": "O motor rodando no navegador com Pyodide responde à pergunta sobre férias com o Art. 67."
     }
   },
   "air-drums": {
@@ -899,7 +925,11 @@ export const texts: Record<string, Texts> = {
       "18 de 18 nas últimas 6 execuções seguidas no notebook; primeira configuração de 91 a 104 s, alerta em 17 a 19 s.",
       "Em aberto: 2 de 9 execuções no notebook pararam quando o jogo não respondeu à primeira requisição após a segunda configuração; a causa ainda não foi encontrada."
     ],
-    "noLive": "Ele configura servidores, então não há nada para abrir no navegador."
+    "liveLabel": "Ver a execução gravada",
+    "shots": {
+      "one-command-lab-1": "O Prometheus do laboratório responde que GameServerDown disparou depois que o servidor do jogo parou.",
+      "one-command-lab-2": "A página de reprodução: três servidores configurados pelo Ansible e as 18 verificações, passo a passo."
+    }
   },
   "break-fix-dojo": {
     "skill": "Administração Linux",

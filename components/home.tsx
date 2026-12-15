@@ -8,7 +8,7 @@ import { PLANNED, projects } from '@/content/projects';
 export function Home({ lang }: { lang: Lang }) {
   const { ui, localize } = DICTS[lang];
   const shown = projects.map(localize);
-  const live = projects.filter((project) => project.live).length;
+  const live = projects.filter((project) => project.live && !project.live.recorded).length;
   const labels = {
     heading: ui['grid.heading'],
     all: ui['grid.all'],
@@ -18,7 +18,7 @@ export function Home({ lang }: { lang: Lang }) {
     countSome: ui['grid.countSome'],
     none: ui['grid.none'],
     kinds: { game: ui['kind.game'], tool: ui['kind.tool'], library: ui['kind.library'], backend: ui['kind.backend'], learning: ui['kind.learning'] },
-    card: { live: ui['card.live'], noLive: ui['card.noLive'] },
+    card: { live: ui['card.live'], recorded: ui['card.recorded'], noLive: ui['card.noLive'] },
   };
   return (
     <>

@@ -13,7 +13,7 @@ export interface Project {
   summary: string[];
   kinds: Kind[];
   stack: string[];
-  live?: { url: string; label: string; embed: boolean };
+  live?: { url: string; label: string; embed: boolean; recorded?: boolean }; // recorded: a replay of a recorded real run, not the project running
   noLive?: string; // why there is no public address
   checks: string[];
   shots: { file: string; alt: string }[];
@@ -58,9 +58,12 @@ export const projects: Project[] = [
     ],
     kinds: ['game', 'backend'],
     stack: ['PostgreSQL 17', 'PL/pgSQL', 'Python', 'Docker'],
-    noLive: 'It needs a PostgreSQL server. It starts with one Docker command.',
+    live: { url: 'https://lukascs.github.io/one-query-world/', label: 'Play it in the browser', embed: true },
     checks: ['A bot plays six whole caves through the three player functions and wins five.', '29 tests against a real PostgreSQL 17, also in GitHub Actions.'],
-    shots: [],
+    shots: [
+      { file: 'one-query-world-1', alt: 'The bot has climbed out of cave 1 in the browser: PostgreSQL 17.5 in the tab, depth 3/3, 17 kills, turn 238.' },
+      { file: 'one-query-world-2', alt: '8 ways to cheat sent as the player ana, each refused by the database with permission denied.' },
+    ],
   },
   {
     slug: 'arcade-in-a-box',
@@ -128,9 +131,12 @@ export const projects: Project[] = [
     ],
     kinds: ['game', 'tool'],
     stack: ['Python', 'MCP SDK 2.3', 'stdio transport'],
-    noLive: 'An MCP server runs next to the agent that uses it, on your own computer.',
+    live: { url: 'https://lukascs.github.io/dungeonmaster-mcp/', label: 'Call the tools in the browser', embed: true },
     checks: ['58 tests, most of them against the server as its own process.', 'A real agent session: 17 tool calls, none refused. The transcript is in the repository.', 'The players’ screen opened in Chrome: 6 checks.'],
-    shots: [{ file: 'dungeonmaster-mcp-1', alt: 'The players’ screen of a running adventure.' }],
+    shots: [
+      { file: 'dungeonmaster-mcp-1', alt: 'The players’ screen of a running adventure.' },
+      { file: 'dungeonmaster-mcp-2', alt: 'The server and the MCP SDK in the browser: the recorded session replayed, 16 of 16 answers as recorded.' },
+    ],
   },
   {
     slug: 'terraworld',
@@ -453,11 +459,12 @@ export const projects: Project[] = [
     ],
     kinds: ['learning', 'backend'],
     stack: ['MySQL 8.4', 'Python', 'Docker'],
-    noLive: 'It needs a MySQL server. It starts with one Docker command.',
+    live: { url: 'https://lukascs.github.io/deadlock-zoo/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['All 8 exhibits pressed both ways in Chrome: the problem happens as found, and not with the fix.', '18 tests against a real MySQL 8.4, also in GitHub Actions.'],
     shots: [
       { file: 'deadlock-zoo-1', alt: 'The deadlock exhibit of the zoo, with the statements of both sessions.' },
       { file: 'deadlock-zoo-2', alt: 'The gap lock exhibit of the zoo.' },
+      { file: 'deadlock-zoo-3', alt: 'The replay page: all 8 exhibits run both ways against MySQL 8.4, with the verdicts.' },
     ],
   },
   {
@@ -472,9 +479,12 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['C#', '.NET 8', 'WinForms', 'WebSocket'],
-    noLive: 'It is a Windows tray app that talks to OBS on the same PC.',
+    live: { url: 'https://lukascs.github.io/deckless/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['Against a real OBS 33 on the laptop: hotkeys pressed while another window had focus switched the scene 40 of 40 times; it reconnected after OBS restarted. 13 of 13.', '40 xUnit tests and 12 command-line checks against a fake OBS server, also in GitHub Actions.'],
-    shots: [],
+    shots: [
+      { file: 'deckless-1', alt: 'OBS\'s own picture of its program output after F22 was pressed with the tray app running: Starting Soon.' },
+      { file: 'deckless-2', alt: 'The replay page: build, 40 tests, deckless-cli and the hotkeys against a real OBS 33, 13 of 13.' },
+    ],
   },
   {
     slug: 'chileno-lm',
@@ -648,9 +658,13 @@ export const projects: Project[] = [
     ],
     kinds: ['backend'],
     stack: ['Redis 7', 'Lua', 'Node.js', 'Docker'],
-    noLive: 'It needs a Redis server. It starts with one Docker command.',
+    live: { url: 'https://lukascs.github.io/one-ms-leaderboard/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['With 1,000,000 players on the board: a rank call takes 0.37 ms in the middle. 200 requests at the same instant against a limit of 10: exactly 10 pass.', '11 tests against a real Redis, also in GitHub Actions.'],
-    shots: [{ file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' }],
+    shots: [
+      { file: 'one-ms-leaderboard-1', alt: 'The leaderboard page with the time of each Redis call.' },
+      { file: 'one-ms-leaderboard-2', alt: '20 requests at once: the rate limiter lets exactly 5 through, in a recorded run.' },
+      { file: 'one-ms-leaderboard-3', alt: 'The replay page: a million players in Redis, the server log and the measured rank calls.' },
+    ],
   },
   {
     slug: 'excel-dungeon',
@@ -664,9 +678,12 @@ export const projects: Project[] = [
     ],
     kinds: ['game'],
     stack: ['Excel', 'LAMBDA', 'Power Query', 'VBA'],
-    noLive: 'It is a workbook: download excel-dungeon.xlsx (or the .xlsm with macros) from the repository.',
+    live: { url: 'https://lukascs.github.io/excel-dungeon/', label: 'Play the workbook in the browser', embed: true },
     checks: ['410 test games match a Python copy of the rules in LibreOffice and in real Excel, cell by cell; real Excel found a 255-character CHOOSE limit, fixed with HSTACK.', 'Power Query 5 of 5 and every macro 12 of 12 in a hidden Excel on the laptop.'],
-    shots: [{ file: 'excel-dungeon-1', alt: 'The Dungeon sheet after 40 moves: the fogged map, HP, gold, keys and the last event.' }],
+    shots: [
+      { file: 'excel-dungeon-1', alt: 'The Dungeon sheet after 40 moves: the fogged map, HP, gold, keys and the last event.' },
+      { file: 'excel-dungeon-2', alt: 'The workbook\'s formulas recalculated in the browser after the stored solution: You escaped! Score: 80.' },
+    ],
   },
   {
     slug: 'death-heatmap',
@@ -773,11 +790,12 @@ export const projects: Project[] = [
     ],
     kinds: ['backend'],
     stack: ['Ruby on Rails', 'Ruby', 'SQLite', 'Docker'],
-    noLive: 'It is a Rails app with a database and sign-in, so it needs a server; it runs with bin/rails server.',
+    live: { url: 'https://lukascs.github.io/gig-board/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['23 tests (74 assertions), the race check and Brakeman with 0 warnings in Docker; running here moved the Ruby pin to 3.3.14 for a flagged CVE.', '11 checks in Chrome against the production build: a band asks for a date, the venue accepts, the date says booked. Not hosted: it needs a server.'],
     shots: [
       { file: 'gig-board-1', alt: 'The open dates in northern Chile with the city filter.' },
       { file: 'gig-board-2', alt: 'The venue dashboard after accepting a band\'s request.' },
+      { file: 'gig-board-3', alt: 'The replay page: the tests, the race check with 20 processes and the app in Chrome, step by step.' },
     ],
   },
   {
@@ -791,9 +809,13 @@ export const projects: Project[] = [
     ],
     kinds: ['tool', 'backend'],
     stack: ['Flask', 'Python', 'SQLite', 'Server-sent events', 'Docker'],
-    noLive: 'It has to receive requests, so it needs a host of its own. It runs with Docker.',
+    live: { url: 'https://lukascs.github.io/webhook-theater/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['Against the running app in Chrome: four webhooks arrive live, details, signature check, replay to a receiving server.', '24 tests, also in GitHub Actions. The Docker image was built and run.'],
-    shots: [{ file: 'webhook-theater-1', alt: 'A stage of Webhook Theater with caught webhooks on its timeline.' }],
+    shots: [
+      { file: 'webhook-theater-1', alt: 'A stage of Webhook Theater with caught webhooks on its timeline.' },
+      { file: 'webhook-theater-2', alt: 'Four webhooks arrived on the live timeline of a stage, in a recorded run.' },
+      { file: 'webhook-theater-3', alt: 'The replay page: the log and the pictures of the recorded run, step by step.' },
+    ],
   },
   {
     slug: 'party-finder',
@@ -806,11 +828,12 @@ export const projects: Project[] = [
     ],
     kinds: ['backend', 'game'],
     stack: ['NestJS 12', 'socket.io', 'zod', 'TypeScript', 'Docker'],
-    noLive: 'It keeps connections open, so it needs a host that keeps a process running. It runs with one command.',
+    live: { url: 'https://lukascs.github.io/party-finder/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['11 tests of the rules and 20 end-to-end tests over real HTTP and real sockets.', 'Three Chrome windows form a party on the built server: 16 checks.', 'The Docker image was built and run. A11y Sheriff: 0 offenders.'],
     shots: [
       { file: 'party-finder-1', alt: 'Three players in a ready check, with seats, countdown and chat.' },
       { file: 'party-finder-2', alt: 'The list of lobbies, filtered by game and role.' },
+      { file: 'party-finder-3', alt: 'The replay page: the server log and the 16 checks of three browsers forming a party.' },
     ],
   },
   {
@@ -844,11 +867,12 @@ export const projects: Project[] = [
     ],
     kinds: ['backend'],
     stack: ['Laravel', 'PHP', 'SQLite', 'jsQR'],
-    noLive: 'It is a Laravel app with a database, staff sign-in and a camera page, so it needs a server.',
+    live: { url: 'https://lukascs.github.io/boleteria/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['20 tests, both race checks and the QR codes decoded and scanned over HTTP, in Docker; composer audit clean.', '13 checks in Chrome: two tickets bought, and Chrome\'s fake camera playing a ticket\'s QR code to the door page: Let in, then Already used. A real phone camera was not tried.'],
     shots: [
       { file: 'boleteria-1', alt: 'The door page after the camera read a ticket: Let in, and the count of people inside.' },
       { file: 'boleteria-2', alt: 'The ticket page with two QR codes and the code printed under each.' },
+      { file: 'boleteria-3', alt: 'The replay page: 2 tickets bought in Chrome and let in at the door through Chrome\'s fake camera.' },
     ],
   },
   {
@@ -933,9 +957,13 @@ export const projects: Project[] = [
     ],
     kinds: ['backend'],
     stack: ['Elixir', 'OTP', 'WebSocket', 'Docker'],
-    noLive: 'The cursors travel through a running Elixir server, so a static page cannot show them.',
+    live: { url: 'https://lukascs.github.io/10000-cursors/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['16 tests on OTP 25, 26 and 27; the load-test matrix twice on the laptop, up to 19,000 cursors, p50 66 ms.', '8 checks with two Chrome windows: moving the mouse in one draws its cursor in the other. Not hosted: it needs a server.'],
-    shots: [{ file: '10000-cursors-1', alt: 'Window B showing the cursor of window A on the shared canvas.' }],
+    shots: [
+      { file: '10000-cursors-1', alt: 'Window B showing the cursor of window A on the shared canvas.' },
+      { file: '10000-cursors-2', alt: 'Window A of a recorded run: 2 online, and its own cursor on the shared canvas.' },
+      { file: '10000-cursors-3', alt: 'The replay page: the checks and two Chrome windows sharing cursors, step by step.' },
+    ],
   },
   {
     slug: 'airflow-job-report',
@@ -949,10 +977,12 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['Apache Airflow', 'DuckDB', 'Python', 'SQLite'],
-    noLive: 'It is a scheduler that runs on a server; check.sh starts it on a throwaway Airflow home.',
+    live: { url: 'https://lukascs.github.io/airflow-job-report/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['The whole 84-day backfill on the laptop: 84 of 84 runs, 588 tasks, 0 retries, every table equal to a direct run.', 'Running it found a SQLite "database is locked" race in the backfill order; fixed. check.sh 8 of 8; the UI checked in Chrome.'],
     shots: [
       { file: 'airflow-job-report-1', alt: 'The DAG in the Airflow UI after the 84-day backfill: every task green, 0 failed runs.' },
+      { file: 'airflow-job-report-2', alt: 'A weekly report page the DAG wrote in a recorded run, from the sample postings: week of November 30, 2026.' },
+      { file: 'airflow-job-report-3', alt: 'The replay page: the checks and the 88-day and 84-day backfills through the scheduler, step by step.' },
     ],
   },
   {
@@ -1049,11 +1079,13 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['WordPress', 'PHP', 'JavaScript', 'Gutenberg blocks'],
-    noLive: 'It is a plugin, so it runs inside a WordPress site.',
+    live: { url: 'https://lukascs.github.io/stream-schedule/', label: 'Open WordPress with the block', embed: true },
     checks: ['WordPress coding standards, 9 PHP and 8 JavaScript tests, the cross-check and 18 checks inside WordPress 7.2, in Docker.', '10 checks in the real editor in Chrome: the block added from the inserter, two streams typed, Preview, publish, and a visitor in Manila seeing Manila times.'],
     shots: [
       { file: 'stream-schedule-1', alt: 'The block in the WordPress editor with two streams and its sidebar.' },
       { file: 'stream-schedule-2', alt: 'The published page for a visitor in Manila: Live now, and each stream in Manila time.' },
+      { file: 'stream-schedule-3', alt: 'WordPress running in the browser tab with the plugin: the demo schedule says Live now.' },
+      { file: 'stream-schedule-4', alt: 'The demo page in the block editor of the WordPress in the tab, with the four streams of the block.' },
     ],
   },
   {
@@ -1086,10 +1118,11 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['LlamaIndex', 'BM25', 'Python'],
-    noLive: 'It is a small Python web server over the downloaded law; it runs with python app.py.',
+    live: { url: 'https://lukascs.github.io/preguntale-al-codigo/', label: 'Ask it in the browser', embed: true },
     checks: ['On the laptop: the law downloaded that day (737 articles), right article first for 19 of 43 questions, in the first three for 28.', 'Running it found margin notes inside the quoted text; fixed. 9 checks in Chrome: the vacation question gets Art. 67.'],
     shots: [
       { file: 'preguntale-al-codigo-1', alt: 'The vacation question answered with Article 67 of the labour code.' },
+      { file: 'preguntale-al-codigo-2', alt: 'The engine running in the browser with Pyodide answers the vacation question with Art. 67.' },
     ],
   },
   {
@@ -1183,9 +1216,12 @@ export const projects: Project[] = [
     ],
     kinds: ['backend', 'tool'],
     stack: ['Ansible', 'Prometheus', 'restic', 'systemd', 'Docker'],
-    noLive: 'It sets up servers, so there is nothing to open in a browser.',
+    live: { url: 'https://lukascs.github.io/one-command-lab/', label: 'Watch the recorded run', embed: true, recorded: true },
     checks: ['18 of 18 in the last 6 runs in a row on the laptop; first setup 91 to 104 s, alert in 17 to 19 s.', 'Open: 2 of 9 laptop runs stopped when the game did not answer the first request after the second setup; the cause is not found yet.'],
-    shots: [],
+    shots: [
+      { file: 'one-command-lab-1', alt: 'Prometheus in the lab answers that GameServerDown is firing after the game server was stopped.' },
+      { file: 'one-command-lab-2', alt: 'The replay page: three servers set up by Ansible and the 18 checks, step by step.' },
+    ],
   },
   {
     slug: 'break-fix-dojo',

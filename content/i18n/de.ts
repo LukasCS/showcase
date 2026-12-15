@@ -40,6 +40,7 @@ export const ui = {
   "kind.backend": "Backends",
   "kind.learning": "Spielend lernen",
   "card.live": "Läuft im Browser",
+  "card.recorded": "Ein aufgezeichneter Lauf zum Ansehen",
   "card.noLive": "Läuft mit einem Befehl",
   "project.eyebrow": "Skill {row} des Plans: {skill}",
   "project.readCode": "Code lesen",
@@ -86,7 +87,11 @@ export const texts: Record<string, Texts> = {
       "Ein Bot spielt sechs ganze Höhlen über die drei Spielerfunktionen und gewinnt fünf.",
       "29 Tests gegen ein echtes PostgreSQL 17, auch in GitHub Actions."
     ],
-    "noLive": "Es braucht einen PostgreSQL-Server. Es startet mit einem Docker-Befehl."
+    "liveLabel": "Im Browser spielen",
+    "shots": {
+      "one-query-world-1": "Der Bot ist im Browser aus Höhle 1 entkommen: PostgreSQL 17.5 im Tab, Tiefe 3/3, 17 Siege, Zug 238.",
+      "one-query-world-2": "8 Schummelversuche als Spielerin ana, jeder von der Datenbank mit permission denied abgelehnt."
+    }
   },
   "arcade-in-a-box": {
     "skill": "Docker",
@@ -152,9 +157,10 @@ export const texts: Record<string, Texts> = {
       "Eine echte Agenten-Sitzung: 17 Tool-Aufrufe, keiner abgelehnt. Das Protokoll liegt im Repository.",
       "Der Spielerbildschirm in Chrome geöffnet: 6 Prüfungen."
     ],
-    "noLive": "Ein MCP-Server läuft neben dem Agenten, der ihn nutzt, auf Ihrem eigenen Computer.",
+    "liveLabel": "Die Tools im Browser aufrufen",
     "shots": {
-      "dungeonmaster-mcp-1": "Der Spielerbildschirm eines laufenden Abenteuers."
+      "dungeonmaster-mcp-1": "Der Spielerbildschirm eines laufenden Abenteuers.",
+      "dungeonmaster-mcp-2": "Server und MCP-SDK im Browser: die aufgezeichnete Sitzung erneut abgespielt, 16 von 16 Antworten wie aufgezeichnet."
     }
   },
   "terraworld": {
@@ -351,10 +357,11 @@ export const texts: Record<string, Texts> = {
       "Alle 8 Exponate in Chrome auf beide Arten gedrückt: Das Problem tritt wie beschrieben auf, mit der Korrektur nicht.",
       "18 Tests gegen ein echtes MySQL 8.4, auch in GitHub Actions."
     ],
-    "noLive": "Es braucht einen MySQL-Server. Es startet mit einem Docker-Befehl.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
       "deadlock-zoo-1": "Das Deadlock-Exponat des Zoos, mit den Anweisungen beider Sitzungen.",
-      "deadlock-zoo-2": "Das Gap-Lock-Exponat des Zoos."
+      "deadlock-zoo-2": "Das Gap-Lock-Exponat des Zoos.",
+      "deadlock-zoo-3": "Die Wiedergabeseite: alle 8 Exponate in beiden Varianten gegen MySQL 8.4, mit den Urteilen."
     }
   },
   "deckless": {
@@ -368,7 +375,11 @@ export const texts: Record<string, Texts> = {
       "Gegen ein echtes OBS 33 auf dem Laptop: Hotkeys, gedrückt während ein anderes Fenster den Fokus hatte, wechselten die Szene 40 von 40 Mal; nach einem Neustart von OBS verband es sich neu. 13 von 13.",
       "40 xUnit-Tests und 12 Kommandozeilenprüfungen gegen einen Fake-OBS-Server, auch in GitHub Actions."
     ],
-    "noLive": "Es ist eine Windows-Tray-App, die mit OBS auf demselben PC spricht."
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
+    "shots": {
+      "deckless-1": "OBS’ eigenes Bild seiner Programmausgabe, nachdem bei laufender Tray-App F22 gedrückt wurde: Starting Soon.",
+      "deckless-2": "Die Wiedergabeseite: Build, 40 Tests, deckless-cli und die Hotkeys gegen ein echtes OBS 33, 13 von 13."
+    }
   },
   "dbt-job-report": {
     "skill": "dbt",
@@ -466,9 +477,11 @@ export const texts: Record<string, Texts> = {
       "Mit 1.000.000 Spielern auf der Rangliste: ein Rangabruf dauert im Median 0,37 ms. 200 Anfragen im selben Augenblick gegen ein Limit von 10: genau 10 kommen durch.",
       "11 Tests gegen ein echtes Redis, auch in GitHub Actions."
     ],
-    "noLive": "Es braucht einen Redis-Server. Es startet mit einem Docker-Befehl.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
-      "one-ms-leaderboard-1": "Die Ranglistenseite mit der Zeit jedes Redis-Aufrufs."
+      "one-ms-leaderboard-1": "Die Ranglistenseite mit der Zeit jedes Redis-Aufrufs.",
+      "one-ms-leaderboard-2": "20 Anfragen auf einmal: der Ratenbegrenzer lässt genau 5 durch, in einem aufgezeichneten Lauf.",
+      "one-ms-leaderboard-3": "Die Wiedergabeseite: eine Million Spieler in Redis, das Serverprotokoll und die gemessenen Rang-Abfragen."
     }
   },
   "excel-dungeon": {
@@ -482,9 +495,10 @@ export const texts: Record<string, Texts> = {
       "410 Testspiele stimmen in LibreOffice und im echten Excel Zelle für Zelle mit einer Python-Kopie der Regeln überein; das echte Excel fand ein CHOOSE-Limit von 255 Zeichen, behoben mit HSTACK.",
       "Power Query 5 von 5 und jedes Makro 12 von 12 in einem versteckten Excel auf dem Laptop."
     ],
-    "noLive": "Es ist eine Arbeitsmappe: excel-dungeon.xlsx (oder die .xlsm mit Makros) aus dem Repository herunterladen.",
+    "liveLabel": "Die Arbeitsmappe im Browser spielen",
     "shots": {
-      "excel-dungeon-1": "Das Blatt Dungeon nach 40 Zügen: die vernebelte Karte, HP, Gold, Schlüssel und das letzte Ereignis."
+      "excel-dungeon-1": "Das Blatt Dungeon nach 40 Zügen: die vernebelte Karte, HP, Gold, Schlüssel und das letzte Ereignis.",
+      "excel-dungeon-2": "Die Formeln der Arbeitsmappe im Browser neu berechnet, nach der gespeicherten Lösung: You escaped! Score: 80."
     }
   },
   "death-heatmap": {
@@ -581,10 +595,11 @@ export const texts: Record<string, Texts> = {
       "23 Tests (74 Assertions), die Race-Prüfung und Brakeman mit 0 Warnungen in Docker; der Lauf hier hob die Ruby-Version wegen einer gemeldeten CVE auf 3.3.14 an.",
       "11 Prüfungen in Chrome gegen den Produktions-Build: Eine Band fragt ein Datum an, der Club nimmt an, das Datum zeigt gebucht. Nicht gehostet: Es braucht einen Server."
     ],
-    "noLive": "Es ist eine Rails-App mit Datenbank und Anmeldung, daher braucht sie einen Server; sie läuft mit bin/rails server.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
       "gig-board-1": "Die freien Termine in Nordchile mit dem Stadtfilter.",
-      "gig-board-2": "Das Club-Dashboard, nachdem die Anfrage einer Band angenommen wurde."
+      "gig-board-2": "Das Club-Dashboard, nachdem die Anfrage einer Band angenommen wurde.",
+      "gig-board-3": "Die Wiedergabeseite: die Tests, die Race-Prüfung mit 20 Prozessen und die App in Chrome, Schritt für Schritt."
     }
   },
   "webhook-theater": {
@@ -597,9 +612,11 @@ export const texts: Record<string, Texts> = {
       "Gegen die laufende App in Chrome: vier Webhooks kommen live an, Details, Signaturprüfung, erneutes Senden an einen empfangenden Server.",
       "24 Tests, auch in GitHub Actions. Das Docker-Image wurde gebaut und ausgeführt."
     ],
-    "noLive": "Es muss Anfragen empfangen, daher braucht es einen eigenen Host. Es läuft mit Docker.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
-      "webhook-theater-1": "Eine Bühne von Webhook Theater mit abgefangenen Webhooks auf ihrer Zeitleiste."
+      "webhook-theater-1": "Eine Bühne von Webhook Theater mit abgefangenen Webhooks auf ihrer Zeitleiste.",
+      "webhook-theater-2": "Vier Webhooks sind auf der Live-Zeitleiste einer Bühne angekommen, in einem aufgezeichneten Lauf.",
+      "webhook-theater-3": "Die Wiedergabeseite: Protokoll und Bilder des aufgezeichneten Laufs, Schritt für Schritt."
     }
   },
   "party-finder": {
@@ -613,10 +630,11 @@ export const texts: Record<string, Texts> = {
       "Drei Chrome-Fenster bilden eine Gruppe auf dem gebauten Server: 16 Prüfungen.",
       "Das Docker-Image wurde gebaut und ausgeführt. A11y Sheriff: 0 Verstöße."
     ],
-    "noLive": "Es hält Verbindungen offen, daher braucht es einen Host, der einen Prozess laufen lässt. Es läuft mit einem Befehl.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
       "party-finder-1": "Drei Spieler in einem Ready-Check, mit Plätzen, Countdown und Chat.",
-      "party-finder-2": "Die Liste der Lobbys, gefiltert nach Spiel und Rolle."
+      "party-finder-2": "Die Liste der Lobbys, gefiltert nach Spiel und Rolle.",
+      "party-finder-3": "Die Wiedergabeseite: das Serverprotokoll und die 16 Prüfungen von drei Browsern, die eine Gruppe bilden."
     }
   },
   "pixel-ui": {
@@ -648,10 +666,11 @@ export const texts: Record<string, Texts> = {
       "20 Tests, beide Race-Prüfungen und die QR-Codes über HTTP dekodiert und gescannt, in Docker; composer audit sauber.",
       "13 Prüfungen in Chrome: zwei Tickets gekauft, und die Fake-Kamera von Chrome spielt der Einlassseite den QR-Code eines Tickets vor: Einlass, dann Bereits verwendet. Eine echte Handykamera wurde nicht ausprobiert."
     ],
-    "noLive": "Es ist eine Laravel-App mit Datenbank, Personal-Anmeldung und einer Kameraseite, daher braucht sie einen Server.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
       "boleteria-1": "Die Einlassseite, nachdem die Kamera ein Ticket gelesen hat: Einlass, und die Zahl der Personen drinnen.",
-      "boleteria-2": "Die Ticketseite mit zwei QR-Codes und dem unter jedem gedruckten Code."
+      "boleteria-2": "Die Ticketseite mit zwei QR-Codes und dem unter jedem gedruckten Code.",
+      "boleteria-3": "Die Wiedergabeseite: 2 Tickets in Chrome gekauft und am Eingang über Chromes Testkamera eingelassen."
     }
   },
   "ledger-kata": {
@@ -733,9 +752,11 @@ export const texts: Record<string, Texts> = {
       "16 Tests unter OTP 25, 26 und 27; die Lasttest-Matrix zweimal auf dem Laptop, bis zu 19.000 Cursor, p50 66 ms.",
       "8 Prüfungen mit zwei Chrome-Fenstern: Bewegt man die Maus in einem, wird ihr Cursor im anderen gezeichnet. Nicht gehostet: Es braucht einen Server."
     ],
-    "noLive": "Die Cursor laufen über einen laufenden Elixir-Server, daher kann eine statische Seite sie nicht zeigen.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
-      "10000-cursors-1": "Fenster B zeigt den Cursor von Fenster A auf der gemeinsamen Leinwand."
+      "10000-cursors-1": "Fenster B zeigt den Cursor von Fenster A auf der gemeinsamen Leinwand.",
+      "10000-cursors-2": "Fenster A eines aufgezeichneten Laufs: 2 online und der eigene Cursor auf der gemeinsamen Fläche.",
+      "10000-cursors-3": "Die Wiedergabeseite: die Prüfungen und zwei Chrome-Fenster, die ihre Cursor teilen, Schritt für Schritt."
     }
   },
   "airflow-job-report": {
@@ -749,9 +770,11 @@ export const texts: Record<string, Texts> = {
       "Der ganze 84-Tage-Backfill auf dem Laptop: 84 von 84 Läufen, 588 Tasks, 0 Retries, jede Tabelle gleich einem direkten Lauf.",
       "Der Lauf fand eine SQLite-Race-Condition „database is locked“ in der Backfill-Reihenfolge; behoben. check.sh 8 von 8; die UI in Chrome geprüft."
     ],
-    "noLive": "Es ist ein Scheduler, der auf einem Server läuft; check.sh startet ihn in einem Wegwerf-Airflow-Home.",
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
     "shots": {
-      "airflow-job-report-1": "Der DAG in der Airflow-UI nach dem 84-Tage-Backfill: jeder Task grün, 0 fehlgeschlagene Läufe."
+      "airflow-job-report-1": "Der DAG in der Airflow-UI nach dem 84-Tage-Backfill: jeder Task grün, 0 fehlgeschlagene Läufe.",
+      "airflow-job-report-2": "Eine Wochenberichtsseite, die der DAG in einem aufgezeichneten Lauf aus den Beispielanzeigen schrieb: Woche vom 30. November 2026.",
+      "airflow-job-report-3": "Die Wiedergabeseite: die Prüfungen und die Nachholläufe über 88 und 84 Tage durch den Scheduler, Schritt für Schritt."
     }
   },
   "damn-vulnerable-guild": {
@@ -798,10 +821,12 @@ export const texts: Record<string, Texts> = {
       "WordPress-Coding-Standards, 9 PHP- und 8 JavaScript-Tests, die Gegenprüfung und 18 Prüfungen in WordPress 7.2, in Docker.",
       "10 Prüfungen im echten Editor in Chrome: der Block über den Inserter hinzugefügt, zwei Streams eingetippt, Vorschau, Veröffentlichen und ein Besucher in Manila, der Manila-Zeiten sieht."
     ],
-    "noLive": "Es ist ein Plugin, daher läuft es innerhalb einer WordPress-Website.",
+    "liveLabel": "WordPress mit dem Block öffnen",
     "shots": {
       "stream-schedule-1": "Der Block im WordPress-Editor mit zwei Streams und seiner Seitenleiste.",
-      "stream-schedule-2": "Die veröffentlichte Seite für einen Besucher in Manila: Jetzt live, und jeder Stream in Manila-Zeit."
+      "stream-schedule-2": "Die veröffentlichte Seite für einen Besucher in Manila: Jetzt live, und jeder Stream in Manila-Zeit.",
+      "stream-schedule-3": "WordPress läuft im Browser-Tab mit dem Plugin: der Demo-Plan zeigt Live now.",
+      "stream-schedule-4": "Die Demo-Seite im Block-Editor des WordPress im Tab, mit den vier Streams des Blocks."
     }
   },
   "docs-site": {
@@ -831,9 +856,10 @@ export const texts: Record<string, Texts> = {
       "Auf dem Laptop: das am selben Tag heruntergeladene Gesetz (737 Artikel), der richtige Artikel an erster Stelle bei 19 von 43 Fragen, unter den ersten drei bei 28.",
       "Der Lauf fand Randnotizen im zitierten Text; behoben. 9 Prüfungen in Chrome: Die Urlaubsfrage bekommt Art. 67."
     ],
-    "noLive": "Es ist ein kleiner Python-Webserver über dem heruntergeladenen Gesetz; er läuft mit python app.py.",
+    "liveLabel": "Im Browser fragen",
     "shots": {
-      "preguntale-al-codigo-1": "Die Urlaubsfrage, beantwortet mit Artikel 67 des Arbeitsgesetzbuchs."
+      "preguntale-al-codigo-1": "Die Urlaubsfrage, beantwortet mit Artikel 67 des Arbeitsgesetzbuchs.",
+      "preguntale-al-codigo-2": "Die Suchmaschine läuft mit Pyodide im Browser und beantwortet die Urlaubsfrage mit Art. 67."
     }
   },
   "air-drums": {
@@ -899,7 +925,11 @@ export const texts: Record<string, Texts> = {
       "18 von 18 in den letzten 6 Läufen hintereinander auf dem Laptop; erste Einrichtung 91 bis 104 s, Alarm in 17 bis 19 s.",
       "Offen: 2 von 9 Läufen auf dem Laptop stoppten, als das Spiel nach der zweiten Einrichtung auf die erste Anfrage nicht antwortete; die Ursache ist noch nicht gefunden."
     ],
-    "noLive": "Es richtet Server ein, daher gibt es nichts, was man im Browser öffnen könnte."
+    "liveLabel": "Den aufgezeichneten Lauf ansehen",
+    "shots": {
+      "one-command-lab-1": "Prometheus im Labor meldet, dass GameServerDown auslöst, nachdem der Spielserver gestoppt wurde.",
+      "one-command-lab-2": "Die Wiedergabeseite: drei von Ansible eingerichtete Server und die 18 Prüfungen, Schritt für Schritt."
+    }
   },
   "break-fix-dojo": {
     "skill": "Linux-Administration",

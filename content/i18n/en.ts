@@ -33,6 +33,7 @@ export const ui = {
   'kind.backend': 'Backends',
   'kind.learning': 'Learn by playing',
   'card.live': 'Runs in the browser',
+  'card.recorded': 'A recorded run to watch',
   'card.noLive': 'Runs with one command',
   'project.eyebrow': 'Skill {row} of the plan: {skill}',
   'project.readCode': 'Read the code',

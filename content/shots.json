@@ -3,6 +3,14 @@
     "width": 1000,
     "height": 700
   },
+  "10000-cursors-2": {
+    "width": 1000,
+    "height": 700
+  },
+  "10000-cursors-3": {
+    "width": 1366,
+    "height": 1000
+  },
   "100k-1": {
     "width": 1300,
     "height": 900
@@ -30,6 +38,14 @@
   "airflow-job-report-1": {
     "width": 1400,
     "height": 900
+  },
+  "airflow-job-report-2": {
+    "width": 1400,
+    "height": 2738
+  },
+  "airflow-job-report-3": {
+    "width": 1366,
+    "height": 1000
   },
   "ant-colony-1": {
     "width": 1200,
@@ -70,6 +86,10 @@
   "boleteria-2": {
     "width": 1100,
     "height": 900
+  },
+  "boleteria-3": {
+    "width": 1366,
+    "height": 1000
   },
   "boss-bars-1": {
     "width": 1100,
@@ -159,6 +179,10 @@
     "width": 1240,
     "height": 1506
   },
+  "deadlock-zoo-3": {
+    "width": 1366,
+    "height": 1000
+  },
   "death-heatmap-1": {
     "width": 1280,
     "height": 800
@@ -167,6 +191,14 @@
     "width": 1280,
     "height": 900
   },
+  "deckless-1": {
+    "width": 960,
+    "height": 540
+  },
+  "deckless-2": {
+    "width": 1366,
+    "height": 1000
+  },
   "docs-site-1": {
     "width": 1300,
     "height": 900
@@ -174,6 +206,10 @@
   "dungeonmaster-mcp-1": {
     "width": 1120,
     "height": 820
+  },
+  "dungeonmaster-mcp-2": {
+    "width": 1280,
+    "height": 1100
   },
   "eval-arena-1": {
     "width": 1280,
@@ -194,6 +230,10 @@
   "excel-dungeon-1": {
     "width": 931,
     "height": 416
+  },
+  "excel-dungeon-2": {
+    "width": 1200,
+    "height": 640
   },
   "galaxy-1": {
     "width": 1280,
@@ -218,6 +258,10 @@
   "gig-board-2": {
     "width": 1200,
     "height": 2264
+  },
+  "gig-board-3": {
+    "width": 1366,
+    "height": 1000
   },
   "github-archaeology-1": {
     "width": 1280,
@@ -291,9 +335,33 @@
     "width": 942,
     "height": 2328
   },
+  "one-command-lab-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "one-command-lab-2": {
+    "width": 1366,
+    "height": 1000
+  },
   "one-ms-leaderboard-1": {
     "width": 1120,
     "height": 987
+  },
+  "one-ms-leaderboard-2": {
+    "width": 1120,
+    "height": 900
+  },
+  "one-ms-leaderboard-3": {
+    "width": 1366,
+    "height": 1000
+  },
+  "one-query-world-1": {
+    "width": 1280,
+    "height": 900
+  },
+  "one-query-world-2": {
+    "width": 340,
+    "height": 1359
   },
   "packet-zoo-1": {
     "width": 1300,
@@ -306,6 +374,10 @@
   "party-finder-2": {
     "width": 1180,
     "height": 820
+  },
+  "party-finder-3": {
+    "width": 1366,
+    "height": 1000
   },
   "patch-notes-search-1": {
     "width": 1280,
@@ -326,6 +398,10 @@
   "preguntale-al-codigo-1": {
     "width": 1000,
     "height": 1000
+  },
+  "preguntale-al-codigo-2": {
+    "width": 1000,
+    "height": 900
   },
   "proof-of-score-1": {
     "width": 1200,
@@ -358,6 +434,14 @@
   "stream-schedule-2": {
     "width": 900,
     "height": 900
+  },
+  "stream-schedule-3": {
+    "width": 1280,
+    "height": 1000
+  },
+  "stream-schedule-4": {
+    "width": 1400,
+    "height": 950
   },
   "taqueria-1": {
     "width": 1150,
@@ -402,6 +486,14 @@
   "webhook-theater-1": {
     "width": 1240,
     "height": 1061
+  },
+  "webhook-theater-2": {
+    "width": 1240,
+    "height": 900
+  },
+  "webhook-theater-3": {
+    "width": 1366,
+    "height": 1000
   },
   "will-it-reject-me-1": {
     "width": 1000,

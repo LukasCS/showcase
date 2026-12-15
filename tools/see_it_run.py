@@ -133,9 +133,10 @@ def visit(url, live):
         expect(page.locator("h1")).to_have_text("Jam Board")
         page.goto(url + "projects/party-finder/")
         text = page.inner_text("main")
-        check("a project without a public address says why", "No public address." in text and page.locator(".demo").count() == 0 and "Try it here" not in text)
+        # Since 2026-12-15 every project has a page to open (run in the tab, or a recorded run) and pictures.
+        check("a recorded run is called one, on its page and on its card", "Watch the recorded run" in text and "Try it here" in text)
         page.goto(url + "projects/one-query-world/")
-        check("a project without pictures has no empty picture section", page.locator("#pictures").count() == 0 and page.locator(".turn a[rel=prev]").count() == 1)
+        check("a project that runs in the tab has its pictures and its neighbours", page.locator("#pictures").count() == 1 and page.locator(".turn a[rel=prev]").count() == 1)
 
         missing = page.goto(url + "projects/nothing-here/")
         check("an unknown address gets the site's own 404 page", missing.status == 404 and "There is no page at this address." in page.inner_text("main"))
