@@ -1215,15 +1215,15 @@ export const projects: Project[] = [
     summary: [
       'PowerShell scripts are written to build an isolated forest: 22 people in five departments, groups wired the AGDLP way, tier 0 kept apart, and every account given a random password. The directory logic is split into a plan layer that runs and is tested without a domain controller.',
       'Four common mistakes are added on purpose (a Kerberoastable service account, a user without Kerberos pre-authentication, a password in a description, and helpdesk reset rights over the admins). The write-up chains them from an ordinary account to Domain Admin and gives the fix for each.',
-      'The Windows VMs and the domain controller are not built yet, and the attacks were not run; what ran is the plan, its tests and the page.',
+      'On 2026-12-15 the lab was built for real on two Hyper-V VMs: Windows Server 2025 as the domain controller and a Windows 11 workstation joined to it, with all 27 accounts and the four weaknesses checked against the plan. The attacks were not run.',
     ],
     kinds: ['learning', 'tool'],
     stack: ['PowerShell', 'Active Directory', 'Hyper-V', 'Kerberos', 'MITRE ATT&CK'],
     live: { url: 'https://lukascs.github.io/tiny-corp/', label: 'See the domain and the attack path', embed: true },
     checks: [
-      'PowerShell 7: 9 of 9 scripts parse, 14 of 14 plan tests pass (also 14 of 14 under Pester 6.3.0), both deliberately weak secrets fall inside the generated 112-word list. Run on Linux and on a Windows 11 laptop with the same results.',
+      '15 of 15 plan tests pass under PowerShell 7, Windows PowerShell 5.1 and Pester 6.3.0; both deliberately weak secrets fall inside the generated 112-word list.',
       'The static page draws the 22 people, 9 groups, 4 weaknesses and the 4-step attack path, checked 7 of 7 in Chromium.',
-      'Not run: the Hyper-V VMs, the domain controller and the build scripts against a domain, the ActiveDirectory module, and the attacks themselves.',
+      'Real build: the forest promoted in 157 s, the workstation joined in 77 s, 13 OUs, 9 groups and 27 accounts as planned; it found 3 bugs the tests had missed, each fixed with a test. Not run: the attacks.',
     ],
     shots: [
       { file: 'tiny-corp-1', alt: 'The domain at a glance: counts of people, admin accounts, groups, OUs, service accounts and wordlist entries.' },

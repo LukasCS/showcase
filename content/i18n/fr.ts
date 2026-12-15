@@ -1085,12 +1085,12 @@ export const texts: Record<string, Texts> = {
     "summary": [
       "Des scripts PowerShell sont écrits pour construire une forêt isolée : 22 personnes dans cinq services, des groupes reliés à la manière AGDLP, le tier 0 tenu à part, et un mot de passe aléatoire pour chaque compte. La logique de l’annuaire est séparée dans une couche de plan qui tourne et est testée sans contrôleur de domaine.",
       "Quatre erreurs courantes sont ajoutées exprès (un compte de service Kerberoastable, un utilisateur sans pré-authentification Kerberos, un mot de passe dans une description, et des droits de réinitialisation du helpdesk sur les admins). Le récit les enchaîne d’un compte ordinaire jusqu’à Domain Admin et donne la correction de chacune.",
-      "Les VM Windows et le contrôleur de domaine ne sont pas encore construits, et les attaques n’ont pas été lancées ; ce qui a tourné, c’est le plan, ses tests et la page."
+      "Le 2026-12-15, le laboratoire a été construit pour de vrai sur deux VM Hyper-V : Windows Server 2025 comme contrôleur de domaine et un poste Windows 11 joint au domaine, avec les 27 comptes et les quatre faiblesses vérifiés par rapport au plan. Les attaques n’ont pas été lancées."
     ],
     "checks": [
-      "PowerShell 7 : 9 scripts sur 9 s’analysent, 14 tests du plan sur 14 passent (aussi 14 sur 14 sous Pester 6.3.0), les deux secrets volontairement faibles tombent dans la liste générée de 112 mots. Lancé sous Linux et sur un ordinateur portable Windows 11 avec les mêmes résultats.",
+      "15 tests du plan sur 15 passent sous PowerShell 7, Windows PowerShell 5.1 et Pester 6.3.0 ; les deux secrets volontairement faibles tombent dans la liste générée de 112 mots.",
       "La page statique dessine les 22 personnes, 9 groupes, 4 faiblesses et le chemin d’attaque en 4 étapes, vérifiée 7 sur 7 dans Chromium.",
-      "Pas lancé : les VM Hyper-V, le contrôleur de domaine et les scripts de construction contre un domaine, le module ActiveDirectory, et les attaques elles-mêmes."
+      "Construction réelle : la forêt promue en 157 s, le poste joint en 77 s, 13 OU, 9 groupes et 27 comptes comme prévu ; elle a trouvé 3 bogues que les tests avaient manqués, chacun corrigé avec un test. Pas lancé : les attaques."
     ],
     "liveLabel": "Voir le domaine et le chemin d’attaque",
     "shots": {

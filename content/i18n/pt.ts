@@ -1085,12 +1085,12 @@ export const texts: Record<string, Texts> = {
     "summary": [
       "Scripts PowerShell foram escritos para montar uma floresta isolada: 22 pessoas em cinco departamentos, grupos ligados no modelo AGDLP, o tier 0 separado e uma senha aleatória para cada conta. A lógica do diretório fica numa camada de plano que roda e é testada sem controlador de domínio.",
       "Quatro erros comuns são colocados de propósito (uma conta de serviço Kerberoastable, um usuário sem pré-autenticação Kerberos, uma senha numa descrição e direitos de redefinição do helpdesk sobre os admins). O relato os encadeia de uma conta comum até Domain Admin e dá a correção de cada um.",
-      "As VMs Windows e o controlador de domínio ainda não foram montados, e os ataques não foram executados; o que rodou foi o plano, seus testes e a página."
+      "Em 2026-12-15 o laboratório foi construído de verdade em duas VMs Hyper-V: Windows Server 2025 como controlador de domínio e uma estação Windows 11 ingressada no domínio, com as 27 contas e as quatro fraquezas conferidas com o plano. Os ataques não foram executados."
     ],
     "checks": [
-      "PowerShell 7: 9 de 9 scripts são analisados, 14 de 14 testes do plano passam (também 14 de 14 no Pester 6.3.0), os dois segredos fracos de propósito caem dentro da lista gerada de 112 palavras. Rodado no Linux e num notebook Windows 11 com os mesmos resultados.",
+      "15 de 15 testes do plano passam no PowerShell 7, no Windows PowerShell 5.1 e no Pester 6.3.0; os dois segredos fracos de propósito caem na lista gerada de 112 palavras.",
       "A página estática desenha as 22 pessoas, 9 grupos, 4 fraquezas e o caminho de ataque em 4 passos, conferida 7 de 7 no Chromium.",
-      "Não rodado: as VMs Hyper-V, o controlador de domínio e os scripts de montagem contra um domínio, o módulo ActiveDirectory e os próprios ataques."
+      "Construção real: a floresta promovida em 157 s, a estação ingressada em 77 s, 13 OUs, 9 grupos e 27 contas como planejado; encontrou 3 bugs que os testes não pegaram, cada um corrigido com um teste. Não executado: os ataques."
     ],
     "liveLabel": "Ver o domínio e o caminho de ataque",
     "shots": {

@@ -1085,12 +1085,12 @@ export const texts: Record<string, Texts> = {
     "summary": [
       "PowerShell-Skripte sind geschrieben, um einen isolierten Forest aufzubauen: 22 Personen in fünf Abteilungen, Gruppen nach AGDLP verdrahtet, Tier 0 abgetrennt und jedes Konto mit einem zufälligen Passwort. Die Verzeichnislogik ist in eine Planschicht ausgelagert, die ohne Domänencontroller läuft und getestet wird.",
       "Vier häufige Fehler sind absichtlich eingebaut (ein Kerberoastable-Dienstkonto, ein Benutzer ohne Kerberos-Vorauthentifizierung, ein Passwort in einer Beschreibung und Helpdesk-Rechte zum Zurücksetzen über die Admins). Der Bericht verkettet sie von einem gewöhnlichen Konto bis zu Domain Admin und nennt für jeden die Korrektur.",
-      "Die Windows-VMs und der Domänencontroller sind noch nicht gebaut, und die Angriffe wurden nicht ausgeführt; gelaufen sind der Plan, seine Tests und die Seite."
+      "Am 2026-12-15 wurde das Labor wirklich auf zwei Hyper-V-VMs gebaut: Windows Server 2025 als Domänencontroller und ein Windows-11-Arbeitsplatz in der Domäne, alle 27 Konten und die vier Schwachstellen gegen den Plan geprüft. Die Angriffe wurden nicht ausgeführt."
     ],
     "checks": [
-      "PowerShell 7: 9 von 9 Skripten lassen sich parsen, 14 von 14 Plan-Tests bestehen (auch 14 von 14 unter Pester 6.3.0), beide absichtlich schwachen Geheimnisse liegen in der erzeugten Liste mit 112 Wörtern. Unter Linux und auf einem Windows-11-Laptop mit denselben Ergebnissen ausgeführt.",
+      "15 von 15 Plantests bestehen unter PowerShell 7, Windows PowerShell 5.1 und Pester 6.3.0; beide absichtlich schwachen Geheimnisse liegen in der erzeugten Liste mit 112 Wörtern.",
       "Die statische Seite zeichnet die 22 Personen, 9 Gruppen, 4 Schwachstellen und den Angriffspfad in 4 Schritten, geprüft 7 von 7 in Chromium.",
-      "Nicht ausgeführt: die Hyper-V-VMs, der Domänencontroller und die Build-Skripte gegen eine Domäne, das ActiveDirectory-Modul und die Angriffe selbst."
+      "Echter Aufbau: Gesamtstruktur in 157 s heraufgestuft, Arbeitsplatz in 77 s beigetreten, 13 OUs, 9 Gruppen und 27 Konten wie geplant; er fand 3 Fehler, die die Tests übersehen hatten, jeder mit einem Test behoben. Nicht ausgeführt: die Angriffe."
     ],
     "liveLabel": "Die Domäne und den Angriffspfad ansehen",
     "shots": {
