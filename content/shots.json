@@ -167,6 +167,18 @@
     "width": 1200,
     "height": 1200
   },
+  "dashboard-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "dashboard-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "dashboard-4": {
+    "width": 1280,
+    "height": 800
+  },
   "dbt-job-report-1": {
     "width": 1300,
     "height": 900
@@ -235,6 +247,14 @@
     "width": 1200,
     "height": 640
   },
+  "fan-crm-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "fan-crm-2": {
+    "width": 1280,
+    "height": 800
+  },
   "galaxy-1": {
     "width": 1280,
     "height": 800
@@ -267,6 +287,14 @@
     "width": 1280,
     "height": 800
   },
+  "gravity-courier-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "gravity-courier-2": {
+    "width": 1280,
+    "height": 800
+  },
   "honeypot-chile-1": {
     "width": 1280,
     "height": 800
@@ -290,6 +318,26 @@
   "jam-board-2": {
     "width": 1200,
     "height": 900
+  },
+  "jira-quest-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "jira-quest-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "jira-quest-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "jira-quest-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "jira-quest-5": {
+    "width": 1280,
+    "height": 800
   },
   "jobatlas-1": {
     "width": 1280,
@@ -335,6 +383,50 @@
     "width": 942,
     "height": 2328
   },
+  "maze-voice-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "maze-voice-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "maze-voice-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "maze-voice-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "maze-voice-5": {
+    "width": 1280,
+    "height": 800
+  },
+  "merch-drop-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "merch-drop-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "merch-drop-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "merch-drop-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "one-button-fishing-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "one-button-fishing-2": {
+    "width": 1280,
+    "height": 800
+  },
   "one-command-lab-1": {
     "width": 1280,
     "height": 800
@@ -363,9 +455,33 @@
     "width": 340,
     "height": 1359
   },
+  "open-source-patches-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "open-source-patches-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "open-source-patches-3": {
+    "width": 1280,
+    "height": 800
+  },
   "packet-zoo-1": {
     "width": 1300,
     "height": 900
+  },
+  "paper-1-title": {
+    "width": 1280,
+    "height": 800
+  },
+  "paper-3-skill-table": {
+    "width": 1280,
+    "height": 800
+  },
+  "paper-4-pdf-pages": {
+    "width": 1280,
+    "height": 800
   },
   "party-finder-1": {
     "width": 1180,
@@ -419,6 +535,22 @@
     "width": 1280,
     "height": 900
   },
+  "roadie-1-tour-board": {
+    "width": 1280,
+    "height": 800
+  },
+  "roadie-2-double-booking-refused": {
+    "width": 1280,
+    "height": 800
+  },
+  "roadie-3-show-added": {
+    "width": 1280,
+    "height": 800
+  },
+  "roadie-4-over-budget": {
+    "width": 1280,
+    "height": 800
+  },
   "shader-aquarium-1": {
     "width": 1280,
     "height": 1000
@@ -426,6 +558,18 @@
   "shader-aquarium-2": {
     "width": 1280,
     "height": 1000
+  },
+  "showcase-analytics-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "showcase-analytics-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "showcase-analytics-3": {
+    "width": 1280,
+    "height": 800
   },
   "stream-schedule-1": {
     "width": 1400,
@@ -480,6 +624,26 @@
     "height": 800
   },
   "tinydreamer-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "truco-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "truco-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "truco-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "truco-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "truco-5": {
     "width": 1280,
     "height": 800
   },

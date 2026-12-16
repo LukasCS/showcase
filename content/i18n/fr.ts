@@ -1185,6 +1185,231 @@ export const texts: Record<string, Texts> = {
       "galaxy-3": "Le reste fusionné, avec des étoiles projetées tout autour.",
       "galaxy-5": "Le temps par pas selon le nombre d’étoiles : un thread CPU, 24 threads, le noyau GPU naïf et le noyau en tuiles."
     }
+  },
+  "latam-salary-paper": {
+    "skill": "Article de recherche reproductible",
+    "tagline": "Un court article sur de vraies offres d’emploi, refait des données brutes en une commande.",
+    "summary": [
+      "La question : une fois connus le niveau d’un poste et son lieu, ses étiquettes de compétences disent-elles quelque chose de plus sur le salaire affiché ? Les données sont 596 vraies offres de Get on Board issues du projet JobAtlas précédent, dont 216 avec un salaire. Le niveau et le lieu expliquent 0,395 de la variance du logarithme du salaire ; 12 étiquettes de compétences ajoutent 0,033 et ne sont pas significatives ensemble (Wald p = 0,787), et les vraies listes de compétences ne font pas mieux que des listes mélangées (test de permutation p = 0,483).",
+      "python reproduce.py lance l’analyse et écrit l’article en HTML et en PDF. Aucun nombre du texte n’est tapé à la main, une deuxième exécution écrit des fichiers identiques octet pour octet, et les vérifications confirment aussi que les affirmations du texte en toutes lettres correspondent toujours aux nombres."
+    ],
+    "checks": [
+      "see_it_run.py : deux reconstructions complètes comparées fichier par fichier, 9 tests unitaires, 9 affirmations du texte vérifiées par rapport aux nombres, et la page HTML dans Chromium ; 24 vérifications sur 24.",
+      "prove.py : les 15 nombres du README sont égaux à ceux d’une nouvelle exécution de l’analyse."
+    ],
+    "liveLabel": "Lire l’article",
+    "shots": {
+      "paper-1-title": "L’article en HTML : titre, auteur et résumé avec les chiffres principaux.",
+      "paper-3-skill-table": "Tableau 3 : effet brut et ajusté, intervalle, valeur p et valeur p de Holm pour chacune des 12 compétences.",
+      "paper-4-pdf-pages": "Deux pages de la version PDF, la page de titre et les résultats du rééchantillonnage."
+    }
+  },
+  "truco": {
+    "skill": "React Native ou Flutter",
+    "tagline": "Le jeu de cartes chilien en Flutter, en ligne de navigateur à navigateur, sans serveur.",
+    "summary": [
+      "Truco chilien à deux joueurs avec truco, envido, flor et les options des trois 4 jouées dans le sud du Chili. On joue contre l’ordinateur, on se passe un appareil à deux, ou on joue en ligne : l’hôte envoie un code d’invitation, l’invité renvoie un code de réponse, et les deux navigateurs se parlent directement par un canal de données WebRTC.",
+      "Le moteur de règles est du Dart pur sans import Flutter, donc le même code tourne dans les tests, dans le navigateur et sur un téléphone. L’hôte garde la seule copie de la partie et n’envoie à l’invité que sa propre vue, si bien que l’invité ne reçoit jamais les cartes de l’hôte."
+    ],
+    "checks": [
+      "44 tests automatisés : 33 pour les règles, 6 pour la simulation et le protocole en ligne, 5 pour les écrans.",
+      "3 000 parties contre l’ordinateur (50 039 mains, 345 221 coups) avec 0 erreur de comptabilité des règles en 3,65 s ; le joueur ordinateur a gagné 991 des 1 000 parties contre des coups légaux au hasard.",
+      "Version web de release servie en fichiers statiques et vérifiée par tools/see_it_run.py (16 sur 16). Pas encore lancé : une vraie connexion entre deux navigateurs, la page dans un vrai navigateur, l’APK Android (téléchargement du SDK Android bloqué dans l’espace de construction) et la version iPhone (il faut un Mac et un compte Apple payant)."
+    ],
+    "liveLabel": "Jouer dans le navigateur",
+    "shots": {
+      "truco-1": "L’écran d’accueil avec les trois façons de jouer et les options de règles.",
+      "truco-2": "Une main contre l’ordinateur : la première levée, le journal de la partie et le résultat de l’envido.",
+      "truco-3": "Le rival chante truco et le joueur peut répondre quiero, no quiero ou retruco.",
+      "truco-4": "Deux joueurs sur un seul appareil : les cartes restent cachées jusqu’à ce que le joueur suivant soit prêt.",
+      "truco-5": "La fin d’une main avec les cartes de l’ordinateur révélées."
+    }
+  },
+  "open-source-patches": {
+    "skill": "Contributions open source",
+    "tagline": "Dix correctifs pour des tickets ouverts de Playwright et Godot, avec test ou vérif de doc.",
+    "summary": [
+      "Quatre corrections de bogues pour Playwright : les chemins tsconfig pour les fichiers de test .mts et .cts, les clés paths exactes avant les clés avec joker, toHaveJSProperty qui réessaie quand un parent est null, et l’attribut [active] dans toMatchAriaSnapshot. Chacune vient avec un test qui échouait sans le changement ; les fichiers de spécification modifiés passent dans Chromium.",
+      "Six corrections de la référence des classes de Godot, écrites d’après le code source du moteur, toutes acceptées par le vérificateur de référence des classes de Godot ; celle de RegEx ajoute un test unitaire, qui passe dans une version compilée de Godot, et une sonde en C de la bibliothèque PCRE2 incluse. La page liste chaque ticket, ses vérifications et son état : préparé, pas encore ouvert."
+    ],
+    "checks": [
+      "see_it_run.py : fichiers de correctif, auteurs, numéros de tickets, données de la page reconstruites à partir des journaux, chaque correctif s’applique à son commit de base en amont, la page dans Chromium ; 28 vérifications sur 28.",
+      "prove.py : chaque nombre du README relu dans les journaux de tests enregistrés."
+    ],
+    "liveLabel": "Voir le suivi",
+    "shots": {
+      "open-source-patches-1": "Le suivi : 10 correctifs préparés, 0 demande de fusion ouverte, comment les tickets ont été choisis, et les premiers tickets avec leur état.",
+      "open-source-patches-2": "Le correctif de toHaveJSProperty ouvert : les vérifications lancées, avec les nouveaux tests qui échouent sans le changement et 66 tests qui passent avec lui.",
+      "open-source-patches-3": "Le visualiseur de correctif montrant le changement dans injectedScript.ts et le nouveau test."
+    }
+  },
+  "fan-crm": {
+    "skill": "HubSpot",
+    "tagline": "Synchronise les abonnés d’une chaîne avec le CRM gratuit de HubSpot et écrit des tâches.",
+    "summary": [
+      "Une application Python en ligne de commande sur le SDK officiel de HubSpot : elle crée ses propres propriétés de contact, insère ou met à jour les abonnés par lots grâce à un identifiant unique, les range en quatre stades de fans et écrit des tâches et des notes à partir de ses propres règles de suivi, puisque les workflows de HubSpot demandent une offre payante.",
+      "Tous les abonnés sont inventés. La page web rejoue une exécution enregistrée contre un faux local de l’API HubSpot, présentée comme un enregistrement ; une exécution contre un vrai compte HubSpot n’a pas encore été faite."
+    ],
+    "checks": [
+      "8 vérifications sur 8 en une commande : 31 tests sur 31, l’enregistrement correspond à une nouvelle exécution appel par appel, données des abonnés marquées comme inventées.",
+      "Synchronisation de la semaine 2 : 256 contacts envoyés, 42 tâches et 50 notes en 97 appels d’API ; une synchronisation répétée fait 0 appel. Compte HubSpot réel et test dans un navigateur pas encore faits."
+    ],
+    "liveLabel": "Regarder l’exécution enregistrée",
+    "shots": {
+      "fan-crm-1": "Sortie du terminal de la synchronisation de la semaine 2, avec la liste des règles de suivi déclenchées.",
+      "fan-crm-2": "Un tableau de contacts en quatre colonnes de stades de fans : New follower, Regular, Superfan, Lapsed."
+    }
+  },
+  "jira-quest": {
+    "skill": "Jira",
+    "tagline": "Une appli Forge pour Jira qui change les tickets en quêtes de RPG, avec XP et classement.",
+    "summary": [
+      "Chaque ticket reçoit une valeur d’XP et un rang selon son type, sa priorité et ses points d’histoire. Fermer un ticket rémunère la personne assignée ; le rouvrir reprend l’XP. Une page de projet montre les quêtes ouvertes et le groupe avec niveaux, classes et succès, et un panneau de ticket montre un ticket sous forme de carte de quête.",
+      "L’appli est complète mais n’a pas encore été déployée : le déploiement demande une connexion Forge et un site Jira. Les tests et la rediffusion font tourner le code de l’appli contre une API Jira simulée avec des tickets et des personnes inventés, et la page du navigateur utilise le même fichier de règles que l’appli."
+    ],
+    "checks": [
+      "22 tests automatisés : règles du jeu, déclencheur et résolveurs contre une API Jira simulée, copie des règles pour le site et rediffusion.",
+      "Exécution de test enregistrée le 2026-12-16 (Jira simulé, données inventées) : 18 événements, 56 appels d’API, 15 écritures de stockage, 1 256 XP versés et 90 repris ; un événement dupliqué n’a rien écrit.",
+      "Pas encore lancé : forge lint, le déploiement et l’installation, un vrai site Jira, les écrans dans Jira."
+    ],
+    "liveLabel": "Rejouer l’exécution de test ou essayer les règles",
+    "shots": {
+      "jira-quest-1": "Le tableau de quêtes au début du sprint de test enregistré : 14 tickets ouverts (13 quêtes et une épopée) avec rangs et XP, et un groupe vide.",
+      "jira-quest-2": "Bram ferme un bogue de rang S, gagne 220 XP, passe au niveau 2 et obtient le succès Dragon Slayer.",
+      "jira-quest-3": "Un ticket fermé est rouvert et ses 90 XP sont repris à Ana.",
+      "jira-quest-4": "La fin du sprint : seule l’épopée est encore ouverte, et quatre héros figurent au classement.",
+      "jira-quest-5": "L’onglet d’essai après la fermeture de trois tickets inventés dans le navigateur."
+    }
+  },
+  "chile-job-market-powerbi": {
+    "skill": "Power BI",
+    "tagline": "Un rapport Power BI sur de vraies offres tech chiliennes, avec DAX et sécurité par ligne.",
+    "summary": [
+      "596 vraies offres ouvertes sur Get on Board le 11 décembre 2026 deviennent un schéma en étoile avec une table de liaison pour les compétences. 22 mesures DAX couvrent les comptages, les percentiles de salaire, les rangs de compétences, les primes de salaire et l’intelligence temporelle ; trois rôles de sécurité au niveau des lignes, dont un dynamique sur USERPRINCIPALNAME(), décident quelles offres chaque utilisateur voit.",
+      "Chaque mesure est aussi écrite en Python, qui liste la valeur que Power BI devrait afficher pour 10 contextes de filtre. La page statique reconstruit le tableau de bord en JavaScript simple et retrouve les 762 valeurs ; la page dit quelles parties sont Power BI et lesquelles sont la copie du navigateur."
+    ],
+    "checks": [
+      "see_it_run.py : modèle reconstruit à partir de l’instantané brut, 9 tests Python, les mesures du navigateur égales à la référence Python sur 762 valeurs sur 762, et la page dans Chromium pour cinq rôles et segments ; 16 vérifications sur 16.",
+      "Version Power BI Desktop : pas encore lancée (Windows seulement) ; BUILD_STEPS.md la compare aux mêmes valeurs attendues."
+    ],
+    "liveLabel": "Ouvrir le tableau de bord",
+    "shots": {
+      "dashboard-1": "Le tableau de bord sans rôle : six cartes, les 15 compétences les plus demandées et le salaire mensuel par niveau.",
+      "dashboard-3": "Le même tableau de bord vu comme le Country Manager du Pérou, de la Colombie et de l’Équateur : 24 offres.",
+      "dashboard-4": "Le tableau des primes de salaire par compétence et la liste des parties qui sont Power BI et de celles qui sont la copie du navigateur."
+    }
+  },
+  "gravity-courier": {
+    "skill": "Unity",
+    "tagline": "Un jeu de plateforme-réflexion où l’on inverse la gravité pour porter des colis.",
+    "summary": [
+      "Un projet Unity 6 écrit à la main : les règles vivent dans un assembly sans moteur, en calcul sur nombres entiers, et le jeu, le script de build de l’éditeur et les tests ont chacun leur assembly. Les sprites et les sons sont faits en code.",
+      "Un chercheur de trajets explore le vrai code des règles et prouve que les six niveaux peuvent être terminés. La page web rejoue une exécution enregistrée de ces trajets, présentée comme un enregistrement ; la version WebGL d’Unity n’a pas encore été lancée."
+    ],
+    "checks": [
+      "9 vérifications sur 9 en une commande : 28 tests de règles sur 28, les 6 niveaux résolus avec 0 mort, l’enregistrement correspond à une nouvelle exécution pas à pas.",
+      "Chercheur de trajets : 231 003 états en 436 ms pour les six niveaux. Version Unity et test dans un navigateur pas encore faits."
+    ],
+    "liveLabel": "Regarder l’exécution enregistrée",
+    "shots": {
+      "gravity-courier-1": "Le coursier porte un colis à travers une salle avec des pointes au sol et au plafond.",
+      "gravity-courier-2": "Le coursier est la tête en bas sous une corniche dans le niveau Service Shaft."
+    }
+  },
+  "one-button-fishing": {
+    "skill": "Godot",
+    "tagline": "Un jeu de rythme à un seul bouton : appuyez en rythme pour ferrer le poisson.",
+    "summary": [
+      "Fait avec Godot 4.3 pour une game jam en solo sur le thème «  un seul bouton  ». Des anneaux se resserrent sur le flotteur en rythme avec la musique ; un appui à 50 ms près est Perfect, à 110 ms près est Good. Trois chansons originales sont synthétisées en Python, et le même fichier de chanson produit la partition des touches.",
+      "Il tourne dans l’onglet comme un export WebAssembly à un seul thread, si bien que GitHub Pages peut l’héberger sans en-têtes spéciaux. Les règles sont testées sans écran, et un robot joue au vrai jeu sans écran dans la CI."
+    ],
+    "checks": [
+      "10 vérifications sur 10 en une commande : 10 tests GDScript, le robot attrape chaque poisson sur les 3 chansons, l’export web est à un seul thread et complet.",
+      "Robot à 30 ms près : 168 poissons sur 168 en 9 exécutions ; jusqu’à 250 ms d’écart : 50 sur 168. Pas encore ouvert dans un navigateur."
+    ],
+    "liveLabel": "Jouer dans le navigateur",
+    "shots": {
+      "one-button-fishing-1": "Le menu avec les trois chansons, la barque et le flotteur au crépuscule.",
+      "one-button-fishing-2": "Un poisson pris jaillit de l’eau pendant que des anneaux de touche se resserrent sur le flotteur."
+    }
+  },
+  "roadie": {
+    "skill": "Salesforce (Lightning et Apex)",
+    "tagline": "Un gestionnaire de tournée pour groupes sur Salesforce : concerts, contrats et argent.",
+    "summary": [
+      "Roadie est un projet Salesforce DX pour l’édition Developer gratuite. Tournées, salles, concerts et dépenses sont des objets personnalisés ; Apex règle chaque concert (le plus grand du cachet garanti et de la part de la porte sur les recettes de billets) et un déclencheur refuse les doubles réservations, les dates hors tournée et les salles trop remplies. Un tableau de tournée Lightning montre recettes, paiement, dépenses, net et taux de remplissage par tournée.",
+      "La page de démonstration fait tourner les vrais composants web Lightning, compilés avec LWC open source, contre une copie JavaScript de la logique Apex sur des données inventées. Ce n’est pas l’enregistrement d’une organisation : les tests Apex et le déploiement vers une organisation Developer Edition n’ont pas encore été lancés."
+    ],
+    "checks": [
+      "see_it_run.py : analyse Apex de 12 fichiers, conversion des métadonnées par la CLI sf (50 fichiers), 14 tests Jest, 5 tests de la copie, une reconstruction de la page identique octet pour octet, et la page dans Chromium ; 21 vérifications sur 21.",
+      "prove.py : les 13 nombres du README sont égaux à ceux d’une nouvelle exécution.",
+      "Pas encore lancé : les 21 méthodes de test Apex et la couverture, qui demandent une organisation."
+    ],
+    "liveLabel": "Ouvrir le tableau de tournée",
+    "shots": {
+      "roadie-1-tour-board": "Le tableau de tournée : trois tournées à gauche, Salt and Static Tour avec ses tuiles d’argent et ses six concerts à droite.",
+      "roadie-2-double-booking-refused": "L’ajout d’un deuxième concert le 2 mars est refusé avec le message : «  This tour already has a show on that date.  » (message de l’appli, en anglais).",
+      "roadie-3-show-added": "Un concert ajouté le 7 mars ; les tuiles de paiement et de net ont changé.",
+      "roadie-4-over-budget": "Winter Coast Run, affiché en dépassement de budget de 600 $."
+    }
+  },
+  "showcase-analytics": {
+    "skill": "PostHog",
+    "tagline": "PostHog pour ce site, sans données personnelles, avec rapport d’entonnoir et de rétention.",
+    "summary": [
+      "posthog-js ne tourne que si le build reçoit une clé de projet : pages vues plus deux événements, «  Essayez-le ici  » pressé et un filtre utilisé. Pas de cookies, pas de profils de personnes, pas d’enregistrement de session, et chaque adresse est envoyée sans sa chaîne de requête.",
+      "La page de rapport montre un entonnoir et la rétention hebdomadaire à partir d’un export CSV. Ses nombres sont simulés : 120 visiteurs scriptés ont envoyé leurs événements par le vrai code vers un faux local de PostHog, et la page le dit."
+    ],
+    "checks": [
+      "see_it_run.py : les correctifs s’appliquent et passent, événements via le faux local, pas de cookies ni de chaînes de requête, rien d’envoyé avec Do Not Track ou sans clé, rapport reconstruit, page dans Chromium, auteurs des commits ; 30 vérifications sur 30.",
+      "prove.py : chaque nombre du README mesuré de nouveau, y compris une nouvelle exécution des 120 visiteurs scriptés."
+    ],
+    "liveLabel": "Voir le rapport (données simulées)",
+    "shots": {
+      "showcase-analytics-1": "Le rapport, marqué comme données simulées : 120 visiteurs, 84,2 % ont ouvert une page de projet, 59,2 % ont pressé «  Essayez-le ici  », et le tableau de rétention hebdomadaire.",
+      "showcase-analytics-2": "Pages vues par semaine, les démos les plus lancées et les filtres utilisés.",
+      "showcase-analytics-3": "Le rapport en mode sombre : pages vues par langue et la liste de ce que le site envoie."
+    }
+  },
+  "merch-drop": {
+    "skill": "Shopify",
+    "tagline": "Un thème et une appli Shopify pour un drop de merch minuté : compte à rebours et bouton.",
+    "summary": [
+      "Le thème compte à rebours jusqu’à l’heure du drop et garde le bouton Add to cart verrouillé jusque-là, le déverrouillant sans recharger la page. L’appli stocke l’heure du drop dans une métadonnée de la boutique, programme les produits du drop sur la boutique en ligne et ajoute un bloc de compte à rebours pour tout thème Online Store 2.0.",
+      "Le groupe et ses six produits sont inventés. L’aperçu affiche les propres fichiers Liquid du thème avec LiquidJS et le dit sur chaque page ; l’essai sur une boutique de développement Shopify n’a pas encore été fait."
+    ],
+    "checks": [
+      "see_it_run.py : Theme Check sur le thème et le bloc d’appli, paquet du thème, build de l’appli, 19 tests de l’appli, 15 pages d’aperçu, 14 vérifications dans le navigateur, auteurs des commits ; 13 vérifications sur 13.",
+      "prove.py : chaque nombre du README mesuré de nouveau."
+    ],
+    "liveLabel": "Essayer l’aperçu de la boutique (pas la boutique Shopify)",
+    "shots": {
+      "merch-drop-1": "Page d’accueil de l’aperçu : Tour merch 2027 avec un compte à rebours de 1 jour 2 heures avant le drop, et les quatre produits du drop.",
+      "merch-drop-2": "Comet Tail Tee avant le drop : le compte à rebours et un bouton gris verrouillé qui indique Not yet.",
+      "merch-drop-3": "Comet Tail Tee à l’heure du drop : The drop is live, taille M ajoutée, et le panier à 1.",
+      "merch-drop-4": "Le bloc Drop countdown de l’appli affiché avec ses réglages par défaut."
+    }
+  },
+  "maze-voice": {
+    "skill": "Robotique (ROS)",
+    "tagline": "Piloter un robot de labyrinthe à la voix, hors ligne, dans ROS 2 et le navigateur.",
+    "summary": [
+      "Dites «  forward two  », «  turn right  » ou «  go home  » et le robot traverse le labyrinthe. La parole est transformée en texte hors ligne par PocketSphinx, limitée aux phrases que le robot comprend, et un petit contrôleur transforme chaque commande en vitesses de roues, s’arrête avant les murs et planifie le chemin du retour.",
+      "Les nœuds ROS 2 et le monde Gazebo sont écrits mais n’ont pas encore été lancés, parce que ROS 2 n’a pas pu être installé là où le projet a été construit. Le même cœur Python pilote un simulateur 2D qui, lui, a été lancé, et la page du navigateur exécute une copie JavaScript de ce cœur qu’un test garde identique."
+    ],
+    "checks": [
+      "57 tests automatisés : analyseur, contrôleur, parité entre le navigateur et Python, monde et fichiers du paquet, parole, et rediffusion du journal enregistré.",
+      "Parole hors ligne : 128 commandes synthétisées sur 156 correctes (82,1 %), 75 sur 78 pour la voix en anglais américain, médiane de 30,4 ms par phrase.",
+      "Exécution enregistrée du simulateur 2D le 2026-12-16 : 19 commandes parlées sur 19 correctes, but atteint, 0 choc contre un mur. Pas encore lancé : les nœuds ROS 2, Gazebo, Vosk, un vrai microphone."
+    ],
+    "liveLabel": "Piloter le simulateur 2D ou regarder l’enregistrement",
+    "shots": {
+      "maze-voice-1": "Le labyrinthe au départ, avec le robot sur la case START et une liste vide de commandes entendues.",
+      "maze-voice-2": "Après six commandes tapées, le robot a parcouru une partie du trajet ; son chemin est tracé en bleu.",
+      "maze-voice-3": "La commande «  forward five  » heurte un mur et le robot s’arrête devant lui.",
+      "maze-voice-4": "L’exécution enregistrée à mi-parcours, avec les commandes transcrites listées et l’étiquette d’enregistrement.",
+      "maze-voice-5": "L’exécution enregistrée à la fin : le robot sur la case GOAL."
+    }
   }
 };
 
