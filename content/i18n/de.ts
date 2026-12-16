@@ -1233,7 +1233,7 @@ export const texts: Record<string, Texts> = {
       "Sechs Korrekturen der Godot-Klassenreferenz, aus dem Engine-Quellcode geschrieben und alle vom Klassenreferenz-Prüfer von Godot akzeptiert; die zu RegEx fügt einen Unit-Test hinzu, der in einem Godot-Build besteht, und eine C-Sonde der mitgelieferten PCRE2. Die Seite listet jedes Issue, seine Prüfungen und seinen Stand: vorbereitet, noch nicht eröffnet."
     ],
     "checks": [
-      "see_it_run.py: Patch-Dateien, Autoren, Issue-Nummern, aus den Logs neu aufgebaute Seitendaten, jeder Patch lässt sich auf seinen Upstream-Basis-Commit anwenden, die Seite in Chromium; 28 von 28 Prüfungen.",
+      "see_it_run.py --browser: Patch-Dateien, Autoren, Issue-Nummern, aus den Logs neu aufgebaute Seitendaten, die Seite in Chromium; 18 von 18 Prüfungen. Dass sich jeder Patch auf seinen Upstream-Basis-Commit anwenden lässt, wurde beim Bauen geprüft, nicht auf diesem Laptop.",
       "prove.py: jede Zahl im README aus den gespeicherten Testlogs neu gelesen."
     ],
     "liveLabel": "Den Tracker ansehen",

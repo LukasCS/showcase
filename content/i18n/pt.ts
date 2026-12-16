@@ -1233,7 +1233,7 @@ export const texts: Record<string, Texts> = {
       "Seis correções da referência de classes do Godot, escritas a partir do código-fonte do motor, todas aprovadas pelo verificador de referência de classes do Godot; a de RegEx acrescenta um teste unitário, que passa num build do Godot, e uma sonda em C do PCRE2 incluído. A página lista cada issue, suas verificações e seu estado: preparada, ainda não aberta."
     ],
     "checks": [
-      "see_it_run.py: arquivos de patch, autores, números das issues, dados da página reconstruídos a partir dos logs, cada patch se aplica ao seu commit base do upstream, a página no Chromium; 28 de 28 verificações.",
+      "see_it_run.py --browser: arquivos de patch, autores, números das issues, dados da página reconstruídos a partir dos logs, a página no Chromium; 18 de 18 verificações. A aplicação de cada patch ao seu commit base do upstream foi verificada na construção, não neste notebook.",
       "prove.py: cada número do README relido dos logs de teste salvos."
     ],
     "liveLabel": "Ver o rastreador",

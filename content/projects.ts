@@ -449,8 +449,8 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['TypeScript', 'Playwright', 'C++', 'Godot', 'Python', 'GitHub Actions'],
-    live: { url: 'https://lukascs.github.io/open-source-patches/', label: 'See the tracker', embed: true, recorded: true },
-    checks: ['see_it_run.py: patch files, authors, issue numbers, page data rebuilt from the logs, every patch applies to its upstream base commit, the page in Chromium; 28 of 28 checks.', 'prove.py: every README number re-read from the saved test logs.'],
+    live: { url: 'https://lukascs.github.io/open-source-patches/', label: 'See the tracker', embed: true },
+    checks: ['see_it_run.py --browser: patch files, authors, issue numbers, page data rebuilt from the logs, the page in Chromium; 18 of 18 checks. Applying every patch to its upstream base commit was checked when it was built, not on this laptop.', 'prove.py: every README number re-read from the saved test logs.'],
     shots: [
       { file: 'open-source-patches-1', alt: 'The tracker: 10 patches prepared, 0 pull requests opened, how the issues were chosen, and the first issues with their status.' },
       { file: 'open-source-patches-2', alt: 'The toHaveJSProperty fix opened: the checks run, with the new tests failing without the change and 66 tests passing with it.' },
@@ -1255,7 +1255,7 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['Salesforce', 'Apex', 'Lightning Web Components', 'Salesforce CLI', 'Jest', 'Playwright'],
-    live: { url: 'https://lukascs.github.io/roadie/', label: 'Open the tour board', embed: true, recorded: true },
+    live: { url: 'https://lukascs.github.io/roadie/', label: 'Open the tour board', embed: true },
     checks: ['see_it_run.py: Apex parse of 12 files, sf CLI metadata conversion (50 files), 14 Jest tests, 5 stand-in tests, a byte-identical rebuild of the page, and the page in Chromium; 21 of 21 checks.', 'prove.py: the 13 numbers in the README equal a fresh run.', 'Not run yet: the 21 Apex test methods and coverage, which need an org.'],
     shots: [
       { file: 'roadie-1-tour-board', alt: 'The tour board: three tours on the left, Salt and Static Tour with its money tiles and six shows on the right.' },
@@ -1316,7 +1316,7 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['TypeScript', 'posthog-js', 'Next.js', 'Playwright', 'Python', 'GitHub Actions'],
-    live: { url: 'https://lukascs.github.io/showcase-analytics/', label: 'See the report (simulated data)', embed: true, recorded: true },
+    live: { url: 'https://lukascs.github.io/showcase-analytics/', label: 'See the report (simulated data)', embed: true },
     checks: ['see_it_run.py: patches apply and pass, events through the stand-in, no cookies or query strings, nothing sent with Do Not Track or no key, report rebuilt, page in Chromium, commit authors; 30 of 30 checks.', 'prove.py: every README number re-measured, including a fresh run of the 120 scripted visitors.'],
     shots: [
       { file: 'showcase-analytics-1', alt: 'The report, labelled simulated data: 120 visitors, 84.2% opened a project page, 59.2% pressed Try it here, and the weekly retention table.' },
@@ -1336,7 +1336,7 @@ export const projects: Project[] = [
     ],
     kinds: ['tool'],
     stack: ['Liquid', 'Shopify CLI', 'Shopify Admin GraphQL API', 'JavaScript', 'LiquidJS', 'Playwright', 'Python', 'GitHub Actions'],
-    live: { url: 'https://lukascs.github.io/merch-drop/', label: 'Try the store preview (not the Shopify store)', embed: true, recorded: true },
+    live: { url: 'https://lukascs.github.io/merch-drop/', label: 'Try the store preview (not the Shopify store)', embed: true },
     checks: ['see_it_run.py: Theme Check on the theme and the app block, theme package, app build, 19 app tests, 15 preview pages, 14 browser checks, commit authors; 13 of 13 checks.', 'prove.py: every README number measured again.'],
     shots: [
       { file: 'merch-drop-1', alt: 'Preview home page: Tour merch 2027 with a countdown of 1 day 2 hours to the drop, and the four drop products.' },

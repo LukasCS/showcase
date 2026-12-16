@@ -1233,7 +1233,7 @@ export const texts: Record<string, Texts> = {
       "Six corrections de la référence des classes de Godot, écrites d’après le code source du moteur, toutes acceptées par le vérificateur de référence des classes de Godot ; celle de RegEx ajoute un test unitaire, qui passe dans une version compilée de Godot, et une sonde en C de la bibliothèque PCRE2 incluse. La page liste chaque ticket, ses vérifications et son état : préparé, pas encore ouvert."
     ],
     "checks": [
-      "see_it_run.py : fichiers de correctif, auteurs, numéros de tickets, données de la page reconstruites à partir des journaux, chaque correctif s’applique à son commit de base en amont, la page dans Chromium ; 28 vérifications sur 28.",
+      "see_it_run.py --browser : fichiers de correctif, auteurs, numéros de tickets, données de la page reconstruites à partir des journaux, la page dans Chromium ; 18 vérifications sur 18. L’application de chaque correctif à son commit de base en amont a été vérifiée lors de la construction, pas sur cet ordinateur portable.",
       "prove.py : chaque nombre du README relu dans les journaux de tests enregistrés."
     ],
     "liveLabel": "Voir le suivi",
