@@ -19,6 +19,7 @@ export function siteMetadata(lang: Lang): Metadata {
     metadataBase: new URL(SITE),
     title: { default: ui['meta.title'], template: ui['meta.titleTemplate'] },
     description: fill(ui['meta.description'], { count: projects.length }),
+    authors: [{ name: 'Lukas Brkovic Leighton', url: 'https://github.com/LukasCS' }],
     openGraph: { type: 'website', siteName: 'Found Skills', url: `${SITE.slice(0, -1)}${prefix(lang)}/`, locale: lang },
   };
 }

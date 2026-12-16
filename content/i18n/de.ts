@@ -24,7 +24,7 @@ export const ui = {
   "foot.finished": "{count} von {planned} geplanten Projekten sind fertig. Jedes wurde laufend gesehen, bevor es hier aufgeführt wurde.",
   "foot.builtWith": "Gebaut mit Next.js als einfache Dateien.",
   "foot.source": "Quellcode dieser Website",
-  "home.eyebrow": "Ein Projekt pro Skill",
+  "home.eyebrow": "Lukas Brkovic Leighton · Ein Projekt pro Skill",
   "home.title": "Skills sind glaubwürdiger, wenn man damit spielen kann.",
   "home.lead": "Eine Liste von {planned} Skills, die Stellenanzeigen verlangen, und ein Projekt für jeden: klein, fertig und nützlich oder unterhaltsam. {count} sind fertig. {live} davon laufen direkt hier im Browser.",
   "grid.heading": "Projekte",
