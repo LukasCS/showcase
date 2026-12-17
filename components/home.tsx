@@ -1,8 +1,42 @@
 import { Suspense } from 'react';
 import { Grid } from '@/components/cards';
 import { ProjectGrid } from '@/components/project-grid';
-import { DICTS, fill, type Lang } from '@/content/i18n';
+import { JsonLd } from '@/components/json-ld';
+import { AUTHOR, pageUrl, SITE } from '@/components/site';
+import { DICTS, fill, type Lang, LANGS } from '@/content/i18n';
 import { PLANNED, projects } from '@/content/projects';
+
+/**
+ * Structured data for search engines: the site, its author, and this page. The list of projects is left out: no
+ * search feature uses it for this kind of page, and it made the home page 24 KB larger (measured in showcase-seo).
+ */
+function homeData(lang: Lang) {
+  const { ui } = DICTS[lang];
+  const url = pageUrl(lang, '/');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}#website`,
+        name: 'Found Skills',
+        url: SITE,
+        description: fill(ui['meta.description'], { count: projects.length }),
+        inLanguage: LANGS,
+        author: { '@id': `${SITE}#author` },
+      },
+      { '@type': 'Person', '@id': `${SITE}#author`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] },
+      {
+        '@type': 'CollectionPage',
+        '@id': url,
+        url,
+        name: ui['meta.title'],
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}#website` },
+      },
+    ],
+  };
+}
 
 /** The first page in one language. */
 export function Home({ lang }: { lang: Lang }) {
@@ -23,6 +57,7 @@ export function Home({ lang }: { lang: Lang }) {
   };
   return (
     <>
+      <JsonLd data={homeData(lang)} />
       <section className="hero">
         <p className="eyebrow">{ui['home.eyebrow']}</p>
         <h1>{ui['home.title']}</h1>

@@ -3,19 +3,52 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Demo } from '@/components/demo';
 import { Shot } from '@/components/shot';
-import { alternates } from '@/components/site';
+import { JsonLd } from '@/components/json-ld';
+import { AUTHOR, alternates, pageUrl, SITE, socialMetadata } from '@/components/site';
 import { DICTS, fill, type Lang, prefix } from '@/content/i18n';
-import { bySlug, GITHUB, projects } from '@/content/projects';
+import { bySlug, GITHUB, type Project, projects } from '@/content/projects';
 
 export function projectMetadata(lang: Lang, slug: string): Metadata {
   const found = bySlug(slug);
   if (!found) return {};
   const project = DICTS[lang].localize(found);
+  const path = `/projects/${project.slug}/`;
+  const title = `${project.name} (${project.skill})`;
   return {
-    title: `${project.name} (${project.skill})`,
+    title,
     description: project.tagline,
-    alternates: alternates(lang, `/projects/${project.slug}/`),
-    openGraph: { title: project.name, description: project.tagline },
+    alternates: alternates(lang, path),
+    ...socialMetadata(lang, path, title, project.tagline, project.shots.length ? project.slug : 'home', 'article'),
+  };
+}
+
+/** Structured data for search engines: what the project is, who made it, where its code is, and where it sits. */
+function projectData(lang: Lang, project: Project) {
+  const url = pageUrl(lang, `/projects/${project.slug}/`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${url}#project`,
+        name: project.name,
+        description: project.tagline,
+        url,
+        codeRepository: `${GITHUB}/${project.slug}`,
+        keywords: [project.skill, ...project.stack].join(', '),
+        inLanguage: lang,
+        image: `${SITE}og/${project.shots.length ? project.slug : 'home'}.jpg`,
+        author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] },
+        isPartOf: { '@type': 'WebSite', name: 'Found Skills', url: SITE },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Found Skills', item: pageUrl(lang, '/') },
+          { '@type': 'ListItem', position: 2, name: project.name, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -40,6 +73,7 @@ export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <article className="project">
+      <JsonLd data={projectData(lang, project)} />
       <p className="eyebrow">{project.row ? fill(ui['project.eyebrow'], { row: project.row, skill: project.skill }) : fill(ui['project.eyebrowExtra'], { skill: project.skill })}</p>
       <h1>{project.name}</h1>
       <p className="lead">{project.tagline}</p>
