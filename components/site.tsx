@@ -13,14 +13,45 @@ export function alternates(lang: Lang, path: string): Metadata['alternates'] {
   return { canonical: `${prefix(lang)}${path}`, languages: { ...languages, 'x-default': path } };
 }
 
+/** The language and country that Open Graph expects for each language of the site (the Portuguese is Brazilian). */
+const OG_LOCALE: Record<Lang, string> = { en: 'en_US', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR' };
+
+export const AUTHOR = { name: 'Lukas Brkovic Leighton', url: 'https://lukascs.github.io/', github: 'https://github.com/LukasCS' };
+
+/** The full address of a page: path is the English address, such as / or /projects/beat-grid/. */
+export const pageUrl = (lang: Lang, path: string) => `${SITE.slice(0, -1)}${prefix(lang)}${path}`;
+
+/**
+ * What a link preview shows: the Open Graph tags most sites read, and the Twitter card. A page that sets its own
+ * openGraph replaces the whole openGraph of its layout, so every page gets the full set from here.
+ * picture is a file in public/og made by tools/pictures.mjs: a project's address name, or home.
+ */
+export function socialMetadata(lang: Lang, path: string, title: string, description: string, picture: string, type: 'website' | 'article' = 'website'): Metadata {
+  const image = { url: `og/${picture}.jpg`, width: 1200, height: 630, alt: title };
+  return {
+    openGraph: {
+      type,
+      siteName: 'Found Skills',
+      title,
+      description,
+      url: `${prefix(lang)}${path}`,
+      locale: OG_LOCALE[lang],
+      alternateLocale: LANGS.filter((other) => other !== lang).map((other) => OG_LOCALE[other]),
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  };
+}
+
 export function siteMetadata(lang: Lang): Metadata {
   const { ui } = DICTS[lang];
+  const description = fill(ui['meta.description'], { count: projects.length });
   return {
     metadataBase: new URL(SITE),
     title: { default: ui['meta.title'], template: ui['meta.titleTemplate'] },
-    description: fill(ui['meta.description'], { count: projects.length }),
-    authors: [{ name: 'Lukas Brkovic Leighton', url: 'https://github.com/LukasCS' }],
-    openGraph: { type: 'website', siteName: 'Found Skills', url: `${SITE.slice(0, -1)}${prefix(lang)}/`, locale: lang },
+    description,
+    authors: [{ name: AUTHOR.name, url: AUTHOR.github }],
+    ...socialMetadata(lang, '/', ui['meta.title'], description, 'home'),
   };
 }
 
