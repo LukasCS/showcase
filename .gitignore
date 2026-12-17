@@ -42,3 +42,4 @@ next-env.d.ts
 
 # made by tools/pictures.mjs before every build
 /public/shots/
+/public/og/
