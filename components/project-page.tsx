@@ -40,7 +40,7 @@ export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <article className="project">
-      <p className="eyebrow">{fill(ui['project.eyebrow'], { row: project.row, skill: project.skill })}</p>
+      <p className="eyebrow">{project.row ? fill(ui['project.eyebrow'], { row: project.row, skill: project.skill }) : fill(ui['project.eyebrowExtra'], { skill: project.skill })}</p>
       <h1>{project.name}</h1>
       <p className="lead">{project.tagline}</p>
       <p className="actions">

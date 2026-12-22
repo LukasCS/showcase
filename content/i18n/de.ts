@@ -43,6 +43,7 @@ export const ui = {
   "card.recorded": "Ein aufgezeichneter Lauf zum Ansehen",
   "card.noLive": "Läuft mit einem Befehl",
   "project.eyebrow": "Skill {row} des Plans: {skill}",
+  "project.eyebrowExtra": "Über den Plan hinaus: {skill}",
   "project.readCode": "Code lesen",
   "project.what": "Was es ist",
   "project.noAddress": "Keine öffentliche Adresse.",
@@ -1409,6 +1410,206 @@ export const texts: Record<string, Texts> = {
       "maze-voice-3": "Der Befehl „forward five“ läuft gegen eine Wand, und der Roboter hält davor an.",
       "maze-voice-4": "Der aufgezeichnete Lauf zur Hälfte, mit den transkribierten Befehlen und dem Aufzeichnungs-Hinweis.",
       "maze-voice-5": "Der aufgezeichnete Lauf am Ende: der Roboter auf dem Feld GOAL."
+    }
+  },
+  "cielo": {
+    "skill": "Google Cloud",
+    "tagline": "Eine Sternguck-Vorhersage für die Atacama auf Cloud Run, Firestore und Pub/Sub.",
+    "summary": [
+      "Jeden Morgen ruft ein geplanter Job einen Cloud-Run-Dienst auf, der mit einem kleinen scikit-learn-Modell die Bewölkung der nächsten sieben Nächte an fünf Orten in Nordchile vorhersagt, die dunklen Stunden und das Mondlicht aus astronomischen Formeln berechnet und pro Nacht eine Bewertung von 0 bis 100 in Firestore speichert. Ein Pub/Sub-Push schickt das Ergebnis an den Dienst zurück, der für jede lohnende Nacht einen Alarm speichert.",
+      "Er lief auf den offiziellen Firestore- und Pub/Sub-Emulatoren ohne Google-Konto; ein lokaler Timer ersetzt Cloud Scheduler. Die Wetterdaten sind simuliert, weil die Build-Maschine Open-Meteo nicht erreichen konnte; ein Skript holt die echte Historie zum Nachtrainieren."
+    ],
+    "checks": [
+      "17 von 17 Prüfungen auf den Emulatoren: 35 Vorhersagen in Firestore, der Pub/Sub-Push speicherte 9 Alarme, der zweite geplante Lauf aktualisierte dieselben Dokumente.",
+      "25 Tests. Sonne und Mond auf 0,01 und 0,4 Grad genau wie die Bibliothek ephem. Nicht auf dem echten Google Cloud und nicht mit echten Wetterdaten ausgeführt."
+    ],
+    "liveLabel": "Die aufgezeichnete Vorhersage öffnen",
+    "shots": {
+      "cielo-1": "Das Vorhersageraster über sieben Nächte für fünf Orte in Nordchile, nach Bewertung eingefärbt, aus dem aufgezeichneten Lauf.",
+      "cielo-2": "Der Rechner im Tab mit einer Neumondnacht in San Pedro de Atacama und 7,67 Stunden mondloser Dunkelheit."
+    }
+  },
+  "voz": {
+    "skill": "Azure",
+    "tagline": "Ein Sprachdolmetscher Spanisch–Englisch aus Azure Functions mit Warteschlangen.",
+    "summary": [
+      "Man schickt eine WAV-Datei auf Spanisch oder Englisch und bekommt die gesprochene Übersetzung zurück. Eine HTTP-Funktion speichert das Audio als Blob und stellt einen Auftrag in die Warteschlange; drei von der Warteschlange ausgelöste Funktionen hören ihn dann mit Whisper small, übersetzen ihn mit Qwen3 1.7B und sprechen ihn mit einer Piper-Stimme, wobei jedes Ergebnis in den Auftragsdatensatz geschrieben wird.",
+      "Er lief auf der Azure-Functions-Laufzeit mit Azurite und ohne Azure-Konto. Azure Speech und Azure OpenAI wurden durch freie Modelle auf derselben Maschine ersetzt. Die spanische Eingabe ist synthetische Sprache; die zwei menschlichen Aufnahmen sind englisch."
+    ],
+    "checks": [
+      "35 von 35 Prüfungen auf der Functions-Laufzeit mit Azurite: 8 Anfragen durch alle drei Warteschlangenschritte, im Median je 6,3 s, danach leere Warteschlangen.",
+      "1 Wortfehler in 85 Wörtern auf den Proben; chrF 73,2 (Spanisch nach Englisch) und 80,2 (Englisch nach Spanisch) auf 12 Satzpaaren. 16 Tests. Nicht auf Azure selbst ausgeführt."
+    ],
+    "liveLabel": "Den aufgezeichneten Lauf abspielen",
+    "shots": {
+      "voz-1": "Drei aufgezeichnete Aufträge: spanische Sprache hinein, die Abschrift, die englische Übersetzung und die gesprochene englische Ausgabe mit Wellenformen.",
+      "voz-2": "Die Wiedergabe der Warteschlange mit Abschreiben, Übersetzen und Sprechen für acht Anfragen, darunter die Liste der bestandenen Prüfungen."
+    }
+  },
+  "pocketseismo": {
+    "skill": "Swift",
+    "tagline": "Ein Seismometer im Taschenformat: Beben erkennen, Wellen messen, Magnitude schätzen.",
+    "summary": [
+      "Ein Swift-Paket tut, was ein seismologischer Dienst mit einer Station tut: Es filtert die Bewegung mit einem Bandpass, löst bei einem Sprung im Verhältnis von Kurzzeit- zu Langzeitenergie (STA/LTA) aus, bestimmt die Ankunft der P- und S-Wellen, leitet aus deren Zeitabstand die Entfernung ab und schätzt mit einem simulierten Wood-Anderson-Seismografen die Lokalmagnitude. Die Seite spielt einen aufgezeichneten Lauf dieses Swift-Codes auf einer echten Seismografen-Aufnahme und auf simulierten Beben ab und sagt das oben.",
+      "Dasselbe Paket wird unter Linux getestet und unverändert von einer iPhone-App mit SwiftUI und CoreMotion benutzt. GitHub Actions baut die iPhone-App auf macOS ohne Signatur, auf einem Telefon ist sie aber nicht gelaufen. Die Seite ist eine Wiedergabe, weil das Swift-WebAssembly-SDK dort, wo sie entstand, nicht heruntergeladen werden konnte."
+    ],
+    "checks": [
+      "Auf einer echten dreiachsigen Seismografen-Aufnahme (Station RJOB, Bayern, Beispieldaten von ObsPy) stimmen der Swift-Bandpass mit SciPy und der Swift-STA/LTA mit ObsPy auf 1e-11 überein, mit identischen Auslösezeiten (tools/prove.py).",
+      "500 simulierte Beben der Magnitude 4 bis 6 in 10 bis 120 km: 284 ausgelöst, Magnitudenfehler im Mittel 0,02 und höchstens 0,19, Entfernungsfehler im Mittel 0,8 km (tools/prove.py).",
+      "14 von 14 Swift-Tests unter Linux und 11 von 11 Prüfungen der Wiedergabeseite in Chromium ohne Fenster. SwiftWasm, die iPhone-App auf einem Telefon und ein echtes Telefon bei einem echten Beben sind noch nicht getestet."
+    ],
+    "liveLabel": "Die Aufzeichnung abspielen",
+    "shots": {
+      "pocketseismo-1": "Die echte RJOB-Aufnahme, bei der das Auslöseverhältnis mit dem Eintreffen des Bebens steigt.",
+      "pocketseismo-2": "Ein simuliertes Beben der Magnitude 5 in 40 km Entfernung, mit den gefundenen Ankünften, Entfernung und Magnitude.",
+      "pocketseismo-3": "Ein Beben der Magnitude 5,8 in 95 km Entfernung, mit markierten P- und S-Ankünften."
+    }
+  },
+  "snow-day": {
+    "skill": "Snowflake",
+    "tagline": "Schnee und Frost in Seattle und New York aus NOAA-Daten, mit Snowpark und Streamlit.",
+    "summary": [
+      "Eine Snowpark-for-Python-Pipeline macht aus 2.922 Tagen NOAA-Wetter Monats- und Winterübersichten, Serien von Frosttagen (ein ROW_NUMBER-Fenster) und eine einzeilige Schneeregel, die auf 2012-2014 gewählt und auf 2015 bewertet wurde.",
+      "Jede Umformung läuft im lokalen Testmodus von Snowpark und wird gegen reines pandas geprüft, ein Snowflake-Konto wird also nicht gebraucht. Die Streamlit-App läuft mit stlite in der Seite; das Snowflake-SQL (Stages, Rollen, eine Zeilenzugriffsregel pro Stadt) ist geschrieben, nicht ausgeführt."
+    ],
+    "checks": [
+      "5 von 5 Prüfungen mit einem Befehl: 30 von 30 Tests (2 Fehler des lokalen Testmodus als xfail festgehalten), ein neuer Lauf ergibt dieselben 7 Dateien, streamlit run antwortet auf die Statusabfrage.",
+      "Schneeregel auf 2015, einem nie gesehenen Jahr: 17 von 20 Schneetagen, Präzision 0,61, Trefferquote 0,85. Nicht auf einem Snowflake-Konto ausgeführt."
+    ],
+    "liveLabel": "Die App öffnen",
+    "shots": {
+      "snow-day-1": "Die App im Browser: Schneetage, Frosttage und die längste Frostserie für New York und Seattle.",
+      "snow-day-2": "Schneetage pro Monat und die Frage „Wird es schneien“, die für ein Tageshoch von 3 C mit Regen oder Schnee 82 % antwortet.",
+      "snow-day-3": "Präzision, Trefferquote und F1 der Schneeregel nach Temperatur, über der Tabelle der längsten Frostserien."
+    }
+  },
+  "hud-kit": {
+    "skill": "Figma",
+    "tagline": "Ein Designsystem für Spiel-HUDs: Tokens, 8 Komponenten, Figma- und Penpot-Plugins.",
+    "summary": [
+      "Design-Tokens im W3C-Format (ein Grundsatz und zwei Themes, Cyan und Amber) und 8 HUD-Komponenten mit 32 Varianten, als Daten gehalten. Ein Figma-Plugin und ein Penpot-Plugin lesen dieselben Daten und bauen Variablen oder Token-Sets, Themes, Textstile oder Typografien und die Komponenten, wobei jede Ebene an ihre Tokens gebunden ist.",
+      "Das Penpot-Plugin lief in Penpot 2.20.0, selbst gehostet in Docker und ohne jedes Konto; dieser Lauf wurde aufgezeichnet und wird auf einer zweiten Seite, penpot-run/, abgespielt. Das Figma-Plugin ist gegen eine Figma-Attrappe getestet und noch nicht in Figma gelaufen, weil Figma eine Anmeldung verlangt."
+    ],
+    "checks": [
+      "50 Tests: 27 für das Figma-Plugin gegen eine Figma-Attrappe (unverändert) und 23 für das Penpot-Plugin gegen eine Penpot-Attrappe, mit strenger Typprüfung gegen die Plugin-Typen beider Programme.",
+      "Aufgezeichneter Lauf in Penpot 2.20.0 am 2026-12-18: 13 von 13 Prüfungen; 74 Tokens, 9 Typografien, 8 Komponenten mit 32 Varianten und 380 Token-Bindungen; der Themenwechsel färbt die Arbeitsfläche um; der Export liefert alle 73 Tokens zurück.",
+      "Noch nicht ausgeführt: das Figma-Plugin in Figma (Anmeldung nötig), der Penpot-Lauf unter Windows 11."
+    ],
+    "liveLabel": "Tokens und Komponenten öffnen",
+    "shots": {
+      "hud-kit-1": "Die Seite HUD Kit im lokalen Penpot nach dem Plugin-Lauf: 8 Komponenten mit ihren Varianten und eine Vorschautafel, Theme Cyan.",
+      "hud-kit-2": "Die Komponente Health Bar in Penpot, 4 Varianten, nachdem das Plugin das Token-Theme auf Amber umgestellt hat.",
+      "hud-kit-3": "Das Tokens-Feld von Penpot mit aktivem Theme HUD / Amber und den Farb-Tokens, die das Plugin angelegt hat."
+    }
+  },
+  "desert-compass": {
+    "skill": "Kotlin",
+    "tagline": "Der Lauf der Sonne und die hellsten Sterne für jeden Ort und jede Zeit.",
+    "summary": [
+      "Man wählt Ort und Zeit, und die Seite zeichnet den Tageslauf der Sonne und die 1.630 hellsten Sterne des Yale Bright Star Catalogue so, wie sie über diesem Ort stehen; durch Ziehen am Himmel sieht man sich um. Die Astronomie ist in Kotlin nach Meeus, Astronomical Algorithms, geschrieben und nach WebAssembly übersetzt, läuft also im Tab ohne Server.",
+      "Dasselbe Kotlin-Modul läuft für die Tests auf der JVM und wird mit einer Android-App geteilt, deren Kompass und Neigungssensoren die Ansicht drehen. GitHub Actions baut die Android-App und die Compose-Webversion; auf einem Telefon ist die App noch nicht gelaufen."
+    ],
+    "checks": [
+      "Die Sonnenrichtung gegen Skyfield mit der Ephemeride JPL DE421, jede Stunde von 2025 bis 2030 über Iquique: größte Abweichung 0,010 Grad über 52.584 Zeitpunkte (tools/prove.py).",
+      "15 von 15 Unit-Tests, darunter die Rechenbeispiele aus Meeus sowie Sonnenauf- und -untergang auf 30 s genau zur Ephemeride an 5 Tagen.",
+      "8 von 8 Prüfungen der gebauten Seite in Chromium ohne Fenster: Sonnenhöhe auf 0,001 Grad an der Referenz, 837 Sterne über dem Horizont, Ziehen dreht die Ansicht um den erwarteten Winkel. GitHub Actions baut APK und Compose-Webversion; die Sensoren des Telefons sind noch nicht getestet."
+    ],
+    "liveLabel": "Den Himmel öffnen",
+    "shots": {
+      "desert-compass-1": "Nacht über Iquique mit Blick nach Süden, mit den Südsternen und ihren Namen.",
+      "desert-compass-2": "Die untergehende Sonne im Westen über Iquique, mit ihrer Bahn und den markierten Stunden.",
+      "desert-compass-3": "Die ganze Sonnenbahn zur Dezembersonnenwende, mittags fast senkrecht über dem Ort."
+    }
+  },
+  "on-air-light": {
+    "skill": "Embedded / IoT (ESP32)",
+    "tagline": "ESP32-Firmware: Lampe leuchtet beim Streamen rot, auf emuliertem ESP32.",
+    "summary": [
+      "Ein Ring aus 16 LEDs: Drei Viertel werden rot und atmen, solange der Stream läuft, und das letzte Viertel zeigt das neueste Ergebnis von GitHub Actions (Bernstein läuft, Grün bestanden, Violett fehlgeschlagen). Ein PC oder ein CI-Job meldet es der Lampe über eine kleine Web-API mit Token.",
+      "Die Firmware lief auf QEMU von Espressif, einem freien Emulator des ESP32, mit emuliertem Ethernet statt WLAN; die berechneten LED-Farben wurden auf der seriellen Schnittstelle ausgegeben und werden auf der Seite abgespielt. Auf einem echten Board oder LED-Ring ist sie noch nicht gelaufen."
+    ],
+    "checks": [
+      "330 Prüfungen auf dem Host unter AddressSanitizer und UndefinedBehaviorSanitizer, 200.000 gefuzzte HTTP-Anfragen und 30.000 beschädigte GitHub-Antworten ohne Absturz, 19 Prüfungen im Simulator.",
+      "Aufgezeichneter Lauf auf QEMU von Espressif am 2026-12-17: 9 von 9 Web-Anfragen beantwortet, 12 von 12 LED-Zustandsprüfungen, 25 Bilder pro Sekunde, höchster geschätzter Strom 387 mA.",
+      "Der Board-Build (WLAN, mDNS, LED-Treiber) übersetzt mit ESP-IDF 6.1 und Arduino-ESP32 4.0.0. Noch nicht ausgeführt: ein echter ESP32, echte LEDs, WLAN, das Abfragen von GitHub."
+    ],
+    "liveLabel": "Den aufgezeichneten QEMU-Lauf ansehen",
+    "shots": {
+      "on-air-light-1": "Stream läuft: zwölf LEDs rot, nachdem die Firmware die Stream-Anfrage mit 200 beantwortet hat.",
+      "on-air-light-2": "CI läuft: Eine bernsteinfarbene LED wandert durch das letzte Viertel, während der Stream rot bleibt.",
+      "on-air-light-3": "Das Ende des Laufs: Stream aus, CI grün, und die 12 Prüfungen, die bei diesem Lauf bestanden wurden."
+    }
+  },
+  "job-market-model": {
+    "skill": "Looker",
+    "tagline": "Ein semantisches Malloy-Modell echter LatAm-Tech-Stellen, das im Browser läuft.",
+    "summary": [
+      "Das Modell sitzt auf dem DuckDB-Warehouse, das der LatAm Tech Job Report aus 318 echten Anzeigen von Get on Board baut: Quellen mit Joins zu Ländern und Fähigkeiten, Dimensionen, Kennzahlen, verschachtelte Sichten und ein Dashboard. Anzeigenzahlen und Gehaltsmittel bleiben auch über den Eins-zu-viele-Join der Fähigkeiten richtig.",
+      "Auf der Live-Seite übersetzt Malloy das Modell im Tab in SQL und DuckDB-WASM führt es aus, mit dem SQL zu jeder Abfrage und einem Feld für neue Abfragen. 698 Werte sind gegen einfaches SQL geprüft, und dasselbe Modell ist als LookML geschrieben, aber nicht ausgeführt, weil Looker kostenpflichtig ist."
+    ],
+    "checks": [
+      "8 von 8 Prüfungen mit einem Befehl: Warehouse mit der Pipeline aus Zeile 17 neu gebaut, 698 Malloy-Werte gleich einfachem SQL, 11 von 11 Abfragen identisch auf DuckDB-WASM und der DuckDB-Datei.",
+      "Seite in Chromium unter Windows 11 geprüft; Looker nicht ausgeführt (kostenpflichtig)."
+    ],
+    "liveLabel": "Das Dashboard öffnen",
+    "shots": {
+      "job-market-model-1": "Dashboard aus einem echten DuckDB-WASM-Lauf: 318 Anzeigen, 90 Firmen, Anzeigen pro Woche und die wichtigsten Fähigkeiten, SQL vorn.",
+      "job-market-model-2": "Länderprofile: jedes Land mit seinen fünf wichtigsten Fähigkeiten und seinen Arbeitsformen, aus zwei verschachtelten Malloy-Sichten.",
+      "job-market-model-3": "Eine in die Seite getippte und im Tab ausgeführte Abfrage: Anzeigenzahl und mittleres Gehalt je Gehaltsstufe."
+    }
+  },
+  "draft-desk": {
+    "skill": "Helpdesk-Apps",
+    "tagline": "Entwirft Antworten auf Helpdesk-Tickets aus Hilfeartikeln, in Zammad.",
+    "summary": [
+      "Wenn ein Kunde in Zammad (Open Source, in Docker) ein Ticket eröffnet, ruft ein Trigger einen signierten Webhook auf. Draft Desk durchsucht die Wissensdatenbank mit BM25 und hängt dem Ticket einen Antwortentwurf als interne Notiz an, oder sagt, dass kein Artikel passt, und überlässt das Ticket einem Menschen.",
+      "Die Live-Seite spielt einen aufgezeichneten echten Lauf gegen Zammad 7.3.1 ab und lässt denselben Entwerfer im Browser ausprobieren; ein Paritätstest hält die Browser-Fassung an der Python-Fassung fest."
+    ],
+    "checks": [
+      "6 von 6 Prüfungen mit einem Befehl: 29 von 29 Unit-Tests, im Testsatz 24 von 24 Mal der richtige Artikel zuerst bei 0 falschen Entwürfen, ein echtes Zammad-Ticket erhält eine entworfene Notiz.",
+      "Zammad hat keine Seitenleiste für Erweiterungen, die Seitenleiste ist daher eine eigene Seite und nicht in die Ticketansicht eingebettet. Keine echten Kundentickets verwendet."
+    ],
+    "liveLabel": "Wiedergabe und Demo öffnen",
+    "shots": {
+      "draft-desk-1": "Ein Ticket in der echten Weboberfläche von Zammad mit dem Antwortentwurf als interner Notiz und dem geprüften Artikel.",
+      "draft-desk-2": "Die Wiedergabeseite: 8 Tickets eröffnet, 8 Notizen gepostet, 4 Antworten entworfen, 4 an einen Menschen gegeben, Median 4,7 Sekunden.",
+      "draft-desk-3": "Die Seitenleiste mit der Frage des Kunden, der vorgeschlagenen Antwort und den geprüften Artikeln."
+    }
+  },
+  "bodega": {
+    "skill": "SAP",
+    "tagline": "Ein Lager-App für zwei Lager auf SAP CAP, Fiori-elements-UI ohne Server.",
+    "summary": [
+      "Ein CAP-OData-V4-Dienst auf SQLite hält Produkte, Bestand je Lager und ein Bewegungsprotokoll. Der Bestand ändert sich nur über die Aktionen Wareneingang, Ausgabe und Umlagerung, die es ablehnen, mehr auszugeben, als ein Lager hat.",
+      "Liste und Objektseite von Fiori elements entstehen allein aus Annotationen. Auf der Live-Seite spielt ein Service Worker den OData-Dienst mit einer Attrappe, und 50 Tests prüfen, dass die Attrappe dieselben Anfragen genau wie der echte CAP-Server beantwortet."
+    ],
+    "checks": [
+      "7 von 7 Prüfungen mit einem Befehl: 67 von 67 Tests (17 Dienst-Tests, 50 Vergleiche Attrappe gegen CAP), UI5-Linter ohne Befund, Wareneingang über HTTP mit cds-serve.",
+      "Die Live-Seite wurde in Chrome geöffnet: Liste und Produktseite werden mit der Attrappe gezeichnet. SAP BTP noch nicht ausgeführt."
+    ],
+    "liveLabel": "Die App öffnen",
+    "shots": {
+      "bodega-1": "Die Fiori-elements-Liste mit 16 Produkten, Bestand, Mindestbestand und farbigem Bestandsstatus.",
+      "bodega-2": "Die Seite eines Produkts, LED bulb 9 W: seine Daten, der Bestand je Lager und die Bewegungshistorie."
+    }
+  },
+  "grokking-lab": {
+    "skill": "Forschung zum maschinellen Lernen",
+    "tagline": "Ein kleiner Transformer generalisiert spät: wann, und was er gelernt hat.",
+    "summary": [
+      "Ein von Hand in PyTorch geschriebener Transformer mit einer Schicht wird auf (a + b) mod 97 mit einem Teil aller Zahlenpaare trainiert. Die Trainingspaare lernt er früh, bei ungesehenen Paaren versagt er noch; Tausende Schritte später springt seine Genauigkeit darauf. Dieser Effekt heißt Grokking.",
+      "Ablationen mit Kontrollen aus zufälligen Frequenzen prüfen, was das trainierte Modell rechnet: Seine Einbettung nutzt wenige Sinus- und Kosinusfrequenzen. Das reproduziert und erweitert veröffentlichte Arbeiten; es ist keine neue Entdeckung."
+    ],
+    "checks": [
+      "Hauptlauf: Trainingsgenauigkeit von 99 % erstmals bei Schritt 150, Genauigkeit auf zurückgehaltenen Paaren bei Schritt 8.250; Endgenauigkeit auf 6.586 nie trainierten Paaren: 100,0 %.",
+      "3 von 48 Frequenzen tragen 98,1 % der Einbettungsenergie. Behält man nur sie, bleibt die Genauigkeit bei 100,0 %, entfernt man sie, bei 1,0 %, entfernt man ebenso viele zufällige, bei 100,0 % (Mittel aus 5).",
+      "Eine Kosinusformel über diese Frequenzen erklärt 98,5 % der Varianz der Ausgabewerte; mit zufälligen Frequenzen 0,0 %."
+    ],
+    "liveLabel": "Den Bericht lesen",
+    "shots": {
+      "grokking-lab-1": "Genauigkeit und Verlust über 20.000 Trainingsschritte: Die Trainingspaare werden sofort gelernt, ungesehene Paare viel später.",
+      "grokking-lab-2": "Energie der trainierten Einbettung je Fourier-Frequenz: fast alles bei k = 1, 10 und 45.",
+      "grokking-lab-3": "Raster der mittleren Schrittzahl bis 99 % Genauigkeit nach Weight Decay und Anteil der zum Training genutzten Paare."
     }
   }
 };

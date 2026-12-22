@@ -8,7 +8,8 @@ import { PLANNED, projects } from '@/content/projects';
 export function Home({ lang }: { lang: Lang }) {
   const { ui, localize } = DICTS[lang];
   const shown = projects.map(localize);
-  const live = projects.filter((project) => project.live && !project.live.recorded).length;
+  const planned = projects.filter((project) => project.row); // the sentence is about the plan only
+  const live = planned.filter((project) => project.live && !project.live.recorded).length;
   const labels = {
     heading: ui['grid.heading'],
     all: ui['grid.all'],
@@ -25,7 +26,7 @@ export function Home({ lang }: { lang: Lang }) {
       <section className="hero">
         <p className="eyebrow">{ui['home.eyebrow']}</p>
         <h1>{ui['home.title']}</h1>
-        <p className="lead">{fill(ui['home.lead'], { planned: PLANNED, count: projects.length, live })}</p>
+        <p className="lead">{fill(ui['home.lead'], { planned: PLANNED, count: planned.length, live })}</p>
       </section>
       {/* The grid reads the filter from the address, which exists only in the browser: until then, all cards. */}
       <Suspense

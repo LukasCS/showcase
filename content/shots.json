@@ -79,6 +79,14 @@
     "width": 1100,
     "height": 760
   },
+  "bodega-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "bodega-2": {
+    "width": 1280,
+    "height": 900
+  },
   "boleteria-1": {
     "width": 600,
     "height": 1000
@@ -151,6 +159,14 @@
     "width": 1280,
     "height": 800
   },
+  "cielo-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "cielo-2": {
+    "width": 1280,
+    "height": 800
+  },
   "coin-flip-casino-1": {
     "width": 848,
     "height": 603
@@ -211,9 +227,33 @@
     "width": 1366,
     "height": 1000
   },
+  "desert-compass-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "desert-compass-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "desert-compass-3": {
+    "width": 1280,
+    "height": 800
+  },
   "docs-site-1": {
     "width": 1300,
     "height": 900
+  },
+  "draft-desk-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "draft-desk-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "draft-desk-3": {
+    "width": 1280,
+    "height": 800
   },
   "dungeonmaster-mcp-1": {
     "width": 1120,
@@ -295,11 +335,35 @@
     "width": 1280,
     "height": 800
   },
+  "grokking-lab-1": {
+    "width": 952,
+    "height": 404
+  },
+  "grokking-lab-2": {
+    "width": 857,
+    "height": 353
+  },
+  "grokking-lab-3": {
+    "width": 645,
+    "height": 387
+  },
   "honeypot-chile-1": {
     "width": 1280,
     "height": 800
   },
   "honeypot-chile-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "hud-kit-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "hud-kit-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "hud-kit-3": {
     "width": 1280,
     "height": 800
   },
@@ -336,6 +400,18 @@
     "height": 800
   },
   "jira-quest-5": {
+    "width": 1280,
+    "height": 800
+  },
+  "job-market-model-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "job-market-model-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "job-market-model-3": {
     "width": 1280,
     "height": 800
   },
@@ -416,6 +492,18 @@
     "height": 800
   },
   "merch-drop-4": {
+    "width": 1280,
+    "height": 800
+  },
+  "on-air-light-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "on-air-light-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "on-air-light-3": {
     "width": 1280,
     "height": 800
   },
@@ -507,6 +595,18 @@
     "width": 1280,
     "height": 760
   },
+  "pocketseismo-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "pocketseismo-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "pocketseismo-3": {
+    "width": 1280,
+    "height": 800
+  },
   "podpets-1": {
     "width": 1100,
     "height": 1300
@@ -568,6 +668,18 @@
     "height": 800
   },
   "showcase-analytics-3": {
+    "width": 1280,
+    "height": 800
+  },
+  "snow-day-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "snow-day-2": {
+    "width": 1280,
+    "height": 800
+  },
+  "snow-day-3": {
     "width": 1280,
     "height": 800
   },
@@ -644,6 +756,14 @@
     "height": 800
   },
   "truco-5": {
+    "width": 1280,
+    "height": 800
+  },
+  "voz-1": {
+    "width": 1280,
+    "height": 800
+  },
+  "voz-2": {
     "width": 1280,
     "height": 800
   },

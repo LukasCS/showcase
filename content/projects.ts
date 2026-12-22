@@ -1,12 +1,13 @@
 /**
- * Every finished project of the plan, in the order of its row. One entry here is one card on the home page
+ * Every finished project of the plan, in the order of its row, then finished projects from outside the plan
+ * (no row). One entry here is one card on the home page
  * and one page under /projects/. A project is added only after it was seen working; `checks` says how.
  */
 export type Kind = 'game' | 'tool' | 'library' | 'backend' | 'learning';
 
 export interface Project {
   slug: string; // also the name of the GitHub repository
-  row: number; // its row in the plan of 95
+  row?: number; // its row in the plan of 95; none for a project outside the plan
   skill: string;
   name: string;
   tagline: string;
@@ -44,6 +45,44 @@ export const projects: Project[] = [
     shots: [
       { file: 'terremoto-1', alt: 'The map page served by the LocalStack S3 website: quakes in northern and central Chile with their Spanish summaries.' },
       { file: 'terremoto-2', alt: 'All quakes of the month in the region, including those in Argentina and Bolivia.' },
+    ],
+  },
+  {
+    slug: 'cielo',
+    row: 2,
+    skill: 'Google Cloud',
+    name: 'Cielo',
+    tagline: 'A stargazing forecast for the Atacama on Cloud Run, Firestore and Pub/Sub.',
+    summary: [
+      'Every morning a scheduled job calls a Cloud Run service that forecasts the cloud cover for the next seven nights at five places in northern Chile with a small scikit-learn model, works out the dark hours and the moonlight from astronomy formulas, and stores a 0 to 100 score per night in Firestore. A Pub/Sub push sends the result back to the service, which stores an alert for each night worth going out.',
+      'It ran on the official Firestore and Pub/Sub emulators with no Google account; a local timer stands in for Cloud Scheduler. The weather inputs are simulated because the build machine could not reach Open-Meteo; a script fetches the real history for a retrain.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['Cloud Run', 'Firestore', 'Pub/Sub', 'Cloud Scheduler', 'Python', 'scikit-learn', 'Docker'],
+    live: { url: 'https://lukascs.github.io/cielo/', label: 'Open the recorded forecast', embed: true },
+    checks: ['17 of 17 checks on the emulators: 35 forecasts in Firestore, the Pub/Sub push stored 9 alerts, the second scheduled run updated the same documents.', '25 tests. Sun and Moon within 0.01 and 0.4 degree of the ephem library. Not run on real Google Cloud or on real weather data.'],
+    shots: [
+      { file: 'cielo-1', alt: 'The seven-night forecast grid for five places in northern Chile, coloured by score, from the recorded run.' },
+      { file: 'cielo-2', alt: 'The in-tab calculator showing a new-moon night at San Pedro de Atacama with 7.67 hours of moonless darkness.' },
+    ],
+  },
+  {
+    slug: 'voz',
+    row: 3,
+    skill: 'Azure',
+    name: 'Voz',
+    tagline: 'A Spanish and English speech interpreter built as queue-chained Azure Functions.',
+    summary: [
+      'Send a WAV file in Spanish or English and get the spoken translation back. An HTTP function stores the audio as a blob and queues a job; three queue-triggered functions then hear it with Whisper small, translate it with Qwen3 1.7B and say it with a Piper voice, writing each result to the job record.',
+      'It ran on the Azure Functions runtime with Azurite and no Azure account. Azure Speech and Azure OpenAI were replaced by free models on the same machine. The Spanish input is synthetic speech; the two human recordings are English.',
+    ],
+    kinds: ['backend', 'tool'],
+    stack: ['Azure Functions', 'Blob Storage', 'Queue Storage', 'Azurite', 'Python', 'Whisper', 'Ollama', 'Docker'],
+    live: { url: 'https://lukascs.github.io/voz/', label: 'Play the recorded run', embed: true, recorded: true },
+    checks: ['35 of 35 checks on the Functions runtime with Azurite: 8 requests through all three queued steps, median 6.3 s each, queues empty afterwards.', '1 word error in 85 words on the samples; chrF 73.2 (Spanish to English) and 80.2 (English to Spanish) on 12 sentence pairs. 16 tests. Not run on Azure itself.'],
+    shots: [
+      { file: 'voz-1', alt: 'Three recorded jobs: Spanish speech in, the transcript, the English translation and the spoken English output with waveforms.' },
+      { file: 'voz-2', alt: 'The queue replay showing transcribe, translate and speak for eight requests, above the list of passed checks.' },
     ],
   },
   {
@@ -352,6 +391,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'pocketseismo',
+    row: 21,
+    skill: 'Swift',
+    name: 'PocketSeismo',
+    tagline: 'A phone-sized seismometer: detect the shaking, time the waves, estimate the magnitude.',
+    summary: [
+      'A Swift package does what a seismological agency does with one station: band-pass filters the motion, triggers on a jump in the short-term to long-term energy ratio (STA/LTA), picks the P and S arrivals, gets the distance from the time between them and estimates the local magnitude from a simulated Wood-Anderson seismograph. The page plays back a recorded run of that Swift code on a real seismograph recording and on simulated quakes, and says so at the top.',
+      'The same package is tested on Linux and used unchanged by a SwiftUI and CoreMotion iPhone app. GitHub Actions builds the iPhone app on macOS without signing, but it has not run on a phone. The page is a replay because the Swift WebAssembly SDK could not be downloaded where it was made.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Swift 6.2', 'Swift Package Manager', 'SwiftUI', 'CoreMotion', 'ObsPy', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/pocketseismo/', label: 'Play the recording', embed: true, recorded: true },
+    checks: [
+      'On a real three-axis seismograph recording (station RJOB, Bavaria, ObsPy example data), the Swift band-pass matches SciPy and the Swift STA/LTA matches ObsPy to within 1e-11, with identical trigger times (tools/prove.py).',
+      '500 simulated quakes of magnitude 4 to 6 at 10 to 120 km: 284 triggered, magnitude error mean 0.02 and worst 0.19, distance error mean 0.8 km (tools/prove.py).',
+      '14 of 14 Swift tests on Linux and 11 of 11 checks of the replay page in headless Chromium. SwiftWasm, the iPhone app on a phone and a real phone in a real quake are not run yet.',
+    ],
+    shots: [
+      { file: 'pocketseismo-1', alt: 'The real RJOB recording with the trigger ratio rising when the quake arrives.' },
+      { file: 'pocketseismo-2', alt: 'A simulated magnitude 5 quake 40 km away, with the arrivals, the distance and the magnitude found.' },
+      { file: 'pocketseismo-3', alt: 'A magnitude 5.8 quake 95 km away, with the P and S arrivals marked.' },
+    ],
+  },
+  {
     slug: 'audit-quest',
     row: 22,
     skill: 'Compliance',
@@ -576,6 +639,26 @@ export const projects: Project[] = [
       { file: 'jira-quest-3', alt: 'A closed ticket is reopened and its 90 XP are taken back from Ana.' },
       { file: 'jira-quest-4', alt: 'The end of the sprint: only the epic is still open, and four heroes are on the leaderboard.' },
       { file: 'jira-quest-5', alt: 'The try-it tab after closing three invented tickets in the browser.' },
+    ],
+  },
+  {
+    slug: 'snow-day',
+    row: 33,
+    skill: 'Snowflake',
+    name: 'Snow Day',
+    tagline: 'Snow and frost in Seattle and New York from NOAA records, with Snowpark and Streamlit.',
+    summary: [
+      'A Snowpark for Python pipeline turns 2,922 days of NOAA weather into monthly and winter summaries, runs of frost days (a ROW_NUMBER window) and a one-line snow rule picked on 2012-2014 and scored on 2015.',
+      'Every transform runs in Snowpark\'s local testing mode and is checked against plain pandas, so no Snowflake account is used. The Streamlit app runs in the page with stlite; the Snowflake SQL (stages, roles, a row access policy per city) is written, not run.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'Snowpark', 'Streamlit', 'stlite', 'pytest'],
+    live: { url: 'https://lukascs.github.io/snow-day/', label: 'Open the app', embed: true },
+    checks: ['5 of 5 checks in one command: 30 of 30 tests (2 pinned local testing bugs as xfail), a fresh run gives the same 7 files, streamlit run answers its health check.', 'Snow rule on 2015, a year it never saw: 17 of 20 snow days, precision 0.61, recall 0.85. Not run on a Snowflake account.'],
+    shots: [
+      { file: 'snow-day-1', alt: 'The app in the browser: snow days, frost days and the longest run of frost days for New York and Seattle.' },
+      { file: 'snow-day-2', alt: 'Snow days by month and the Will it snow control, which answers 82 % for a daily high of 3 C with rain or snow.' },
+      { file: 'snow-day-3', alt: 'Precision, recall and F1 of the snow rule by temperature, above the table of the longest runs of frost days.' },
     ],
   },
   {
@@ -817,6 +900,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'hud-kit',
+    row: 46,
+    skill: 'Figma',
+    name: 'HUD Kit',
+    tagline: 'A game HUD design system: tokens, 8 components, Figma and Penpot plugins.',
+    summary: [
+      'Design tokens in the W3C format (a core set and two themes, Cyan and Amber) and 8 HUD components with 32 variants, kept as data. A Figma plugin and a Penpot plugin read the same data and build token variables or token sets, themes, text styles or typographies, and the components with every layer bound to its tokens.',
+      'The Penpot plugin has run in Penpot 2.20.0, self-hosted in Docker with no account anywhere; that run was recorded and is played back on a second page, penpot-run/. The Figma plugin is tested against a Figma stand-in and has not run in Figma yet, because Figma needs a login.',
+    ],
+    kinds: ['tool'],
+    stack: ['TypeScript', 'Penpot plugin API', 'Figma plugin API', 'Design tokens (DTCG)', 'Docker', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/hud-kit/', label: 'Open the tokens and components', embed: true },
+    checks: [
+      '50 tests: 27 for the Figma plugin against a Figma stand-in (unchanged) and 23 for the Penpot plugin against a Penpot stand-in, with strict type checks against both apps\' own plugin typings.',
+      'Recorded run in Penpot 2.20.0 on 2026-12-18: 13 of 13 checks; 74 tokens, 9 typographies, 8 components with 32 variants and 380 token bindings; the theme switch recolors the canvas; export gives back all 73 tokens.',
+      'Not run yet: the Figma plugin in Figma (needs a login), the Penpot run on Windows 11.',
+    ],
+    shots: [
+      { file: 'hud-kit-1', alt: 'The HUD Kit page in the local Penpot after the plugin ran: 8 components with their variants and a preview board, theme Cyan.' },
+      { file: 'hud-kit-2', alt: 'The Health Bar component in Penpot, 4 variants, after the plugin switched the token theme to Amber.' },
+      { file: 'hud-kit-3', alt: 'Penpot\'s Tokens panel with theme HUD / Amber active and the color tokens the plugin made.' },
+    ],
+  },
+  {
     slug: 'gravity-courier',
     row: 48,
     skill: 'Unity',
@@ -889,6 +996,30 @@ export const projects: Project[] = [
     shots: [
       { file: 'shader-aquarium-1', alt: 'The gallery of twelve running shaders.' },
       { file: 'shader-aquarium-2', alt: 'One shader in the large view.' },
+    ],
+  },
+  {
+    slug: 'desert-compass',
+    row: 52,
+    skill: 'Kotlin',
+    name: 'Desert Compass',
+    tagline: 'The Sun\'s path and the brightest stars over any place and time, starting at Iquique.',
+    summary: [
+      'Pick a place and a time and the page draws the Sun\'s path across the day and the 1,630 brightest stars of the Yale Bright Star Catalogue as they stand over that place; drag the sky to look around. The astronomy is written in Kotlin from Meeus, Astronomical Algorithms, and compiled to WebAssembly, so it runs in the tab with no server.',
+      'The same Kotlin module runs on the JVM for the tests and is shared with an Android app whose compass and tilt sensors turn the view. GitHub Actions builds the Android app and the Compose web version; the app has not been run on a phone yet.',
+    ],
+    kinds: ['tool', 'learning'],
+    stack: ['Kotlin 2.4', 'Kotlin Multiplatform', 'Kotlin/Wasm', 'Compose', 'Android', 'Gradle'],
+    live: { url: 'https://lukascs.github.io/desert-compass/', label: 'Open the sky', embed: true },
+    checks: [
+      'The Sun\'s direction against Skyfield with the JPL DE421 ephemeris, every hour of 2025 to 2030 over Iquique: worst difference 0.010 degree over 52,584 moments (tools/prove.py).',
+      '15 of 15 unit tests, including the worked examples in Meeus and sunrise and sunset within 30 s of the ephemeris on 5 dates.',
+      '8 of 8 checks of the built page in headless Chromium: the Sun\'s altitude within 0.001 degree of the reference, 837 stars above the horizon, dragging turns the view by the expected angle. GitHub Actions builds the APK and the Compose web build; the phone sensors are not run yet.',
+    ],
+    shots: [
+      { file: 'desert-compass-1', alt: 'Night over Iquique looking south, with the southern stars and their names.' },
+      { file: 'desert-compass-2', alt: 'The Sun setting in the west over Iquique, with its path and the hours marked.' },
+      { file: 'desert-compass-3', alt: 'The whole Sun path on the December solstice, passing almost overhead at noon.' },
     ],
   },
   {
@@ -1022,6 +1153,30 @@ export const projects: Project[] = [
     shots: [
       { file: 'pixel-ui-1', alt: 'The components in the dusk theme.' },
       { file: 'pixel-ui-2', alt: 'The same components in the arcade theme.' },
+    ],
+  },
+  {
+    slug: 'on-air-light',
+    row: 60,
+    skill: 'Embedded / IoT (ESP32)',
+    name: 'On-Air Light',
+    tagline: 'ESP32 firmware for a lamp that turns red while you stream, run on an emulated ESP32.',
+    summary: [
+      'A ring of 16 LEDs: three quarters turn red and breathe while the stream is live, and the last quarter shows the newest GitHub Actions result (amber running, green passing, purple failing). A PC or a CI job tells the lamp through a small web API with a token.',
+      'The firmware has run on Espressif\'s QEMU, a free emulator of the ESP32, with emulated Ethernet in place of Wi-Fi; the LED colors it computed were printed on its serial port and are played back on the page. It has not run on a real board or LED ring yet.',
+    ],
+    kinds: ['tool'],
+    stack: ['C++17', 'ESP32', 'ESP-IDF', 'Arduino', 'QEMU', 'Python'],
+    live: { url: 'https://lukascs.github.io/on-air-light/', label: 'Watch the recorded QEMU run', embed: true, recorded: true },
+    checks: [
+      '330 host checks under AddressSanitizer and UndefinedBehaviorSanitizer, 200,000 fuzzed HTTP requests and 30,000 damaged GitHub answers with no crash, 19 simulator checks.',
+      'Recorded run on Espressif\'s QEMU on 2026-12-17: 9 of 9 web requests answered, 12 of 12 LED-state checks, 25 frames per second, highest estimated current 387 mA.',
+      'Board build (Wi-Fi, mDNS, LED driver) compiles with ESP-IDF 6.1 and Arduino-ESP32 4.0.0. Not run yet: a real ESP32, real LEDs, Wi-Fi, GitHub polling.',
+    ],
+    shots: [
+      { file: 'on-air-light-1', alt: 'Stream live: twelve LEDs red, after the firmware answered 200 to the stream request.' },
+      { file: 'on-air-light-2', alt: 'CI running: one amber LED moves round the last quarter while the stream stays red.' },
+      { file: 'on-air-light-3', alt: 'The end of the run: stream offline, CI green, and the 12 checks that passed on this run.' },
     ],
   },
   {
@@ -1181,6 +1336,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'job-market-model',
+    row: 69,
+    skill: 'Looker',
+    name: 'Job Market Model',
+    tagline: 'A Malloy semantic model of real LatAm tech job postings, running in the browser on DuckDB.',
+    summary: [
+      'The model sits on the DuckDB warehouse that the LatAm Tech Job Report builds from 318 real Get on Board postings: sources joined to countries and skills, dimensions, measures, nested views and a dashboard. Posting counts and salary averages stay right across the one-to-many skills join.',
+      'On the live page Malloy compiles the model to SQL in the tab and DuckDB-WASM runs it, with the SQL shown for every query and a box for writing new ones. 698 values are checked against plain SQL, and the same model is written as LookML, not run because Looker is paid.',
+    ],
+    kinds: ['tool'],
+    stack: ['Malloy', 'DuckDB', 'DuckDB-WASM', 'SQL', 'LookML', 'Python'],
+    live: { url: 'https://lukascs.github.io/job-market-model/', label: 'Open the dashboard', embed: true },
+    checks: ['8 of 8 checks in one command: warehouse rebuilt with row 17\'s pipeline, 698 Malloy values equal plain SQL, 11 of 11 queries identical on DuckDB-WASM and the DuckDB file.', 'Page checked in Chromium on Windows 11; Looker not run (paid).'],
+    shots: [
+      { file: 'job-market-model-1', alt: 'Dashboard drawn from a real DuckDB-WASM run: 318 postings, 90 companies, postings per week and the top skills, SQL first.' },
+      { file: 'job-market-model-2', alt: 'Country profiles: each country with its five top skills and its work modes, from two nested Malloy views.' },
+      { file: 'job-market-model-3', alt: 'A query typed into the page, run in the tab: posting count and average salary for each salary band.' },
+    ],
+  },
+  {
     slug: 'honeypot-chile',
     row: 70,
     skill: 'Security operations',
@@ -1302,6 +1477,45 @@ export const projects: Project[] = [
       { file: 'stream-schedule-2', alt: 'The published page for a visitor in Manila: Live now, and each stream in Manila time.' },
       { file: 'stream-schedule-3', alt: 'WordPress running in the browser tab with the plugin: the demo schedule says Live now.' },
       { file: 'stream-schedule-4', alt: 'The demo page in the block editor of the WordPress in the tab, with the four streams of the block.' },
+    ],
+  },
+  {
+    slug: 'draft-desk',
+    row: 77,
+    skill: 'Help desk apps',
+    name: 'Draft Desk',
+    tagline: 'Drafts answers to help desk tickets from help-center articles, inside Zammad.',
+    summary: [
+      'When a customer opens a ticket in Zammad (open source, in Docker), a trigger calls a signed webhook. Draft Desk searches the knowledge base with BM25 and adds a reply draft to the ticket as an internal note, or says that no article fits and leaves the ticket to a person.',
+      'The live page replays a recorded real run against Zammad 7.3.1 and lets you try the same drafter in the browser; a parity test holds the browser version to the Python one.',
+    ],
+    kinds: ['tool', 'backend'],
+    stack: ['Python', 'Zammad', 'Docker', 'REST API', 'BM25', 'JavaScript'],
+    live: { url: 'https://lukascs.github.io/draft-desk/', label: 'Open the replay and demo', embed: true },
+    checks: ['6 of 6 checks in one command: 29 of 29 unit tests, test set 24 of 24 right article first with 0 wrong drafts, live Zammad ticket gets a drafted note.', 'Zammad has no add-in sidebar, so the sidebar is a separate page, not embedded in the ticket view. Real customer tickets not used.'],
+    shots: [
+      { file: 'draft-desk-1', alt: 'A ticket in the real Zammad web interface with the drafted reply as an internal note and the article checked.' },
+      { file: 'draft-desk-2', alt: 'The replay page: 8 tickets opened, 8 notes posted, 4 answers drafted, 4 sent to a person, median 4.7 seconds.' },
+      { file: 'draft-desk-3', alt: 'The sidebar page with the customer\'s question, the suggested reply and the articles checked.' },
+    ],
+  },
+  {
+    slug: 'bodega',
+    row: 81,
+    skill: 'SAP',
+    name: 'Bodega',
+    tagline: 'An inventory app for two warehouses on SAP CAP, with a Fiori elements UI and no server.',
+    summary: [
+      'A CAP OData V4 service on SQLite holds products, stock per warehouse and a movement log. Stock changes only through receive, issue and transfer actions, which refuse issuing more than a warehouse holds.',
+      'The Fiori elements list report and object page come from annotations alone. On the live page a service worker plays the OData service with a mock, and 50 tests check that the mock answers the same requests exactly like the real CAP server.',
+    ],
+    kinds: ['tool', 'backend'],
+    stack: ['SAP CAP', 'CDS', 'OData V4', 'Fiori elements', 'SAPUI5', 'Node.js'],
+    live: { url: 'https://lukascs.github.io/bodega/', label: 'Open the app', embed: true },
+    checks: ['7 of 7 checks in one command: 67 of 67 tests (17 service tests, 50 mock-vs-CAP comparisons), UI5 linter clean, cds-serve stock receipt over HTTP.', 'The live page was opened in Chrome: the list and a product page draw against the mock. SAP BTP not run yet.'],
+    shots: [
+      { file: 'bodega-1', alt: 'The Fiori elements list of 16 products with stock, minimum and a colored stock status.' },
+      { file: 'bodega-2', alt: 'The page of one product, LED bulb 9 W: its details, the stock per warehouse and the movement history.' },
     ],
   },
   {
@@ -1521,6 +1735,29 @@ export const projects: Project[] = [
     shots: [
       { file: 'tiny-corp-1', alt: 'The domain at a glance: counts of people, admin accounts, groups, OUs, service accounts and wordlist entries.' },
       { file: 'tiny-corp-2', alt: 'The four deliberate weaknesses, each with its ATT&CK technique and its fix.' },
+    ],
+  },
+  {
+    slug: 'grokking-lab',
+    skill: 'Machine learning research',
+    name: 'Grokking, measured',
+    tagline: 'A small transformer generalizes late: measured when, and what it has learned.',
+    summary: [
+      'A one-layer transformer written by hand in PyTorch is trained on (a + b) mod 97 with part of all number pairs. It fits the training pairs early and still fails on unseen pairs; thousands of steps later its accuracy on them jumps. This effect is called grokking.',
+      'Ablations with random-frequency controls test what the trained model computes: its embedding uses a few sine and cosine frequencies. This reproduces and extends published work; it is not a new discovery.',
+    ],
+    kinds: ['learning'],
+    stack: ['Python', 'PyTorch', 'NumPy', 'Matplotlib'],
+    live: { url: 'https://lukascs.github.io/grokking-lab/', label: 'Read the write-up', embed: true },
+    checks: [
+      'Main run: train accuracy first reached 99% at step 150, held-out accuracy at step 8,250; final accuracy on 6,586 pairs never trained on: 100.0%.',
+      '3 of 48 frequencies hold 98.1% of the embedding energy. Keeping only them gives 100.0% held-out accuracy, removing them 1.0%, removing as many random ones 100.0% (mean of 5).',
+      'A cosine formula over those frequencies explains 98.5% of the output-score variance; with random frequencies 0.0%.',
+    ],
+    shots: [
+      { file: 'grokking-lab-1', alt: 'Accuracy and loss over 20,000 training steps: training pairs are learned at once, unseen pairs much later.' },
+      { file: 'grokking-lab-2', alt: 'Energy of the trained embedding per Fourier frequency: almost all of it in k = 1, 10 and 45.' },
+      { file: 'grokking-lab-3', alt: 'Grid of median steps to 99% held-out accuracy by weight decay and share of pairs used for training.' },
     ],
   },
 ];

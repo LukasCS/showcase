@@ -53,7 +53,7 @@ export function Site({ lang, children }: { lang: Lang; children: ReactNode }) {
           {children}
         </main>
         <footer className="foot">
-          <p>{fill(ui['foot.finished'], { count: projects.length, planned: PLANNED })}</p>
+          <p>{fill(ui['foot.finished'], { count: projects.filter((project) => project.row).length, planned: PLANNED })}</p>
           <p>
             {ui['foot.builtWith']} <a href={`${GITHUB}/showcase`}>{ui['foot.source']}</a>
           </p>

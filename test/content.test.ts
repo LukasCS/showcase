@@ -7,9 +7,11 @@ import shotLoader, { WIDTHS } from '../lib/shot-loader.ts';
 
 const sizes = JSON.parse(readFileSync('content/shots.json', 'utf8')) as Record<string, { width: number; height: number }>;
 
-test('every project has its own address and its own row of the plan, in the order of the plan', () => {
+test('every project has its own address; those of the plan have their own row, in the order of the plan, before the others', () => {
   assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
-  const rows = projects.map((project) => project.row);
+  const planned = projects.filter((project) => project.row !== undefined);
+  assert.deepEqual(projects.slice(0, planned.length), planned);
+  const rows = planned.map((project) => project.row as number);
   assert.deepEqual(rows, [...new Set(rows)].sort((a, b) => a - b));
   assert.ok(rows.every((row) => row >= 1 && row <= PLANNED));
   for (const project of projects) assert.match(project.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);

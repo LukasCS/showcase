@@ -36,6 +36,7 @@ export const ui = {
   'card.recorded': 'A recorded run to watch',
   'card.noLive': 'Runs with one command',
   'project.eyebrow': 'Skill {row} of the plan: {skill}',
+  'project.eyebrowExtra': 'Beyond the plan: {skill}',
   'project.readCode': 'Read the code',
   'project.what': 'What it is',
   'project.noAddress': 'No public address.',

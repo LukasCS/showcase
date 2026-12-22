@@ -43,6 +43,7 @@ export const ui = {
   "card.recorded": "Une exécution enregistrée à regarder",
   "card.noLive": "Se lance avec une seule commande",
   "project.eyebrow": "Compétence {row} du plan : {skill}",
+  "project.eyebrowExtra": "Au-delà du plan : {skill}",
   "project.readCode": "Lire le code",
   "project.what": "Ce que c’est",
   "project.noAddress": "Pas d’adresse publique.",
@@ -1409,6 +1410,206 @@ export const texts: Record<string, Texts> = {
       "maze-voice-3": "La commande «  forward five  » heurte un mur et le robot s’arrête devant lui.",
       "maze-voice-4": "L’exécution enregistrée à mi-parcours, avec les commandes transcrites listées et l’étiquette d’enregistrement.",
       "maze-voice-5": "L’exécution enregistrée à la fin : le robot sur la case GOAL."
+    }
+  },
+  "cielo": {
+    "skill": "Google Cloud",
+    "tagline": "Une prévision d’observation des étoiles pour l’Atacama sur Cloud Run et Pub/Sub.",
+    "summary": [
+      "Chaque matin, une tâche planifiée appelle un service Cloud Run qui prévoit la couverture nuageuse des sept prochaines nuits en cinq lieux du nord du Chili avec un petit modèle scikit-learn, calcule les heures d’obscurité et le clair de lune à partir de formules astronomiques, et stocke dans Firestore un score de 0 à 100 par nuit. Un push Pub/Sub renvoie le résultat au service, qui enregistre une alerte pour chaque nuit qui vaut la sortie.",
+      "Il a fonctionné sur les émulateurs officiels Firestore et Pub/Sub, sans compte Google ; un minuteur local remplace Cloud Scheduler. Les données météo sont simulées parce que la machine de construction ne pouvait pas joindre Open-Meteo ; un script récupère l’historique réel pour un réentraînement."
+    ],
+    "checks": [
+      "17 vérifications sur 17 sur les émulateurs : 35 prévisions dans Firestore, le push Pub/Sub a enregistré 9 alertes, la deuxième exécution planifiée a mis à jour les mêmes documents.",
+      "25 tests. Soleil et Lune à 0,01 et 0,4 degré près de la bibliothèque ephem. Non exécuté sur le vrai Google Cloud ni sur de vraies données météo."
+    ],
+    "liveLabel": "Ouvrir la prévision enregistrée",
+    "shots": {
+      "cielo-1": "La grille des prévisions sur sept nuits pour cinq lieux du nord du Chili, colorée selon le score, issue de l’exécution enregistrée.",
+      "cielo-2": "Le calculateur dans l’onglet montrant une nuit de nouvelle lune à San Pedro de Atacama avec 7,67 heures d’obscurité sans lune."
+    }
+  },
+  "voz": {
+    "skill": "Azure",
+    "tagline": "Un interprète vocal espagnol-anglais en Azure Functions chaînées par des files.",
+    "summary": [
+      "Envoyez un fichier WAV en espagnol ou en anglais et recevez la traduction parlée. Une fonction HTTP stocke l’audio comme blob et met une tâche en file ; trois fonctions déclenchées par la file l’écoutent ensuite avec Whisper small, le traduisent avec Qwen3 1.7B et le disent avec une voix Piper, en écrivant chaque résultat dans la fiche de la tâche.",
+      "Il a fonctionné sur le runtime Azure Functions avec Azurite et sans compte Azure. Azure Speech et Azure OpenAI ont été remplacés par des modèles gratuits sur la même machine. L’entrée espagnole est de la parole synthétique ; les deux enregistrements humains sont en anglais."
+    ],
+    "checks": [
+      "35 vérifications sur 35 sur le runtime Functions avec Azurite : 8 requêtes à travers les trois étapes en file, 6,3 s en médiane chacune, files vides ensuite.",
+      "1 erreur de mot sur 85 mots sur les échantillons ; chrF 73,2 (espagnol vers anglais) et 80,2 (anglais vers espagnol) sur 12 paires de phrases. 16 tests. Non exécuté sur Azure même."
+    ],
+    "liveLabel": "Voir l’exécution enregistrée",
+    "shots": {
+      "voz-1": "Trois tâches enregistrées : la parole espagnole en entrée, la transcription, la traduction anglaise et la sortie parlée en anglais avec les formes d’onde.",
+      "voz-2": "La relecture de la file montrant transcription, traduction et parole pour huit requêtes, au-dessus de la liste des vérifications réussies."
+    }
+  },
+  "pocketseismo": {
+    "skill": "Swift",
+    "tagline": "Un sismomètre de poche : détecter la secousse, chronométrer, estimer la magnitude.",
+    "summary": [
+      "Un paquet Swift fait ce qu’une agence sismologique fait avec une seule station : il filtre le mouvement par un passe-bande, se déclenche sur un saut du rapport d’énergie court terme sur long terme (STA/LTA), repère les arrivées P et S, déduit la distance du temps qui les sépare et estime la magnitude locale avec un sismographe Wood-Anderson simulé. La page rejoue une exécution enregistrée de ce code Swift sur un vrai enregistrement de sismographe et sur des séismes simulés, et le dit en haut.",
+      "Le même paquet est testé sous Linux et utilisé sans changement par une application iPhone SwiftUI et CoreMotion. GitHub Actions construit l’application iPhone sur macOS sans signature, mais elle n’a pas tourné sur un téléphone. La page est une relecture parce que le SDK Swift WebAssembly n’a pas pu être téléchargé là où elle a été faite."
+    ],
+    "checks": [
+      "Sur un vrai enregistrement de sismographe à trois axes (station RJOB, Bavière, données d’exemple ObsPy), le passe-bande Swift correspond à SciPy et le STA/LTA Swift à ObsPy à moins de 1e-11 près, avec des temps de déclenchement identiques (tools/prove.py).",
+      "500 séismes simulés de magnitude 4 à 6 entre 10 et 120 km : 284 déclenchés, erreur de magnitude moyenne 0,02 et au pire 0,19, erreur de distance moyenne 0,8 km (tools/prove.py).",
+      "14 tests Swift sur 14 sous Linux et 11 vérifications sur 11 de la page de relecture dans Chromium sans écran. SwiftWasm, l’application iPhone sur un téléphone et un vrai téléphone dans un vrai séisme ne sont pas encore testés."
+    ],
+    "liveLabel": "Lire l’enregistrement",
+    "shots": {
+      "pocketseismo-1": "Le vrai enregistrement RJOB avec le rapport de déclenchement qui monte à l’arrivée du séisme.",
+      "pocketseismo-2": "Un séisme simulé de magnitude 5 à 40 km, avec les arrivées, la distance et la magnitude trouvées.",
+      "pocketseismo-3": "Un séisme de magnitude 5,8 à 95 km, avec les arrivées P et S marquées."
+    }
+  },
+  "snow-day": {
+    "skill": "Snowflake",
+    "tagline": "Neige et gel à Seattle et New York (données NOAA), avec Snowpark et Streamlit.",
+    "summary": [
+      "Un pipeline Snowpark for Python transforme 2 922 jours de météo NOAA en résumés mensuels et hivernaux, en séries de jours de gel (une fenêtre ROW_NUMBER) et en une règle de neige d’une ligne choisie sur 2012-2014 et évaluée sur 2015.",
+      "Chaque transformation s’exécute dans le mode de test local de Snowpark et est comparée à pandas, sans aucun compte Snowflake. L’application Streamlit s’exécute dans la page avec stlite ; le SQL Snowflake (stages, rôles, une politique d’accès aux lignes par ville) est écrit, non exécuté."
+    ],
+    "checks": [
+      "5 vérifications sur 5 en une commande : 30 tests sur 30 (2 bugs du test local figés en xfail), une nouvelle exécution redonne les mêmes 7 fichiers, streamlit run répond à son contrôle de santé.",
+      "La règle de neige sur 2015, une année jamais vue : 17 jours de neige sur 20, précision 0,61, rappel 0,85. Non exécuté sur un compte Snowflake."
+    ],
+    "liveLabel": "Ouvrir l’application",
+    "shots": {
+      "snow-day-1": "L’application dans le navigateur : jours de neige, jours de gel et plus longue série de gel pour New York et Seattle.",
+      "snow-day-2": "Les jours de neige par mois et la commande « va-t-il neiger », qui répond 82 % pour un maximum de 3 C avec pluie ou neige.",
+      "snow-day-3": "Précision, rappel et F1 de la règle de neige selon la température, au-dessus du tableau des plus longues séries de gel."
+    }
+  },
+  "hud-kit": {
+    "skill": "Figma",
+    "tagline": "Un système de design de HUD de jeu : jetons, 8 composants, plugins Figma et Penpot.",
+    "summary": [
+      "Des jetons de design au format W3C (un jeu de base et deux thèmes, Cyan et Amber) et 8 composants de HUD avec 32 variantes, conservés comme données. Un plugin Figma et un plugin Penpot lisent les mêmes données et construisent les variables ou jeux de jetons, les thèmes, les styles de texte ou typographies et les composants, chaque calque lié à ses jetons.",
+      "Le plugin Penpot a tourné dans Penpot 2.20.0, auto-hébergé dans Docker sans aucun compte ; cette exécution a été enregistrée et est rejouée sur une seconde page, penpot-run/. Le plugin Figma est testé contre une doublure de Figma et n’a pas encore tourné dans Figma, parce que Figma exige une connexion."
+    ],
+    "checks": [
+      "50 tests : 27 pour le plugin Figma contre une doublure de Figma (inchangés) et 23 pour le plugin Penpot contre une doublure de Penpot, avec une vérification de types stricte contre les typages de plugin des deux applications.",
+      "Exécution enregistrée dans Penpot 2.20.0 le 2026-12-18 : 13 vérifications sur 13 ; 74 jetons, 9 typographies, 8 composants avec 32 variantes et 380 liaisons de jetons ; le changement de thème recolore le canevas ; l’export restitue les 73 jetons.",
+      "Pas encore exécuté : le plugin Figma dans Figma (connexion requise), l’exécution Penpot sous Windows 11."
+    ],
+    "liveLabel": "Ouvrir les jetons et les composants",
+    "shots": {
+      "hud-kit-1": "La page HUD Kit dans le Penpot local après le plugin : 8 composants avec leurs variantes et une planche d’aperçu, thème Cyan.",
+      "hud-kit-2": "Le composant Health Bar dans Penpot, 4 variantes, après le passage du thème de jetons à Amber.",
+      "hud-kit-3": "Le panneau Tokens de Penpot avec le thème HUD / Amber actif et les jetons de couleur créés par le plugin."
+    }
+  },
+  "desert-compass": {
+    "skill": "Kotlin",
+    "tagline": "La course du Soleil et les étoiles brillantes, partout et à toute heure.",
+    "summary": [
+      "Choisissez un lieu et une heure, et la page dessine la course du Soleil sur la journée et les 1 630 étoiles les plus brillantes du Yale Bright Star Catalogue telles qu’elles se tiennent au-dessus de ce lieu ; faites glisser le ciel pour regarder autour. L’astronomie est écrite en Kotlin d’après Meeus, Astronomical Algorithms, et compilée en WebAssembly : elle tourne dans l’onglet, sans serveur.",
+      "Le même module Kotlin tourne sur la JVM pour les tests et est partagé avec une application Android dont la boussole et les capteurs d’inclinaison orientent la vue. GitHub Actions construit l’application Android et la version web Compose ; l’application n’a pas encore tourné sur un téléphone."
+    ],
+    "checks": [
+      "La direction du Soleil comparée à Skyfield avec l’éphéméride JPL DE421, chaque heure de 2025 à 2030 au-dessus d’Iquique : pire écart 0,010 degré sur 52 584 instants (tools/prove.py).",
+      "15 tests unitaires sur 15, dont les exemples traités de Meeus et le lever et le coucher du Soleil à moins de 30 s de l’éphéméride sur 5 dates.",
+      "8 vérifications sur 8 de la page construite dans Chromium sans écran : hauteur du Soleil à 0,001 degré de la référence, 837 étoiles au-dessus de l’horizon, le glissement tourne la vue de l’angle attendu. GitHub Actions construit l’APK et la version web Compose ; les capteurs du téléphone ne sont pas encore testés."
+    ],
+    "liveLabel": "Ouvrir le ciel",
+    "shots": {
+      "desert-compass-1": "La nuit à Iquique vers le sud, avec les étoiles australes et leurs noms.",
+      "desert-compass-2": "Le Soleil couchant à l’ouest d’Iquique, avec sa course et les heures marquées.",
+      "desert-compass-3": "La course entière du Soleil au solstice de décembre, passant presque au zénith à midi."
+    }
+  },
+  "on-air-light": {
+    "skill": "Embarqué / IoT (ESP32)",
+    "tagline": "Firmware ESP32 d’une lampe rouge pendant le direct, sur un ESP32 émulé.",
+    "summary": [
+      "Un anneau de 16 LED : les trois quarts deviennent rouges et respirent pendant que le direct est en cours, et le dernier quart montre le résultat GitHub Actions le plus récent (ambre en cours, vert réussi, violet en échec). Un PC ou une tâche de CI informe la lampe par une petite API web avec un jeton.",
+      "Le firmware a tourné sur le QEMU d’Espressif, un émulateur gratuit de l’ESP32, avec de l’Ethernet émulé à la place du Wi-Fi ; les couleurs de LED calculées ont été imprimées sur son port série et sont rejouées sur la page. Il n’a pas encore tourné sur une vraie carte ni un vrai anneau de LED."
+    ],
+    "checks": [
+      "330 vérifications sur l’hôte sous AddressSanitizer et UndefinedBehaviorSanitizer, 200 000 requêtes HTTP aléatoires et 30 000 réponses GitHub abîmées sans plantage, 19 vérifications au simulateur.",
+      "Exécution enregistrée sur le QEMU d’Espressif le 2026-12-17 : 9 requêtes web sur 9 ont reçu une réponse, 12 vérifications d’état des LED sur 12, 25 images par seconde, courant estimé maximal 387 mA.",
+      "La version pour la carte (Wi-Fi, mDNS, pilote de LED) compile avec ESP-IDF 6.1 et Arduino-ESP32 4.0.0. Pas encore exécuté : un vrai ESP32, de vraies LED, le Wi-Fi, l’interrogation de GitHub."
+    ],
+    "liveLabel": "Voir l’exécution QEMU enregistrée",
+    "shots": {
+      "on-air-light-1": "Direct en cours : douze LED rouges, après que le firmware a répondu 200 à la requête de direct.",
+      "on-air-light-2": "CI en cours : une LED ambre tourne dans le dernier quart pendant que le direct reste rouge.",
+      "on-air-light-3": "La fin de l’exécution : direct coupé, CI verte, et les 12 vérifications réussies de cette exécution."
+    }
+  },
+  "job-market-model": {
+    "skill": "Looker",
+    "tagline": "Un modèle sémantique Malloy d’offres tech d’Amérique latine, dans le navigateur.",
+    "summary": [
+      "Le modèle repose sur l’entrepôt DuckDB que LatAm Tech Job Report construit à partir de 318 vraies offres de Get on Board : des sources jointes aux pays et aux compétences, des dimensions, des mesures, des vues imbriquées et un tableau de bord. Les nombres d’offres et les moyennes de salaire restent justes à travers la jointure un-à-plusieurs sur les compétences.",
+      "Sur la page en ligne, Malloy compile le modèle en SQL dans l’onglet et DuckDB-WASM l’exécute, avec le SQL affiché pour chaque requête et un champ pour en écrire de nouvelles. 698 valeurs sont vérifiées contre du SQL simple, et le même modèle est écrit en LookML, non exécuté car Looker est payant."
+    ],
+    "checks": [
+      "8 vérifications sur 8 en une commande : entrepôt reconstruit avec le pipeline de la ligne 17, 698 valeurs Malloy égales au SQL simple, 11 requêtes sur 11 identiques sur DuckDB-WASM et le fichier DuckDB.",
+      "Page vérifiée dans Chromium sous Windows 11 ; Looker non exécuté (payant)."
+    ],
+    "liveLabel": "Ouvrir le tableau de bord",
+    "shots": {
+      "job-market-model-1": "Tableau de bord dessiné à partir d’une vraie exécution DuckDB-WASM : 318 offres, 90 entreprises, offres par semaine et compétences les plus demandées, SQL en tête.",
+      "job-market-model-2": "Profils par pays : chaque pays avec ses cinq compétences principales et ses modes de travail, à partir de deux vues Malloy imbriquées.",
+      "job-market-model-3": "Une requête tapée dans la page et exécutée dans l’onglet : nombre d’offres et salaire moyen par tranche de salaire."
+    }
+  },
+  "draft-desk": {
+    "skill": "Applications de help desk",
+    "tagline": "Prépare des réponses aux tickets d’aide depuis les articles, dans Zammad.",
+    "summary": [
+      "Quand un client ouvre un ticket dans Zammad (open source, dans Docker), un déclencheur appelle un webhook signé. Draft Desk cherche dans la base de connaissances avec BM25 et ajoute au ticket un brouillon de réponse en note interne, ou dit qu’aucun article ne convient et laisse le ticket à une personne.",
+      "La page en ligne rejoue une vraie exécution enregistrée avec Zammad 7.3.1 et permet d’essayer le même rédacteur dans le navigateur ; un test de parité maintient la version navigateur conforme à la version Python."
+    ],
+    "checks": [
+      "6 vérifications sur 6 en une commande : 29 tests unitaires sur 29, sur le jeu de test le bon article en premier 24 fois sur 24 avec 0 brouillon faux, un ticket Zammad réel reçoit une note rédigée.",
+      "Zammad n’a pas de barre latérale d’extension, la barre latérale est donc une page séparée, non intégrée à la vue du ticket. Aucun vrai ticket client utilisé."
+    ],
+    "liveLabel": "Ouvrir la relecture et la démo",
+    "shots": {
+      "draft-desk-1": "Un ticket dans la vraie interface web de Zammad avec la réponse préparée en note interne et l’article consulté.",
+      "draft-desk-2": "La page de relecture : 8 tickets ouverts, 8 notes postées, 4 réponses préparées, 4 envoyés à une personne, médiane 4,7 secondes.",
+      "draft-desk-3": "La page latérale avec la question du client, la réponse proposée et les articles consultés."
+    }
+  },
+  "bodega": {
+    "skill": "SAP",
+    "tagline": "Un inventaire pour deux entrepôts sur SAP CAP, UI Fiori elements sans serveur.",
+    "summary": [
+      "Un service CAP OData V4 sur SQLite contient les produits, le stock par entrepôt et un journal des mouvements. Le stock ne change que par les actions de réception, de sortie et de transfert, qui refusent de sortir plus qu’un entrepôt ne contient.",
+      "La liste et la page d’objet Fiori elements viennent uniquement d’annotations. Sur la page en ligne, un service worker joue le service OData avec un simulacre, et 50 tests vérifient que ce simulacre répond aux mêmes requêtes exactement comme le vrai serveur CAP."
+    ],
+    "checks": [
+      "7 vérifications sur 7 en une commande : 67 tests sur 67 (17 tests du service, 50 comparaisons simulacre contre CAP), linter UI5 sans remarque, réception de stock par HTTP avec cds-serve.",
+      "La page en ligne a été ouverte dans Chrome : la liste et la page d’un produit s’affichent avec le simulacre. SAP BTP pas encore exécuté."
+    ],
+    "liveLabel": "Ouvrir l’application",
+    "shots": {
+      "bodega-1": "La liste Fiori elements de 16 produits avec stock, minimum et un état de stock coloré.",
+      "bodega-2": "La page d’un produit, LED bulb 9 W : ses détails, le stock par entrepôt et l’historique des mouvements."
+    }
+  },
+  "grokking-lab": {
+    "skill": "Recherche en apprentissage automatique",
+    "tagline": "Un petit transformer généralise tard : mesurer quand, et ce qu’il a appris.",
+    "summary": [
+      "Un transformer à une couche, écrit à la main en PyTorch, est entraîné sur (a + b) mod 97 avec une partie de toutes les paires de nombres. Il apprend tôt les paires d’entraînement et échoue encore sur les paires jamais vues ; des milliers d’étapes plus tard, sa précision sur elles bondit. Ce phénomène s’appelle le grokking.",
+      "Des ablations avec des contrôles à fréquences aléatoires testent ce que calcule le modèle entraîné : son plongement utilise quelques fréquences en sinus et cosinus. Cela reproduit et prolonge des travaux publiés ; ce n’est pas une découverte nouvelle."
+    ],
+    "checks": [
+      "Exécution principale : précision d’entraînement de 99 % atteinte à l’étape 150, précision hors entraînement à l’étape 8 250 ; précision finale sur 6 586 paires jamais entraînées : 100,0 %.",
+      "3 fréquences sur 48 portent 98,1 % de l’énergie du plongement. En ne gardant qu’elles, la précision hors entraînement est de 100,0 %, en les retirant 1,0 %, en retirant autant de fréquences aléatoires 100,0 % (moyenne de 5).",
+      "Une formule en cosinus sur ces fréquences explique 98,5 % de la variance des scores de sortie ; avec des fréquences aléatoires 0,0 %."
+    ],
+    "liveLabel": "Lire le compte rendu",
+    "shots": {
+      "grokking-lab-1": "Précision et perte sur 20 000 étapes d’entraînement : les paires d’entraînement sont apprises tout de suite, les paires jamais vues bien plus tard.",
+      "grokking-lab-2": "L’énergie du plongement entraîné par fréquence de Fourier : presque tout en k = 1, 10 et 45.",
+      "grokking-lab-3": "La grille du nombre médian d’étapes jusqu’à 99 % de précision selon le weight decay et la part des paires utilisées pour l’entraînement."
     }
   }
 };
